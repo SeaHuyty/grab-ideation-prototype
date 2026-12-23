@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+
+import '../../../l10n/app_localizations.dart';
+import '../models/vehicle.dart';
+import 'loan_colors.dart';
+import 'money_format.dart';
+
+/// The vehicle photo with its price beside it.
+class VehicleSummary extends StatelessWidget {
+  const VehicleSummary({super.key, required this.vehicle});
+
+  final Vehicle vehicle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset(
+          vehicle.imageAsset,
+          width: 90,
+          height: 64,
+          fit: BoxFit.contain,
+          semanticLabel: vehicle.name,
+          errorBuilder: (_, _, _) => SizedBox(
+            width: 90,
+            height: 64,
+            child: Icon(
+              Icons.electric_rickshaw,
+              size: 60,
+              color: LoanColors.darkGreen,
+              semanticLabel: vehicle.name,
+            ),
+          ),
+        ),
+        const SizedBox(width: 20),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppLocalizations.of(context).dailyLoanPrice,
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: LoanColors.mutedText,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                formatUsd(vehicle.price),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: LoanColors.text,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

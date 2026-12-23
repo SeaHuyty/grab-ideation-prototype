@@ -1,0 +1,13 @@
+import 'package:flutter/painting.dart';
+
+abstract final class LoanColors {
+  static const text = Color(0xFF1A1A1F);
+  static const mutedText = Color(0xFF5F6368);
+  static const border = Color(0xFFE3E5E8);
+  static const darkGreen = Color(0xFF00662F);
+  static const button = Color(0xFF4FAF5B);
+  static const mint = Color(0xFFC9F0DC);
+  static const card = Color(0xFF214835);
+  static const cardAccent = Color(0xFF8DE8B4);
+  static const cardText = Color(0xFFD5E5DC);
+}

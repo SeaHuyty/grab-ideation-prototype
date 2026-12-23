@@ -1,0 +1,17 @@
+{
+  "@@locale": "km",
+  "dailyLoanTitle": "បង់រំលោះ ជាប្រចាំថ្ងៃ",
+  "dailyLoanHeadline": "{vehicle} អាចជារបស់អ្នក",
+  "dailyLoanListen": "ស្ដាប់",
+  "dailyLoanPrice": "តម្លៃ",
+  "dailyLoanDeposit": "ប្រាក់កក់ {percent}%",
+  "dailyLoanPayToday": "អ្នកបង់ថ្ងៃនេះ",
+  "dailyLoanEarnings": "ចំណូលប្រចាំថ្ងៃរបស់អ្នក · {amount}",
+  "dailyLoanThenPay": "បន្ទាប់មក បង់រាល់ថ្ងៃ",
+  "dailyLoanPerDay": "{amount} / ថ្ងៃ",
+  "dailyLoanTerms": "កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ · Grab បង់ឲ្យ {vehicle} ប្រចាំខែ · {months} ខែ",
+  "dailyLoanContinue": "បន្ត",
+  "dailyLoanLoadError": "មិនអាចផ្ទុកព័ត៌មានកម្ចីបានទេ",
+  "dailyLoanRetry": "ព្យាយាមម្តងទៀត",
+  "dailyLoanNextPlaceholder": "នឹងមកដល់ឆាប់ៗ"
+}

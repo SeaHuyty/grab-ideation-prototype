@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'features/loans/repository/mock_loan_repository.dart';
+import 'features/loans/screens/daily_auto_loan_loader.dart';
+import 'l10n/app_localizations.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -12,6 +16,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -30,7 +36,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const DailyAutoLoanLoader(repository: MockLoanRepository()),
     );
   }
 }

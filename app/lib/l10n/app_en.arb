@@ -1,0 +1,35 @@
+{
+  "@@locale": "en",
+  "dailyLoanTitle": "Daily auto-loan",
+  "dailyLoanHeadline": "{vehicle} can be yours",
+  "@dailyLoanHeadline": {
+    "placeholders": { "vehicle": { "type": "String" } }
+  },
+  "dailyLoanListen": "Listen",
+  "dailyLoanPrice": "Price",
+  "dailyLoanDeposit": "Deposit {percent}%",
+  "@dailyLoanDeposit": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "dailyLoanPayToday": "You pay today",
+  "dailyLoanEarnings": "Your daily earnings · {amount}",
+  "@dailyLoanEarnings": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "dailyLoanThenPay": "Then pay every day",
+  "dailyLoanPerDay": "{amount} / day",
+  "@dailyLoanPerDay": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "dailyLoanTerms": "Taken from Grab earnings · Grab pays {vehicle} monthly · {months} months",
+  "@dailyLoanTerms": {
+    "placeholders": {
+      "vehicle": { "type": "String" },
+      "months": { "type": "int" }
+    }
+  },
+  "dailyLoanContinue": "Continue",
+  "dailyLoanLoadError": "Could not load the loan",
+  "dailyLoanRetry": "Try again",
+  "dailyLoanNextPlaceholder": "Coming soon"
+}

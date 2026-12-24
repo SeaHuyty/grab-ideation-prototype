@@ -181,6 +181,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get dailyLoanNextPlaceholder;
+
+  /// No description provided for @compareLoanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-loan'**
+  String get compareLoanTitle;
+
+  /// No description provided for @compareLoanHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'What you need to pay'**
+  String get compareLoanHeadline;
+
+  /// No description provided for @compareLoanVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} · {price}'**
+  String compareLoanVehicle(String vehicle, String price);
+
+  /// No description provided for @compareLoanBrandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{brand} offer'**
+  String compareLoanBrandTitle(String brand);
+
+  /// No description provided for @compareLoanBrandTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get compareLoanBrandTag;
+
+  /// No description provided for @compareLoanBankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{bank} Bank'**
+  String compareLoanBankTitle(String bank);
+
+  /// No description provided for @compareLoanLowestTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest bank rate'**
+  String get compareLoanLowestTag;
+
+  /// No description provided for @compareLoanPayUpfront.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay upfront'**
+  String get compareLoanPayUpfront;
+
+  /// No description provided for @compareLoanAutoLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-loan'**
+  String get compareLoanAutoLoan;
+
+  /// No description provided for @compareLoanBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get compareLoanBank;
+
+  /// No description provided for @compareLoanInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get compareLoanInterest;
+
+  /// No description provided for @compareLoanInterestPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% / year'**
+  String compareLoanInterestPerYear(String percent);
+
+  /// No description provided for @compareLoanMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get compareLoanMonthly;
+
+  /// No description provided for @compareLoanMonthlyTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / month · {years, plural, =1{1 year} other{{years} years}}'**
+  String compareLoanMonthlyTerms(String amount, int years);
+
+  /// No description provided for @compareLoanBadCbc.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad CBC'**
+  String get compareLoanBadCbc;
+
+  /// No description provided for @compareLoanAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get compareLoanAccepted;
+
+  /// No description provided for @compareLoanNotAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get compareLoanNotAccepted;
+
+  /// No description provided for @compareLoanApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply · {name}'**
+  String compareLoanApply(String name);
+
+  /// No description provided for @compareLoanLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the loan offers'**
+  String get compareLoanLoadError;
+
+  /// No description provided for @compareLoanRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get compareLoanRetry;
+
+  /// No description provided for @compareLoanNextPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get compareLoanNextPlaceholder;
 }
 
 class _AppLocalizationsDelegate

@@ -59,4 +59,79 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get dailyLoanNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
+
+  @override
+  String get compareLoanTitle => 'បង់រំលោះ';
+
+  @override
+  String get compareLoanHeadline => 'ត្រូវបង់ប៉ុន្មាន?';
+
+  @override
+  String compareLoanVehicle(String vehicle, String price) {
+    return '$vehicle · $price';
+  }
+
+  @override
+  String compareLoanBrandTitle(String brand) {
+    return 'ការផ្ដល់ជូនពី $brand';
+  }
+
+  @override
+  String get compareLoanBrandTag => 'ម៉ាក';
+
+  @override
+  String compareLoanBankTitle(String bank) {
+    return 'ធនាគារ $bank';
+  }
+
+  @override
+  String get compareLoanLowestTag => 'ការប្រាក់ធនាគារទាបបំផុត';
+
+  @override
+  String get compareLoanPayUpfront => 'បង់មុន';
+
+  @override
+  String get compareLoanAutoLoan => 'កម្ចីស្វ័យប្រវត្តិ';
+
+  @override
+  String get compareLoanBank => 'ធនាគារ';
+
+  @override
+  String get compareLoanInterest => 'ការប្រាក់';
+
+  @override
+  String compareLoanInterestPerYear(String percent) {
+    return '$percent% / ឆ្នាំ';
+  }
+
+  @override
+  String get compareLoanMonthly => 'បង់ប្រចាំខែ';
+
+  @override
+  String compareLoanMonthlyTerms(String amount, int years) {
+    return '$amount / ខែ · $years ឆ្នាំ';
+  }
+
+  @override
+  String get compareLoanBadCbc => 'CBC មិនល្អ';
+
+  @override
+  String get compareLoanAccepted => 'ទទួលយក';
+
+  @override
+  String get compareLoanNotAccepted => 'មិនទទួលយក';
+
+  @override
+  String compareLoanApply(String name) {
+    return 'ដាក់ពាក្យ · $name';
+  }
+
+  @override
+  String get compareLoanLoadError => 'មិនអាចផ្ទុកព័ត៌មានកម្ចីបានទេ';
+
+  @override
+  String get compareLoanRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get compareLoanNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 }

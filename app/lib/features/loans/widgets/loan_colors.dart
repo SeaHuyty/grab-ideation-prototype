@@ -10,4 +10,8 @@ abstract final class LoanColors {
   static const card = Color(0xFF214835);
   static const cardAccent = Color(0xFF8DE8B4);
   static const cardText = Color(0xFFD5E5DC);
+  static const offerBorder = Color(0xFFE8E8E8);
+  static const tagBackground = Color(0xFFE5F7ED);
+  static const green = Color(0xFF00B14F);
+  static const red = Color(0xFFD92D20);
 }

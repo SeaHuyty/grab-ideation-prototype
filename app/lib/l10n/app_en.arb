@@ -31,5 +31,58 @@
   "dailyLoanContinue": "Continue",
   "dailyLoanLoadError": "Could not load the loan",
   "dailyLoanRetry": "Try again",
-  "dailyLoanNextPlaceholder": "Coming soon"
+  "dailyLoanNextPlaceholder": "Coming soon",
+  "compareLoanTitle": "Auto-loan",
+  "compareLoanHeadline": "What you need to pay",
+  "compareLoanVehicle": "{vehicle} · {price}",
+  "@compareLoanVehicle": {
+    "placeholders": {
+      "vehicle": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  },
+  "compareLoanBrandTitle": "{brand} offer",
+  "@compareLoanBrandTitle": {
+    "placeholders": {
+      "brand": { "type": "String" }
+    }
+  },
+  "compareLoanBrandTag": "Brand",
+  "compareLoanBankTitle": "{bank} Bank",
+  "@compareLoanBankTitle": {
+    "placeholders": {
+      "bank": { "type": "String" }
+    }
+  },
+  "compareLoanLowestTag": "Lowest bank rate",
+  "compareLoanPayUpfront": "Pay upfront",
+  "compareLoanAutoLoan": "Auto-loan",
+  "compareLoanBank": "Bank",
+  "compareLoanInterest": "Interest",
+  "compareLoanInterestPerYear": "{percent}% / year",
+  "@compareLoanInterestPerYear": {
+    "placeholders": {
+      "percent": { "type": "String" }
+    }
+  },
+  "compareLoanMonthly": "Monthly",
+  "compareLoanMonthlyTerms": "{amount} / month · {years, plural, =1{1 year} other{{years} years}}",
+  "@compareLoanMonthlyTerms": {
+    "placeholders": {
+      "amount": { "type": "String" },
+      "years": { "type": "int" }
+    }
+  },
+  "compareLoanBadCbc": "Bad CBC",
+  "compareLoanAccepted": "Accepted",
+  "compareLoanNotAccepted": "Not accepted",
+  "compareLoanApply": "Apply · {name}",
+  "@compareLoanApply": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "compareLoanLoadError": "Could not load the loan offers",
+  "compareLoanRetry": "Try again",
+  "compareLoanNextPlaceholder": "Coming soon"
 }

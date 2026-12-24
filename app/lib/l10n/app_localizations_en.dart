@@ -59,4 +59,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyLoanNextPlaceholder => 'Coming soon';
+
+  @override
+  String get compareLoanTitle => 'Auto-loan';
+
+  @override
+  String get compareLoanHeadline => 'What you need to pay';
+
+  @override
+  String compareLoanVehicle(String vehicle, String price) {
+    return '$vehicle · $price';
+  }
+
+  @override
+  String compareLoanBrandTitle(String brand) {
+    return '$brand offer';
+  }
+
+  @override
+  String get compareLoanBrandTag => 'Brand';
+
+  @override
+  String compareLoanBankTitle(String bank) {
+    return '$bank Bank';
+  }
+
+  @override
+  String get compareLoanLowestTag => 'Lowest bank rate';
+
+  @override
+  String get compareLoanPayUpfront => 'Pay upfront';
+
+  @override
+  String get compareLoanAutoLoan => 'Auto-loan';
+
+  @override
+  String get compareLoanBank => 'Bank';
+
+  @override
+  String get compareLoanInterest => 'Interest';
+
+  @override
+  String compareLoanInterestPerYear(String percent) {
+    return '$percent% / year';
+  }
+
+  @override
+  String get compareLoanMonthly => 'Monthly';
+
+  @override
+  String compareLoanMonthlyTerms(String amount, int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years',
+      one: '1 year',
+    );
+    return '$amount / month · $_temp0';
+  }
+
+  @override
+  String get compareLoanBadCbc => 'Bad CBC';
+
+  @override
+  String get compareLoanAccepted => 'Accepted';
+
+  @override
+  String get compareLoanNotAccepted => 'Not accepted';
+
+  @override
+  String compareLoanApply(String name) {
+    return 'Apply · $name';
+  }
+
+  @override
+  String get compareLoanLoadError => 'Could not load the loan offers';
+
+  @override
+  String get compareLoanRetry => 'Try again';
+
+  @override
+  String get compareLoanNextPlaceholder => 'Coming soon';
 }

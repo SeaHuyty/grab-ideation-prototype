@@ -2,66 +2,10 @@ When starting a new **NestJS project**, the most important thing is to establish
 
 NestJS gives you a lot of structure out of the box, but it's easy to overcomplicate things or put business logic in the wrong places.
 
-Here are the best practices I'd recommend for a professional, maintainable, and scalable NestJS application.
-
 # **1. Start with a good project structure**
 
 NestJS uses a modular architecture. Organize your application by **business features (modules)** rather than putting all controllers, services, and entities into separate global folders.
 
-**Recommended structure:**
-
-```plaintext
-src/
-├── main.ts
-├── app.module.ts
-│
-├── common/
-│   ├── decorators/
-│   ├── filters/
-│   ├── guards/
-│   ├── interceptors/
-│   ├── pipes/
-│   └── utils/
-│
-├── config/
-│   ├── configuration.ts
-│   └── validation.ts
-│
-├── modules/
-│   ├── auth/
-│   │   ├── auth.module.ts
-│   │   ├── auth.controller.ts
-│   │   ├── auth.service.ts
-│   │   ├── strategies/
-│   │   └── dto/
-│   │
-│   ├── users/
-│   │   ├── users.module.ts
-│   │   ├── users.controller.ts
-│   │   ├── users.service.ts
-│   │   ├── dto/
-│   │   └── entities/
-│   │
-│   └── products/
-│       ├── products.module.ts
-│       ├── products.controller.ts
-│       ├── products.service.ts
-│       ├── dto/
-│       └── entities/
-│
-└── database/
-    ├── migrations/
-    └── database.module.ts
-```
-
-**Why this structure?**
-
-- Each module owns a specific business domain.
-- Easier to maintain and test.
-- Easier for multiple developers to work independently.
-- Reduces unnecessary dependencies between features.
-
-My recommendation: Start with a modular monolith. Don't introduce microservices unless you have a genuine reason.
 
 # **2. Follow the Single Responsibility Principle**
 

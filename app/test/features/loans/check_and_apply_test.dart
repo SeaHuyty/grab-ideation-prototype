@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
 import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
+import 'package:grab_driver/features/loans/data/models/loan_approval.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
@@ -16,6 +17,7 @@ import 'package:grab_driver/l10n/app_localizations.dart';
 
 const _wego = Vehicle(
   name: 'WEGO',
+  type: VehicleType.tukTuk,
   price: 3900,
   imageAsset: 'assets/images/vehicles/wego.png',
 );
@@ -69,6 +71,10 @@ class _FailsOnceRepository implements LoanRepository {
     required Vehicle vehicle,
     required LoanPlan plan,
   }) => throw UnimplementedError();
+
+  @override
+  Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle}) =>
+      throw UnimplementedError();
 }
 
 void main() {
@@ -156,7 +162,12 @@ void main() {
             monthsDriving: 0,
             rating: 5,
           ),
-          vehicle: Vehicle(name: 'Volt', price: 5000, imageAsset: 'missing'),
+          vehicle: Vehicle(
+            name: 'Volt',
+            type: VehicleType.tukTuk,
+            price: 5000,
+            imageAsset: 'missing',
+          ),
           plan: LoanPlan(
             depositPercent: 10,
             dailyEarnings: 25,

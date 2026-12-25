@@ -1,0 +1,132 @@
+import 'package:flutter/material.dart';
+
+import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/ui/back_button.dart';
+import '../../data/models/loan_approval.dart';
+import '../../data/models/loan_plan.dart';
+import '../../data/models/vehicle.dart';
+import '../widgets/highlight_card.dart';
+import '../widgets/loan_colors.dart';
+import '../widgets/money_format.dart';
+import '../widgets/pickup_card.dart';
+import 'application_approved_next_screen.dart';
+
+/// M.09: tells the driver that the loan for [vehicle] is approved.
+class ApplicationApprovedScreen extends StatelessWidget {
+  const ApplicationApprovedScreen({
+    super.key,
+    required this.approval,
+    required this.vehicle,
+    required this.plan,
+  });
+
+  final LoanApproval approval;
+  final Vehicle vehicle;
+  final LoanPlan plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: LoanColors.text,
+        centerTitle: true,
+        toolbarHeight: 44,
+        leading: const AppBackButton(),
+        title: Text(
+          l10n.applicationApprovedTitle,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Center(
+                        child: CircleAvatar(
+                          radius: 36,
+                          backgroundColor: LoanColors.green,
+                          child: Icon(
+                            Icons.check_rounded,
+                            size: 50,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        l10n.applicationApprovedHeadline,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
+                          color: LoanColors.text,
+                        ),
+                      ),
+                      const SizedBox(height: 9),
+                      Text(
+                        l10n.applicationApprovedSubtitle(
+                          vehicle.name,
+                          vehicle.type.name,
+                        ),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: LoanColors.mutedText,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      HighlightCard(
+                        label: l10n.applicationApprovedPayDaily,
+                        value: formatUsd(plan.dailyPayment),
+                        note: l10n.applicationApprovedFromEarnings,
+                      ),
+                      const SizedBox(height: 10),
+                      PickupCard(vehicleType: vehicle.type, approval: approval),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
+              child: FilledButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ApplicationApprovedNextScreen(),
+                  ),
+                ),
+                style: FilledButton.styleFrom(
+                  backgroundColor: LoanColors.button,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  l10n.applicationApprovedWhatToBring,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

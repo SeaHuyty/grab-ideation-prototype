@@ -238,7 +238,7 @@ class AppLocalizationsKm extends AppLocalizations {
   String get applicationSentInProgress => 'កំពុងធ្វើ';
 
   @override
-  String get applicationSentAnswer => 'ចម្លើយ និងរបស់ត្រូវយកមក';
+  String get applicationSentAnswer => 'ចម្លើយ និងឯកសារត្រូវយកមក';
 
   @override
   String get applicationSentOk => 'យល់ហើយ';
@@ -248,5 +248,54 @@ class AppLocalizationsKm extends AppLocalizations {
       'មិនអាចផ្ញើពាក្យបានទេ។ សូមព្យាយាមម្តងទៀត។';
 
   @override
-  String get applicationSentNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
+  String get applicationApprovedTitle => 'បង់រំលោះ';
+
+  @override
+  String get applicationApprovedHeadline => 'បានអនុម័ត!';
+
+  @override
+  String applicationApprovedSubtitle(String vehicle, String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'រ៉ឺម៉កអគ្គិសនី',
+      'motorbike': 'ម៉ូតូអគ្គិសនី',
+      'car': 'រថយន្តអគ្គិសនី',
+      'other': 'យានយន្តអគ្គិសនី',
+    });
+    return '$vehicle $_temp0 · បង់រំលោះប្រចាំថ្ងៃ';
+  }
+
+  @override
+  String get applicationApprovedPayDaily => 'បង់រាល់ថ្ងៃ';
+
+  @override
+  String get applicationApprovedFromEarnings =>
+      'កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ';
+
+  @override
+  String applicationApprovedPickup(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'រ៉ឺម៉ក',
+      'motorbike': 'ម៉ូតូ',
+      'car': 'រថយន្ត',
+      'other': 'យានយន្ត',
+    });
+    return 'ទទួល$_temp0របស់អ្នក';
+  }
+
+  @override
+  String applicationApprovedPickupDetails(String date, String place) {
+    return 'ថ្ងៃ$date · $place';
+  }
+
+  @override
+  String get applicationApprovedWhatToBring => 'ឯកសារត្រូវយកមក';
+
+  @override
+  String get applicationApprovedLoadError => 'មិនអាចផ្ទុកព័ត៌មានកម្ចីបានទេ';
+
+  @override
+  String get applicationApprovedRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get applicationApprovedNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 }

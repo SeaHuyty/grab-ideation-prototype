@@ -70,6 +70,7 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(
         builder: (_) => ApplicationSentScreen(
+          repository: widget.repository,
           application: application,
           vehicle: widget.vehicle,
           plan: widget.plan,

@@ -155,5 +155,32 @@
   "applicationSentAnswer": "Answer + what to bring",
   "applicationSentOk": "OK",
   "applicationSentSendError": "Could not send your application. Try again.",
-  "applicationSentNextPlaceholder": "Coming soon"
+  "applicationApprovedTitle": "Auto-loan",
+  "applicationApprovedHeadline": "Approved!",
+  "applicationApprovedSubtitle": "{vehicle} {type, select, tukTuk{electric tuk-tuk} motorbike{electric motorbike} car{electric car} other{electric vehicle}} · daily auto-loan",
+  "@applicationApprovedSubtitle": {
+    "placeholders": {
+      "vehicle": { "type": "String" },
+      "type": { "type": "String" }
+    }
+  },
+  "applicationApprovedPayDaily": "You pay every day",
+  "applicationApprovedFromEarnings": "Taken from Grab earnings automatically",
+  "applicationApprovedPickup": "Pick up your {type, select, tukTuk{tuk-tuk} motorbike{motorbike} car{car} other{vehicle}}",
+  "@applicationApprovedPickup": {
+    "placeholders": {
+      "type": { "type": "String" }
+    }
+  },
+  "applicationApprovedPickupDetails": "{date} · {place}",
+  "@applicationApprovedPickupDetails": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "place": { "type": "String" }
+    }
+  },
+  "applicationApprovedWhatToBring": "What to bring",
+  "applicationApprovedLoadError": "Could not load the loan",
+  "applicationApprovedRetry": "Try again",
+  "applicationApprovedNextPlaceholder": "Coming soon"
 }

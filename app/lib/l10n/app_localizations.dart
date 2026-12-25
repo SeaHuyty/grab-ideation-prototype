@@ -179,6 +179,48 @@ abstract class AppLocalizations {
   /// **'Could not load the events'**
   String get testDriveLoadError;
 
+  /// No description provided for @testDriveDetailsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Test drive'**
+  String get testDriveDetailsHeader;
+
+  /// No description provided for @testDriveModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get testDriveModels;
+
+  /// No description provided for @testDriveBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get testDriveBooking;
+
+  /// No description provided for @testDriveBookingNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed · just come'**
+  String get testDriveBookingNotNeeded;
+
+  /// No description provided for @testDriveBookingNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed'**
+  String get testDriveBookingNeeded;
+
+  /// No description provided for @testDriveBring.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring'**
+  String get testDriveBring;
+
+  /// No description provided for @testDriveOpenMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Google Maps'**
+  String get testDriveOpenMaps;
+
   /// No description provided for @dailyLoanTitle.
   ///
   /// In en, this message translates to:

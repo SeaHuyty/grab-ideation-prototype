@@ -17,6 +17,13 @@
   "testDriveStories": "Meet the EVs and their Grab drivers",
   "testDriveNoEvents": "No test drive events right now",
   "testDriveLoadError": "Could not load the events",
+  "testDriveDetailsHeader": "Test drive",
+  "testDriveModels": "Models",
+  "testDriveBooking": "Booking",
+  "testDriveBookingNotNeeded": "Not needed · just come",
+  "testDriveBookingNeeded": "Needed",
+  "testDriveBring": "Bring",
+  "testDriveOpenMaps": "Open in Google Maps",
   "dailyLoanTitle": "Daily auto-loan",
   "dailyLoanHeadline": "{vehicle} can be yours",
   "@dailyLoanHeadline": {

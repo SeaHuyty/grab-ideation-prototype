@@ -53,6 +53,27 @@ class AppLocalizationsKm extends AppLocalizations {
   String get testDriveLoadError => 'មិនអាចទាញយកកម្មវិធីបានទេ';
 
   @override
+  String get testDriveDetailsHeader => 'សាកល្បងបើក';
+
+  @override
+  String get testDriveModels => 'ម៉ូដែល';
+
+  @override
+  String get testDriveBooking => 'ការកក់';
+
+  @override
+  String get testDriveBookingNotNeeded => 'មិនចាំបាច់ · មកដោយផ្ទាល់';
+
+  @override
+  String get testDriveBookingNeeded => 'ត្រូវកក់ជាមុន';
+
+  @override
+  String get testDriveBring => 'យកមកជាមួយ';
+
+  @override
+  String get testDriveOpenMaps => 'បើកក្នុង Google Maps';
+
+  @override
   String get dailyLoanTitle => 'បង់រំលោះ ជាប្រចាំថ្ងៃ';
 
   @override

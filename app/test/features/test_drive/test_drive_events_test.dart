@@ -21,14 +21,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('shows the events and reacts to a poster tap', (tester) async {
+  testWidgets('tapping a poster opens its details', (tester) async {
     await openEvents(tester, LocaleController.english);
     expect(find.text('Test drive events'), findsOneWidget);
 
     await tester.tap(find.text('Until 4 Dec 2026'));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
-    expect(find.text('Coming soon'), findsOneWidget);
+    expect(find.text('Until 4 Dec 2026 · 8:00–17:00'), findsOneWidget);
+    expect(find.text('Not needed · just come'), findsOneWidget);
+    expect(find.text('Open in Google Maps ›'), findsOneWidget);
   });
 
   testWidgets('shows Khmer text and dates', (tester) async {

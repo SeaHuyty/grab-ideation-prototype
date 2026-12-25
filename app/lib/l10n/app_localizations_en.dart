@@ -53,6 +53,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testDriveLoadError => 'Could not load the events';
 
   @override
+  String get testDriveDetailsHeader => 'Test drive';
+
+  @override
+  String get testDriveModels => 'Models';
+
+  @override
+  String get testDriveBooking => 'Booking';
+
+  @override
+  String get testDriveBookingNotNeeded => 'Not needed · just come';
+
+  @override
+  String get testDriveBookingNeeded => 'Needed';
+
+  @override
+  String get testDriveBring => 'Bring';
+
+  @override
+  String get testDriveOpenMaps => 'Open in Google Maps';
+
+  @override
   String get dailyLoanTitle => 'Daily auto-loan';
 
   @override

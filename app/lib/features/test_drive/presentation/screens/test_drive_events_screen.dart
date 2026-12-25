@@ -12,6 +12,7 @@ import '../widgets/driver_story_card.dart';
 import '../widgets/evs_for_you_card.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/poster_carousel.dart';
+import 'test_drive_details_screen.dart';
 
 /// Figma M.10
 class TestDriveEventsScreen extends StatefulWidget {
@@ -38,8 +39,13 @@ class _TestDriveEventsScreenState extends State<TestDriveEventsScreen> {
 
   void _comingSoon() => showMessage(context, context.l10n.testDriveComingSoon);
 
-  // TODO: Open the details screen (M.11) once it is added.
-  void _openEvent(TestDriveEvent event) => _comingSoon();
+  void _openEvent(TestDriveEvent event) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TestDriveDetailsScreen(event: event),
+      ),
+    );
+  }
 
   void _openStory(DriverStory story) {
     final url = story.videoUrl;

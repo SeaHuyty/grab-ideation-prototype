@@ -76,7 +76,10 @@ class _CompareLoanOffersLoaderState extends State<CompareLoanOffersLoader> {
           );
         }
 
-        return CompareLoanOffersScreen(comparison: comparison);
+        return CompareLoanOffersScreen(
+          repository: widget.repository,
+          comparison: comparison,
+        );
       },
     );
   }

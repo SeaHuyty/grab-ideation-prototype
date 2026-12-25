@@ -4,6 +4,7 @@ import '../models/loan_application.dart';
 import '../models/loan_approval.dart';
 import '../models/loan_comparison.dart';
 import '../models/loan_offer.dart';
+import '../models/loan_partner.dart';
 import '../models/loan_plan.dart';
 import '../models/vehicle.dart';
 import 'loan_repository.dart';
@@ -192,6 +193,107 @@ const _loansByVehicleId = <String, _VehicleLoans>{
   ),
 };
 
+const _brandHours = LocalizedText(
+  en: 'Mon–Sat 8:00–17:30',
+  km: 'ចន្ទ–សៅរ៍ 8:00–17:30',
+);
+const _bankHours = LocalizedText(
+  en: 'Mon–Fri 8:00–16:00',
+  km: 'ចន្ទ–សុក្រ 8:00–16:00',
+);
+const _toulKorkMap = 'assets/images/places/map_toul_kork.png';
+
+/// Every brand and bank, by the name used in [_loansByVehicleId]. The people
+/// and phone numbers are made up.
+final _partnersByName = <String, LoanPartner>{
+  'WEGO': const LoanPartner(
+    type: LoanPartnerType.brand,
+    name: LocalizedText(en: 'WEGO', km: 'WEGO'),
+    contactName: LocalizedText(en: 'WEGO Cambodia', km: 'WEGO Cambodia'),
+    contactPerson: LocalizedText(en: 'Sokha (sales)', km: 'សុខា (ផ្នែកលក់)'),
+    phone: '012 345 678',
+    openingHours: _brandHours,
+    placeName: LocalizedText(
+      en: 'WEGO showroom · Toul Kork',
+      km: 'ហាង WEGO · ទួលគោក',
+    ),
+    address: LocalizedText(
+      en: '#45 St. 289, Toul Kork, Phnom Penh',
+      km: '#45 ផ្លូវ 289 ទួលគោក ភ្នំពេញ',
+    ),
+    distanceKm: 2.3,
+    mapAsset: _toulKorkMap,
+  ),
+  'Woori Bank': const LoanPartner(
+    type: LoanPartnerType.bank,
+    name: LocalizedText(en: 'Woori Bank', km: 'ធនាគារ Woori'),
+    contactName: LocalizedText(en: 'Woori Bank', km: 'ធនាគារ Woori'),
+    contactPerson: LocalizedText(en: 'Dara (loans)', km: 'តារា (ផ្នែកកម្ចី)'),
+    phone: '023 999 888',
+    openingHours: _bankHours,
+    placeName: LocalizedText(
+      en: 'Woori Bank · Toul Kork branch',
+      km: 'ធនាគារ Woori · សាខាទួលគោក',
+    ),
+    address: LocalizedText(
+      en: '#120 Russian Blvd, Phnom Penh',
+      km: '#120 មហាវិថីសហព័ន្ធរុស្ស៊ី ភ្នំពេញ',
+    ),
+    distanceKm: 3.1,
+    mapAsset: _toulKorkMap,
+  ),
+  // TODO: Replace these placeholders with the real contacts and addresses.
+  'Chetak': _placeholderBrand('Chetak'),
+  'BYD': _placeholderBrand('BYD'),
+  'Changan': _placeholderBrand('Changan'),
+  'GAC Aion': _placeholderBrand('GAC Aion'),
+  'ABA Bank': _placeholderBank('ABA'),
+};
+
+const _placeholderAddress = LocalizedText(
+  en: 'Toul Kork, Phnom Penh',
+  km: 'ទួលគោក ភ្នំពេញ',
+);
+
+/// Placeholder details for a brand that has no design yet.
+LoanPartner _placeholderBrand(String brand) {
+  final name = LocalizedText(en: brand, km: brand);
+  return LoanPartner(
+    type: LoanPartnerType.brand,
+    name: name,
+    contactName: name,
+    contactPerson: const LocalizedText(en: 'Sales team', km: 'ផ្នែកលក់'),
+    phone: '012 345 678',
+    openingHours: _brandHours,
+    placeName: LocalizedText(
+      en: '$brand showroom · Toul Kork',
+      km: 'ហាង $brand · ទួលគោក',
+    ),
+    address: _placeholderAddress,
+    mapAsset: _toulKorkMap,
+  );
+}
+
+/// Placeholder details for a bank that has no design yet. The [shortName] has
+/// no "Bank" in it.
+LoanPartner _placeholderBank(String shortName) {
+  final name = LocalizedText(en: '$shortName Bank', km: 'ធនាគារ $shortName');
+  return LoanPartner(
+    type: LoanPartnerType.bank,
+    name: name,
+    contactName: name,
+    contactPerson: const LocalizedText(en: 'Loan team', km: 'ផ្នែកកម្ចី'),
+    phone: '023 999 888',
+    openingHours: _bankHours,
+    placeName: LocalizedText(
+      en: '${name.en} · Toul Kork branch',
+      km: '${name.km} · សាខាទួលគោក',
+    ),
+    address: _placeholderAddress,
+    mapAsset: _toulKorkMap,
+  );
+}
+
 class MockLoanRepository implements LoanRepository {
   const MockLoanRepository({this.now = DateTime.now});
 
@@ -245,6 +347,10 @@ class MockLoanRepository implements LoanRepository {
       khmerPickupPlace: 'ហាង ${vehicle.brand} ទួលគោក',
     );
   }
+
+  @override
+  Future<LoanPartner> fetchLoanPartner({required String name}) async =>
+      _partnersByName[name] ?? (throw UnknownPartnerException(name));
 
   _VehicleLoans _loansFor(String vehicleId) =>
       _loansByVehicleId[vehicleId] ??

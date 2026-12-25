@@ -5,20 +5,25 @@ import '../../../../shared/ui/back_button.dart';
 import '../../data/models/loan_approval.dart';
 import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
+import '../../data/repository/loan_repository.dart';
 import '../widgets/highlight_card.dart';
 import '../widgets/loan_colors.dart';
 import '../widgets/money_format.dart';
 import '../widgets/pickup_card.dart';
-import 'application_approved_next_screen.dart';
+import 'what_to_bring_loader.dart';
 
 /// M.09: tells the driver that the loan for [vehicle] is approved.
 class ApplicationApprovedScreen extends StatelessWidget {
   const ApplicationApprovedScreen({
     super.key,
+    required this.repository,
     required this.approval,
     required this.vehicle,
     required this.plan,
   });
+
+  /// Loads the brand for the next step, O.05V.
+  final LoanRepository repository;
 
   final LoanApproval approval;
   final Vehicle vehicle;
@@ -103,7 +108,11 @@ class ApplicationApprovedScreen extends StatelessWidget {
               child: FilledButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const ApplicationApprovedNextScreen(),
+                    builder: (_) => WhatToBringLoader(
+                      repository: repository,
+                      partnerName: vehicle.brand,
+                      upfrontPayment: plan.depositFor(vehicle.price),
+                    ),
                   ),
                 ),
                 style: FilledButton.styleFrom(

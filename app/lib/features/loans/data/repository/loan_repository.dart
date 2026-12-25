@@ -3,6 +3,7 @@ import '../models/driver_profile.dart';
 import '../models/loan_application.dart';
 import '../models/loan_approval.dart';
 import '../models/loan_comparison.dart';
+import '../models/loan_partner.dart';
 import '../models/loan_plan.dart';
 import '../models/vehicle.dart';
 
@@ -14,6 +15,16 @@ class UnknownVehicleException implements Exception {
 
   @override
   String toString() => 'UnknownVehicleException: $vehicleId';
+}
+
+/// Thrown when there is no brand or bank called [name].
+class UnknownPartnerException implements Exception {
+  const UnknownPartnerException(this.name);
+
+  final String name;
+
+  @override
+  String toString() => 'UnknownPartnerException: $name';
 }
 
 abstract interface class LoanRepository {
@@ -33,4 +44,10 @@ abstract interface class LoanRepository {
 
   /// The approval of the application for [vehicle].
   Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle});
+
+  /// The brand or bank called [name], which is the brand of a vehicle or the
+  /// name of a loan offer.
+  ///
+  /// Fails with an [UnknownPartnerException] if it is not known.
+  Future<LoanPartner> fetchLoanPartner({required String name});
 }

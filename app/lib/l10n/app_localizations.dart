@@ -302,12 +302,6 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get compareLoanRetry;
 
-  /// No description provided for @compareLoanNextPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get compareLoanNextPlaceholder;
-
   /// No description provided for @checkApplyTitle.
   ///
   /// In en, this message translates to:
@@ -566,11 +560,137 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get applicationApprovedRetry;
 
-  /// No description provided for @applicationApprovedNextPlaceholder.
+  /// No description provided for @whatToBringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What to bring'**
+  String get whatToBringTitle;
+
+  /// No description provided for @whatToBringBrandHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit {brand} to finish'**
+  String whatToBringBrandHeadline(String brand);
+
+  /// No description provided for @whatToBringBankHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the bank'**
+  String get whatToBringBankHeadline;
+
+  /// No description provided for @whatToBringContactBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the brand'**
+  String get whatToBringContactBrand;
+
+  /// No description provided for @whatToBringContactBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the bank'**
+  String get whatToBringContactBank;
+
+  /// No description provided for @whatToBringContact.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} · {phone}'**
+  String whatToBringContact(String person, String phone);
+
+  /// No description provided for @whatToBringCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get whatToBringCall;
+
+  /// No description provided for @whatToBringTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get whatToBringTelegram;
+
+  /// No description provided for @whatToBringIdCard.
+  ///
+  /// In en, this message translates to:
+  /// **'ID card'**
+  String get whatToBringIdCard;
+
+  /// No description provided for @whatToBringIdCardDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The name must match your Grab account'**
+  String get whatToBringIdCardDetail;
+
+  /// No description provided for @whatToBringFamilyBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Family book'**
+  String get whatToBringFamilyBook;
+
+  /// No description provided for @whatToBringFamilyBookDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the original, not a copy'**
+  String get whatToBringFamilyBookDetail;
+
+  /// No description provided for @whatToBringUpfront.
+  ///
+  /// In en, this message translates to:
+  /// **'Upfront payment · {amount}'**
+  String whatToBringUpfront(String amount);
+
+  /// No description provided for @whatToBringUpfrontDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash or ABA Pay at the showroom'**
+  String get whatToBringUpfrontDetail;
+
+  /// No description provided for @whatToBringEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab earnings · last 3 months'**
+  String get whatToBringEarnings;
+
+  /// No description provided for @whatToBringEarningsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Download it from Grab Driver › Earnings'**
+  String get whatToBringEarningsDetail;
+
+  /// No description provided for @whatToBringAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'{address} · {distance} km'**
+  String whatToBringAddress(String address, String distance);
+
+  /// No description provided for @whatToBringOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Google Maps ›'**
+  String get whatToBringOpenMap;
+
+  /// No description provided for @whatToBringDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get whatToBringDone;
+
+  /// No description provided for @whatToBringComingSoon.
   ///
   /// In en, this message translates to:
   /// **'Coming soon'**
-  String get applicationApprovedNextPlaceholder;
+  String get whatToBringComingSoon;
+
+  /// No description provided for @whatToBringLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the details'**
+  String get whatToBringLoadError;
+
+  /// No description provided for @whatToBringRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get whatToBringRetry;
 }
 
 class _AppLocalizationsDelegate

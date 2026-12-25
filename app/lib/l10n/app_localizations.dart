@@ -95,6 +95,90 @@ abstract class AppLocalizations {
     Locale('km'),
   ];
 
+  /// No description provided for @testDriveHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch & Save'**
+  String get testDriveHeader;
+
+  /// No description provided for @testDriveListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get testDriveListen;
+
+  /// No description provided for @testDriveComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get testDriveComingSoon;
+
+  /// No description provided for @testDriveRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get testDriveRetry;
+
+  /// No description provided for @testDriveLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link'**
+  String get testDriveLinkFailed;
+
+  /// No description provided for @testDriveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test drive events'**
+  String get testDriveTitle;
+
+  /// No description provided for @testDriveEvsForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'EVs for you'**
+  String get testDriveEvsForYou;
+
+  /// No description provided for @testDrivePickedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked for your tuk-tuk'**
+  String get testDrivePickedForYou;
+
+  /// No description provided for @testDrivePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get testDrivePlace;
+
+  /// No description provided for @testDriveDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get testDriveDates;
+
+  /// No description provided for @testDriveUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String testDriveUntil(String date);
+
+  /// No description provided for @testDriveStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the EVs and their Grab drivers'**
+  String get testDriveStories;
+
+  /// No description provided for @testDriveNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No test drive events right now'**
+  String get testDriveNoEvents;
+
+  /// No description provided for @testDriveLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the events'**
+  String get testDriveLoadError;
+
   /// No description provided for @dailyLoanTitle.
   ///
   /// In en, this message translates to:

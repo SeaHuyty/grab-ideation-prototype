@@ -1,5 +1,22 @@
 {
   "@@locale": "en",
+  "testDriveHeader": "Switch & Save",
+  "testDriveListen": "Listen",
+  "testDriveComingSoon": "Coming soon",
+  "testDriveRetry": "Try again",
+  "testDriveLinkFailed": "Could not open the link",
+  "testDriveTitle": "Test drive events",
+  "testDriveEvsForYou": "EVs for you",
+  "testDrivePickedForYou": "Picked for your tuk-tuk",
+  "testDrivePlace": "Place",
+  "testDriveDates": "Dates",
+  "testDriveUntil": "Until {date}",
+  "@testDriveUntil": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "testDriveStories": "Meet the EVs and their Grab drivers",
+  "testDriveNoEvents": "No test drive events right now",
+  "testDriveLoadError": "Could not load the events",
   "dailyLoanTitle": "Daily auto-loan",
   "dailyLoanHeadline": "{vehicle} can be yours",
   "@dailyLoanHeadline": {

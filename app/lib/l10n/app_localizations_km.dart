@@ -9,6 +9,50 @@ class AppLocalizationsKm extends AppLocalizations {
   AppLocalizationsKm([String locale = 'km']) : super(locale);
 
   @override
+  String get testDriveHeader => 'ប្ដូរ & សន្សំ';
+
+  @override
+  String get testDriveListen => 'ស្ដាប់';
+
+  @override
+  String get testDriveComingSoon => 'មកដល់ឆាប់ៗនេះ';
+
+  @override
+  String get testDriveRetry => 'ព្យាយាមម្ដងទៀត';
+
+  @override
+  String get testDriveLinkFailed => 'មិនអាចបើកតំណនេះបានទេ';
+
+  @override
+  String get testDriveTitle => 'កម្មវិធីសាកល្បងបើក';
+
+  @override
+  String get testDriveEvsForYou => 'EV សម្រាប់អ្នក';
+
+  @override
+  String get testDrivePickedForYou => 'ជ្រើសសម្រាប់រ៉ឺម៉ករបស់អ្នក';
+
+  @override
+  String get testDrivePlace => 'ទីកន្លែង';
+
+  @override
+  String get testDriveDates => 'កាលបរិច្ឆេទ';
+
+  @override
+  String testDriveUntil(String date) {
+    return 'ដល់ថ្ងៃទី $date';
+  }
+
+  @override
+  String get testDriveStories => 'ស្គាល់ EV និងអ្នកបើក Grab ដែលប្រើវា';
+
+  @override
+  String get testDriveNoEvents => 'មិនទាន់មានកម្មវិធីសាកល្បងបើកទេ';
+
+  @override
+  String get testDriveLoadError => 'មិនអាចទាញយកកម្មវិធីបានទេ';
+
+  @override
   String get dailyLoanTitle => 'បង់រំលោះ ជាប្រចាំថ្ងៃ';
 
   @override

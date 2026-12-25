@@ -9,6 +9,50 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get testDriveHeader => 'Switch & Save';
+
+  @override
+  String get testDriveListen => 'Listen';
+
+  @override
+  String get testDriveComingSoon => 'Coming soon';
+
+  @override
+  String get testDriveRetry => 'Try again';
+
+  @override
+  String get testDriveLinkFailed => 'Could not open the link';
+
+  @override
+  String get testDriveTitle => 'Test drive events';
+
+  @override
+  String get testDriveEvsForYou => 'EVs for you';
+
+  @override
+  String get testDrivePickedForYou => 'Picked for your tuk-tuk';
+
+  @override
+  String get testDrivePlace => 'Place';
+
+  @override
+  String get testDriveDates => 'Dates';
+
+  @override
+  String testDriveUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get testDriveStories => 'Meet the EVs and their Grab drivers';
+
+  @override
+  String get testDriveNoEvents => 'No test drive events right now';
+
+  @override
+  String get testDriveLoadError => 'Could not load the events';
+
+  @override
   String get dailyLoanTitle => 'Daily auto-loan';
 
   @override

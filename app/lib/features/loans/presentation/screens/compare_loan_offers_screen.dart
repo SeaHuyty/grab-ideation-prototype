@@ -4,15 +4,23 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
 import '../../data/models/loan_comparison.dart';
 import '../../data/models/loan_offer.dart';
+import '../../data/repository/loan_repository.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
 import '../widgets/loan_offer_card.dart';
 import '../widgets/money_format.dart';
-import 'compare_loan_next_screen.dart';
+import 'what_to_bring_loader.dart';
 
 /// O.04V: lets a driver compare the loan offers for a vehicle.
 class CompareLoanOffersScreen extends StatelessWidget {
-  const CompareLoanOffersScreen({super.key, required this.comparison});
+  const CompareLoanOffersScreen({
+    super.key,
+    required this.repository,
+    required this.comparison,
+  });
+
+  /// Loads the chosen brand or bank for the next step, O.05V.
+  final LoanRepository repository;
 
   final LoanComparison comparison;
 
@@ -74,7 +82,14 @@ class CompareLoanOffersScreen extends StatelessWidget {
                       comparison.hasLowestBankInterest(offer),
                   onApply: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => const CompareLoanNextScreen(),
+                      builder: (_) => WhatToBringLoader(
+                        repository: repository,
+                        partnerName: offer.name,
+                        upfrontPayment: switch (offer) {
+                          BrandLoanOffer() => offer.upfrontPayment,
+                          BankLoanOffer() => null,
+                        },
+                      ),
                     ),
                   ),
                 ),

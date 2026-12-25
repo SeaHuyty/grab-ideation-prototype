@@ -7,6 +7,7 @@ import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
 import 'package:grab_driver/features/loans/data/models/loan_approval.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
+import 'package:grab_driver/features/loans/data/models/loan_partner.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
@@ -111,6 +112,10 @@ class _ManualRepository implements LoanRepository {
   @override
   Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle}) =>
       const MockLoanRepository().fetchLoanApproval(vehicle: vehicle);
+
+  @override
+  Future<LoanPartner> fetchLoanPartner({required String name}) =>
+      throw UnimplementedError();
 }
 
 /// Opens M.07 and ticks the consent.

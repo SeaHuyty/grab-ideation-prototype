@@ -85,7 +85,7 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
-  String get compareLoanLowestTag => 'ការប្រាក់ធនាគារទាបបំផុត';
+  String get compareLoanLowestTag => 'ការប្រាក់ទាបបំផុត';
 
   @override
   String get compareLoanPayUpfront => 'បង់មុន';
@@ -131,9 +131,6 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get compareLoanRetry => 'ព្យាយាមម្តងទៀត';
-
-  @override
-  String get compareLoanNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 
   @override
   String get checkApplyTitle => 'បង់រំលោះ';
@@ -300,5 +297,76 @@ class AppLocalizationsKm extends AppLocalizations {
   String get applicationApprovedRetry => 'ព្យាយាមម្តងទៀត';
 
   @override
-  String get applicationApprovedNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
+  String get whatToBringTitle => 'ឯកសារត្រូវយកមក';
+
+  @override
+  String whatToBringBrandHeadline(String brand) {
+    return 'ទៅ $brand ដើម្បីបញ្ចប់';
+  }
+
+  @override
+  String get whatToBringBankHeadline => 'ទៅធនាគារ';
+
+  @override
+  String get whatToBringContactBrand => 'ទាក់ទងម៉ាក';
+
+  @override
+  String get whatToBringContactBank => 'ទាក់ទងធនាគារ';
+
+  @override
+  String whatToBringContact(String person, String phone) {
+    return '$person · $phone';
+  }
+
+  @override
+  String get whatToBringCall => 'តេ';
+
+  @override
+  String get whatToBringTelegram => 'តេឡេក្រាម';
+
+  @override
+  String get whatToBringIdCard => 'អត្តសញ្ញាណប័ណ្ណ';
+
+  @override
+  String get whatToBringIdCardDetail => 'ឈ្មោះត្រូវដូចគណនី Grab របស់អ្នក';
+
+  @override
+  String get whatToBringFamilyBook => 'សៀវភៅគ្រួសារ';
+
+  @override
+  String get whatToBringFamilyBookDetail => 'យកច្បាប់ដើម មិនមែនច្បាប់ចម្លង';
+
+  @override
+  String whatToBringUpfront(String amount) {
+    return 'ប្រាក់បង់មុន · $amount';
+  }
+
+  @override
+  String get whatToBringUpfrontDetail => 'សាច់ប្រាក់ ឬ ABA Pay នៅហាង';
+
+  @override
+  String get whatToBringEarnings => 'ចំណូល Grab · 3 ខែចុងក្រោយ';
+
+  @override
+  String get whatToBringEarningsDetail => 'ទាញយកពី Grab Driver › ចំណូល';
+
+  @override
+  String whatToBringAddress(String address, String distance) {
+    return '$address · $distance គ.ម';
+  }
+
+  @override
+  String get whatToBringOpenMap => 'បើកក្នុង Google Maps ›';
+
+  @override
+  String get whatToBringDone => 'រួចរាល់';
+
+  @override
+  String get whatToBringComingSoon => 'នឹងមកដល់ឆាប់ៗ';
+
+  @override
+  String get whatToBringLoadError => 'មិនអាចផ្ទុកព័ត៌មានបានទេ';
+
+  @override
+  String get whatToBringRetry => 'ព្យាយាមម្តងទៀត';
 }

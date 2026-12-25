@@ -84,7 +84,6 @@
   },
   "compareLoanLoadError": "Could not load the loan offers",
   "compareLoanRetry": "Try again",
-  "compareLoanNextPlaceholder": "Coming soon",
   "checkApplyTitle": "Auto-loan",
   "checkApplyHeadline": "Check and apply",
   "checkApplySubtitle": "Already filled in from your Grab record",
@@ -183,5 +182,48 @@
   "applicationApprovedWhatToBring": "What to bring",
   "applicationApprovedLoadError": "Could not load the loan",
   "applicationApprovedRetry": "Try again",
-  "applicationApprovedNextPlaceholder": "Coming soon"
+  "whatToBringTitle": "What to bring",
+  "whatToBringBrandHeadline": "Visit {brand} to finish",
+  "@whatToBringBrandHeadline": {
+    "placeholders": {
+      "brand": { "type": "String" }
+    }
+  },
+  "whatToBringBankHeadline": "Visit the bank",
+  "whatToBringContactBrand": "Contact the brand",
+  "whatToBringContactBank": "Contact the bank",
+  "whatToBringContact": "{person} · {phone}",
+  "@whatToBringContact": {
+    "placeholders": {
+      "person": { "type": "String" },
+      "phone": { "type": "String" }
+    }
+  },
+  "whatToBringCall": "Call",
+  "whatToBringTelegram": "Telegram",
+  "whatToBringIdCard": "ID card",
+  "whatToBringIdCardDetail": "The name must match your Grab account",
+  "whatToBringFamilyBook": "Family book",
+  "whatToBringFamilyBookDetail": "Bring the original, not a copy",
+  "whatToBringUpfront": "Upfront payment · {amount}",
+  "@whatToBringUpfront": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "whatToBringUpfrontDetail": "Cash or ABA Pay at the showroom",
+  "whatToBringEarnings": "Grab earnings · last 3 months",
+  "whatToBringEarningsDetail": "Download it from Grab Driver › Earnings",
+  "whatToBringAddress": "{address} · {distance} km",
+  "@whatToBringAddress": {
+    "placeholders": {
+      "address": { "type": "String" },
+      "distance": { "type": "String" }
+    }
+  },
+  "whatToBringOpenMap": "Open in Google Maps ›",
+  "whatToBringDone": "Done",
+  "whatToBringComingSoon": "Coming soon",
+  "whatToBringLoadError": "Could not load the details",
+  "whatToBringRetry": "Try again"
 }

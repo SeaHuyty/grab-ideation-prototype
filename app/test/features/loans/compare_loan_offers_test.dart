@@ -6,13 +6,14 @@ import 'package:grab_driver/features/loans/data/models/loan_application.dart';
 import 'package:grab_driver/features/loans/data/models/loan_approval.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_offer.dart';
+import 'package:grab_driver/features/loans/data/models/loan_partner.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
-import 'package:grab_driver/features/loans/presentation/screens/compare_loan_next_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/compare_loan_offers_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/compare_loan_offers_screen.dart';
+import 'package:grab_driver/features/loans/presentation/screens/what_to_bring_screen.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/loan_colors.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/loan_offer_card.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
@@ -78,6 +79,10 @@ class _FailsOnceRepository implements LoanRepository {
 
   @override
   Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<LoanPartner> fetchLoanPartner({required String name}) =>
       throw UnimplementedError();
 }
 
@@ -156,7 +161,7 @@ void main() {
     ]);
     _expectInCard(1, [
       'ធនាគារ WOORI',
-      'ការប្រាក់ធនាគារទាបបំផុត',
+      'ការប្រាក់ទាបបំផុត',
       'ធនាគារ',
       'Woori Bank',
       'ការប្រាក់',
@@ -196,8 +201,7 @@ void main() {
       await tester.tapAt(tester.getCenter(row) + const Offset(110, 0));
       await tester.pumpAndSettle();
 
-      expect(find.byType(CompareLoanNextScreen), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.byType(WhatToBringScreen), findsOneWidget);
     });
   }
 
@@ -215,6 +219,7 @@ void main() {
     await tester.pumpWidget(
       _app(
         CompareLoanOffersScreen(
+          repository: const MockLoanRepository(),
           comparison: LoanComparison(
             vehicle: const Vehicle(
               id: 'volt',
@@ -273,7 +278,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(apply);
         await tester.pumpAndSettle();
-        expect(find.byType(CompareLoanNextScreen), findsOneWidget);
+        expect(find.byType(WhatToBringScreen), findsOneWidget);
       });
     }
   }

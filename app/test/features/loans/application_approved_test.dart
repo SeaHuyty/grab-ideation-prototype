@@ -5,18 +5,19 @@ import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
 import 'package:grab_driver/features/loans/data/models/loan_approval.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
+import 'package:grab_driver/features/loans/data/models/loan_partner.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_approved_loader.dart';
-import 'package:grab_driver/features/loans/presentation/screens/application_approved_next_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_approved_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_sent_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
+import 'package:grab_driver/features/loans/presentation/screens/what_to_bring_screen.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/consent_checkbox.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/listen_button.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/pickup_card.dart';
@@ -107,6 +108,10 @@ class _FailsOnceRepository implements LoanRepository {
     if (calls == 1) throw Exception('offline');
     return _repository.fetchLoanApproval(vehicle: vehicle);
   }
+
+  @override
+  Future<LoanPartner> fetchLoanPartner({required String name}) =>
+      throw UnimplementedError();
 }
 
 /// Goes from M.07 to M.09.
@@ -342,15 +347,14 @@ void main() {
     });
   }
 
-  testWidgets('What to bring opens the placeholder', (tester) async {
+  testWidgets('What to bring opens O.05V', (tester) async {
     await tester.pumpWidget(_app(_loader()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('What to bring'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ApplicationApprovedNextScreen), findsOneWidget);
-    expect(find.text('Coming soon'), findsOneWidget);
+    expect(find.byType(WhatToBringScreen), findsOneWidget);
   });
 
   for (final language in ['en', 'km']) {

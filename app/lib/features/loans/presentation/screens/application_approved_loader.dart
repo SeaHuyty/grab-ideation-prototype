@@ -72,6 +72,7 @@ class _ApplicationApprovedLoaderState extends State<ApplicationApprovedLoader> {
         }
 
         return ApplicationApprovedScreen(
+          repository: widget.repository,
           approval: approval,
           vehicle: widget.vehicle,
           plan: widget.plan,

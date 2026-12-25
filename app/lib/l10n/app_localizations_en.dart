@@ -139,9 +139,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareLoanRetry => 'Try again';
 
   @override
-  String get compareLoanNextPlaceholder => 'Coming soon';
-
-  @override
   String get checkApplyTitle => 'Auto-loan';
 
   @override
@@ -312,5 +309,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get applicationApprovedRetry => 'Try again';
 
   @override
-  String get applicationApprovedNextPlaceholder => 'Coming soon';
+  String get whatToBringTitle => 'What to bring';
+
+  @override
+  String whatToBringBrandHeadline(String brand) {
+    return 'Visit $brand to finish';
+  }
+
+  @override
+  String get whatToBringBankHeadline => 'Visit the bank';
+
+  @override
+  String get whatToBringContactBrand => 'Contact the brand';
+
+  @override
+  String get whatToBringContactBank => 'Contact the bank';
+
+  @override
+  String whatToBringContact(String person, String phone) {
+    return '$person · $phone';
+  }
+
+  @override
+  String get whatToBringCall => 'Call';
+
+  @override
+  String get whatToBringTelegram => 'Telegram';
+
+  @override
+  String get whatToBringIdCard => 'ID card';
+
+  @override
+  String get whatToBringIdCardDetail => 'The name must match your Grab account';
+
+  @override
+  String get whatToBringFamilyBook => 'Family book';
+
+  @override
+  String get whatToBringFamilyBookDetail => 'Bring the original, not a copy';
+
+  @override
+  String whatToBringUpfront(String amount) {
+    return 'Upfront payment · $amount';
+  }
+
+  @override
+  String get whatToBringUpfrontDetail => 'Cash or ABA Pay at the showroom';
+
+  @override
+  String get whatToBringEarnings => 'Grab earnings · last 3 months';
+
+  @override
+  String get whatToBringEarningsDetail =>
+      'Download it from Grab Driver › Earnings';
+
+  @override
+  String whatToBringAddress(String address, String distance) {
+    return '$address · $distance km';
+  }
+
+  @override
+  String get whatToBringOpenMap => 'Open in Google Maps ›';
+
+  @override
+  String get whatToBringDone => 'Done';
+
+  @override
+  String get whatToBringComingSoon => 'Coming soon';
+
+  @override
+  String get whatToBringLoadError => 'Could not load the details';
+
+  @override
+  String get whatToBringRetry => 'Try again';
 }

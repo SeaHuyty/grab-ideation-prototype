@@ -99,7 +99,7 @@ describe('Admin accounts (e2e)', () => {
     expect(body).toEqual({
       success: true,
       message: 'Logged in successfully',
-      data: { accessToken: expect.any(String), expiresIn: 3600, admin },
+      data: { accessToken: expect.any(String), expiresIn: 86_400, admin },
     });
 
     const response = await me(body.data.accessToken).expect(200);

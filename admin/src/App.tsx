@@ -1,7 +1,7 @@
-import Login from './pages/Login.tsx'
+import Router from './router.tsx'
 
 function App() {
-  return <Login />
+  return <Router />
 }
 
 export default App

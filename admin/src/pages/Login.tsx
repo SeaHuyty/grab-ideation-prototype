@@ -1,18 +1,37 @@
-import type { SubmitEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
+import { Navigate, useNavigate } from 'react-router'
 import loginImage from '../assets/login.png'
+import { login } from '../lib/auth.ts'
+import { getToken } from '../lib/session.ts'
 
 const inputClass =
   'mt-2 block w-full rounded-lg border border-gray-400 bg-white px-4 py-3 text-base text-gray-900 focus:border-brand focus:outline-2 focus:outline-brand'
 
 function Login() {
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const navigate = useNavigate()
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    // TODO: send the email and password to the backend once it has a login endpoint.
+    const form = new FormData(event.currentTarget)
+
+    setError('')
+    setSubmitting(true)
+    try {
+      await login(String(form.get('email')), String(form.get('password')))
+      await navigate('/dashboard', { replace: true })
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Something went wrong. Try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
+
+  if (getToken()) return <Navigate to="/dashboard" replace />
 
   return (
     <div className="flex min-h-dvh flex-col bg-white split:h-dvh split:flex-row">
-      {/* Banner on small or portrait screens, full-height panel on wide ones. */}
       <img
         src={loginImage}
         width={627}
@@ -55,14 +74,20 @@ function Login() {
               />
             </div>
 
+            {error && (
+              <p role="alert" className="text-sm font-medium text-red-700">
+                {error}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="w-full cursor-pointer rounded-lg bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              disabled={submitting}
+              className="w-full cursor-pointer rounded-lg bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-60"
             >
-              Log in
+              {submitting ? 'Logging in…' : 'Log in'}
             </button>
 
-            {/* TODO: open the reset password page once it exists. */}
             <button
               type="button"
               className="mx-auto block cursor-pointer rounded py-1 text-sm font-medium text-brand-dark hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"

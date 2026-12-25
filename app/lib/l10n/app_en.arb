@@ -137,5 +137,23 @@
   "checkApplyApply": "Apply",
   "checkApplyLoadError": "Could not load the loan",
   "checkApplyRetry": "Try again",
-  "checkApplyNextPlaceholder": "Coming soon"
+  "applicationSentTitle": "Auto-loan",
+  "applicationSentHeadline": "Application sent",
+  "applicationSentSubtitle": "Grab is checking your application",
+  "applicationSentAnswerIn": "Answer in",
+  "applicationSentToday": "Today",
+  "applicationSentMessage": "We will message you · no need to keep checking",
+  "applicationSentApplied": "Applied",
+  "applicationSentAppliedTime": "Today {time}",
+  "@applicationSentAppliedTime": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "applicationSentGrabCheck": "Grab check",
+  "applicationSentInProgress": "In progress",
+  "applicationSentAnswer": "Answer + what to bring",
+  "applicationSentOk": "OK",
+  "applicationSentSendError": "Could not send your application. Try again.",
+  "applicationSentNextPlaceholder": "Coming soon"
 }

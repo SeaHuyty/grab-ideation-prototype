@@ -54,5 +54,18 @@
   "checkApplyApply": "ដាក់ពាក្យ",
   "checkApplyLoadError": "មិនអាចផ្ទុកព័ត៌មានកម្ចីបានទេ",
   "checkApplyRetry": "ព្យាយាមម្តងទៀត",
-  "checkApplyNextPlaceholder": "នឹងមកដល់ឆាប់ៗ"
+  "applicationSentTitle": "បង់រំលោះ",
+  "applicationSentHeadline": "បានផ្ញើពាក្យ",
+  "applicationSentSubtitle": "Grab កំពុងពិនិត្យពាក្យរបស់អ្នក",
+  "applicationSentAnswerIn": "ចម្លើយក្នុង",
+  "applicationSentToday": "ថ្ងៃនេះ",
+  "applicationSentMessage": "យើងនឹងផ្ញើសារទៅអ្នក · មិនបាច់បើកកម្មវិធីរាល់ម៉ោងទេ",
+  "applicationSentApplied": "បានដាក់ពាក្យ",
+  "applicationSentAppliedTime": "ថ្ងៃនេះ {time}",
+  "applicationSentGrabCheck": "Grab ពិនិត្យ",
+  "applicationSentInProgress": "កំពុងធ្វើ",
+  "applicationSentAnswer": "ចម្លើយ និងរបស់ត្រូវយកមក",
+  "applicationSentOk": "យល់ហើយ",
+  "applicationSentSendError": "មិនអាចផ្ញើពាក្យបានទេ។ សូមព្យាយាមម្តងទៀត។",
+  "applicationSentNextPlaceholder": "នឹងមកដល់ឆាប់ៗ"
 }

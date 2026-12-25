@@ -422,11 +422,89 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get checkApplyRetry;
 
-  /// No description provided for @checkApplyNextPlaceholder.
+  /// No description provided for @applicationSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-loan'**
+  String get applicationSentTitle;
+
+  /// No description provided for @applicationSentHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent'**
+  String get applicationSentHeadline;
+
+  /// No description provided for @applicationSentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab is checking your application'**
+  String get applicationSentSubtitle;
+
+  /// No description provided for @applicationSentAnswerIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer in'**
+  String get applicationSentAnswerIn;
+
+  /// No description provided for @applicationSentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get applicationSentToday;
+
+  /// No description provided for @applicationSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We will message you · no need to keep checking'**
+  String get applicationSentMessage;
+
+  /// No description provided for @applicationSentApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get applicationSentApplied;
+
+  /// No description provided for @applicationSentAppliedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Today {time}'**
+  String applicationSentAppliedTime(String time);
+
+  /// No description provided for @applicationSentGrabCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab check'**
+  String get applicationSentGrabCheck;
+
+  /// No description provided for @applicationSentInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get applicationSentInProgress;
+
+  /// No description provided for @applicationSentAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer + what to bring'**
+  String get applicationSentAnswer;
+
+  /// No description provided for @applicationSentOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get applicationSentOk;
+
+  /// No description provided for @applicationSentSendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send your application. Try again.'**
+  String get applicationSentSendError;
+
+  /// No description provided for @applicationSentNextPlaceholder.
   ///
   /// In en, this message translates to:
   /// **'Coming soon'**
-  String get checkApplyNextPlaceholder;
+  String get applicationSentNextPlaceholder;
 }
 
 class _AppLocalizationsDelegate

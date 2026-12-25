@@ -205,5 +205,48 @@ class AppLocalizationsKm extends AppLocalizations {
   String get checkApplyRetry => 'ព្យាយាមម្តងទៀត';
 
   @override
-  String get checkApplyNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
+  String get applicationSentTitle => 'បង់រំលោះ';
+
+  @override
+  String get applicationSentHeadline => 'បានផ្ញើពាក្យ';
+
+  @override
+  String get applicationSentSubtitle => 'Grab កំពុងពិនិត្យពាក្យរបស់អ្នក';
+
+  @override
+  String get applicationSentAnswerIn => 'ចម្លើយក្នុង';
+
+  @override
+  String get applicationSentToday => 'ថ្ងៃនេះ';
+
+  @override
+  String get applicationSentMessage =>
+      'យើងនឹងផ្ញើសារទៅអ្នក · មិនបាច់បើកកម្មវិធីរាល់ម៉ោងទេ';
+
+  @override
+  String get applicationSentApplied => 'បានដាក់ពាក្យ';
+
+  @override
+  String applicationSentAppliedTime(String time) {
+    return 'ថ្ងៃនេះ $time';
+  }
+
+  @override
+  String get applicationSentGrabCheck => 'Grab ពិនិត្យ';
+
+  @override
+  String get applicationSentInProgress => 'កំពុងធ្វើ';
+
+  @override
+  String get applicationSentAnswer => 'ចម្លើយ និងរបស់ត្រូវយកមក';
+
+  @override
+  String get applicationSentOk => 'យល់ហើយ';
+
+  @override
+  String get applicationSentSendError =>
+      'មិនអាចផ្ញើពាក្យបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get applicationSentNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 }

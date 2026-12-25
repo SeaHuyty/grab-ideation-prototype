@@ -1,126 +1,646 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+When starting a new **NestJS project**, the most important thing is to establish a clean architecture, consistent coding standards, and good development practices from the beginning.
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+NestJS gives you a lot of structure out of the box, but it's easy to overcomplicate things or put business logic in the wrong places.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Here are the best practices I'd recommend for a professional, maintainable, and scalable NestJS application.
 
-## Description
+# **1. Start with a good project structure**
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+NestJS uses a modular architecture. Organize your application by **business features (modules)** rather than putting all controllers, services, and entities into separate global folders.
 
-## Project setup
+**Recommended structure:**
 
-```bash
-$ npm install
+```plaintext
+src/
+├── main.ts
+├── app.module.ts
+│
+├── common/
+│   ├── decorators/
+│   ├── filters/
+│   ├── guards/
+│   ├── interceptors/
+│   ├── pipes/
+│   └── utils/
+│
+├── config/
+│   ├── configuration.ts
+│   └── validation.ts
+│
+├── modules/
+│   ├── auth/
+│   │   ├── auth.module.ts
+│   │   ├── auth.controller.ts
+│   │   ├── auth.service.ts
+│   │   ├── strategies/
+│   │   └── dto/
+│   │
+│   ├── users/
+│   │   ├── users.module.ts
+│   │   ├── users.controller.ts
+│   │   ├── users.service.ts
+│   │   ├── dto/
+│   │   └── entities/
+│   │
+│   └── products/
+│       ├── products.module.ts
+│       ├── products.controller.ts
+│       ├── products.service.ts
+│       ├── dto/
+│       └── entities/
+│
+└── database/
+    ├── migrations/
+    └── database.module.ts
 ```
 
-## Compile and run the project
+**Why this structure?**
 
-```bash
-# development
-$ npm run start
+- Each module owns a specific business domain.
+- Easier to maintain and test.
+- Easier for multiple developers to work independently.
+- Reduces unnecessary dependencies between features.
 
-# watch mode
-$ npm run start:dev
+My recommendation: Start with a modular monolith. Don't introduce microservices unless you have a genuine reason.
 
-# production mode
-$ npm run start:prod
+# **2. Follow the Single Responsibility Principle**
+
+Understand the responsibility of each NestJS component.
+
+| Component   | Responsibility                              |
+| ----------- | ------------------------------------------- |
+| Controller  | Handle HTTP requests and responses          |
+| Service     | Handle business logic                       |
+| Module      | Organize related components                 |
+| DTO         | Define and validate input data              |
+| Guard       | Handle authorization/authentication         |
+| Pipe        | Validate and transform input                |
+| Interceptor | Handle cross-cutting request/response logic |
+| Filter      | Handle exceptions                           |
+
+For example:
+
+**Bad practice — putting business logic in controllers:**
+
+```typescript
+@Post()
+async createUser(@Body() body: any) {
+  const user = await this.prisma.user.create({
+    data: body,
+  });
+
+  return user;
+}
 ```
 
-## Run tests
+**Better practice — delegate to a service:**
 
-```bash
-# unit tests
-$ npm run test
+Controller:
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+```typescript
+@Post()
+createUser(@Body() dto: CreateUserDto) {
+  return this.usersService.create(dto);
+}
 ```
 
-## Deployment
+Service:
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+```typescript
+@Injectable()
+export class UsersService {
+  constructor(private readonly prisma: PrismaService) {}
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+  async create(dto: CreateUserDto) {
+    return this.prisma.user.create({
+      data: dto,
+    });
+  }
+}
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Keep controllers thin and services responsible for business operations.
 
-## Observability
+# **3. Always use DTOs**
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+DTOs (Data Transfer Objects) define what data your API accepts.
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+Avoid using `any` or passing raw request bodies directly into your database.
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+Install:
 
 ```bash
-$ npx @nestjs/observe link
+npm install class-validator class-transformer
 ```
 
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+Example:
 
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
+```typescript
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  MinLength,
+} from 'class-validator';
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+export class CreateUserDto {
+  @IsString()
+  @IsNotEmpty()
+  name: string;
 
-## Resources
+  @IsEmail()
+  email: string;
 
-Check out a few resources that may come in handy when working with NestJS:
+  @IsString()
+  @MinLength(8)
+  password: string;
+}
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Enable global validation in `main.ts`:
 
-## Support
+```typescript
+app.useGlobalPipes(
+  new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+  }),
+);
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+These options:
 
-## Stay in touch
+- `whitelist`: Removes properties without validation decorators.
+- `forbidNonWhitelisted`: Rejects unexpected properties.
+- `transform`: Converts incoming values to expected DTO types where possible.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+This is one of the most important things to configure early.
 
-## License
+# **4. Set up environment configuration properly**
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Never hardcode database credentials, API keys, JWT secrets, or other sensitive configuration.
+
+Install:
+
+```bash
+npm install @nestjs/config
+```
+
+In `app.module.ts`:
+
+```typescript
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+  ],
+})
+export class AppModule {}
+```
+
+Access environment variables through `ConfigService`:
+
+```typescript
+constructor(private configService: ConfigService) {}
+
+const databaseUrl = this.configService.get<string>('DATABASE_URL');
+```
+
+Recommended environment files:
+
+```plaintext
+.env
+.env.development
+.env.test
+.env.production
+```
+
+Also:
+
+- Add `.env` to `.gitignore`.
+- Commit an `.env.example` with placeholder values.
+- Validate required environment variables at startup.
+- Never expose secrets through API responses.
+
+For new projects, consider Zod for configuration validation.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.nestjs.com\&sz=32)
+
+NestJS - A progressive Node.js framework+1
+
+
+
+# **5. Use dependency injection instead of manually creating instances**
+
+NestJS has a powerful dependency injection system. Take advantage of it.
+
+**Avoid:**
+
+```typescript
+const usersService = new UsersService();
+```
+
+**Prefer:**
+
+```typescript
+@Injectable()
+export class OrdersService {
+  constructor(
+    private readonly usersService: UsersService,
+  ) {}
+}
+```
+
+Register and export providers through modules when another module needs them.
+
+```typescript
+@Module({
+  providers: [UsersService],
+  exports: [UsersService],
+})
+export class UsersModule {}
+```
+
+Then import `UsersModule` where needed.
+
+Benefits:
+
+- Easier unit testing.
+- Easier mocking.
+- Better separation of concerns.
+- Less tightly coupled code.
+
+Avoid making everything global. Export only what other modules actually need.
+
+# **6. Establish API response and error conventions**
+
+Keep your API responses consistent.
+
+For example:
+
+```json
+{
+  "success": true,
+  "message": "User retrieved successfully",
+  "data": {
+    "id": 1,
+    "name": "John"
+  }
+}
+```
+
+For errors, use NestJS built-in HTTP exceptions:
+
+```typescript
+import {
+  NotFoundException,
+  Injectable,
+} from '@nestjs/common';
+
+@Injectable()
+export class UsersService {
+  async findOne(id: number) {
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return user;
+  }
+}
+```
+
+Common exceptions:
+
+| Exception                      | HTTP status |
+| ------------------------------ | ----------- |
+| `BadRequestException`          | 400         |
+| `UnauthorizedException`        | 401         |
+| `ForbiddenException`           | 403         |
+| `NotFoundException`            | 404         |
+| `ConflictException`            | 409         |
+| `InternalServerErrorException` | 500         |
+
+**Important:** Don't expose internal database errors, stack traces, or sensitive information to clients.
+
+You can introduce a global exception filter or response interceptor later if your application needs a consistent API response format.
+
+# **7. Take security seriously from day one**
+
+Security should not be something you add at the end.
+
+My recommended baseline:
+
+| Practice                 | Recommended tool                |
+| ------------------------ | ------------------------------- |
+| Authentication           | Passport / JWT                  |
+| Authorization            | Guards and roles                |
+| Password hashing         | Argon2 or bcrypt                |
+| Input validation         | class-validator                 |
+| Rate limiting            | `@nestjs/throttler`             |
+| Security headers         | Helmet                          |
+| CORS                     | NestJS CORS configuration       |
+| SQL injection prevention | Prisma or parameterized queries |
+
+Example:
+
+```bash
+npm install helmet @nestjs/throttler
+```
+
+In `main.ts`:
+
+```typescript
+import helmet from 'helmet';
+
+app.use(helmet());
+
+app.enableCors({
+  origin: process.env.FRONTEND_URL,
+  credentials: true,
+});
+```
+
+For production:
+
+- Never store plain-text passwords.
+- Never trust user-provided roles.
+- Validate authorization on the server.
+- Restrict CORS to trusted origins.
+- Apply rate limiting to sensitive endpoints.
+- Avoid logging passwords, tokens, or sensitive personal information.
+
+# **8. Use a database abstraction properly**
+
+If you're using PostgreSQL, I'd recommend considering:
+
+- Prisma — excellent developer experience and type safety.
+- TypeORM — integrates naturally with NestJS and supports entity-based patterns.
+
+For example, with Prisma:
+
+```plaintext
+modules/
+└── users/
+    ├── users.module.ts
+    ├── users.controller.ts
+    ├── users.service.ts
+    └── dto/
+        ├── create-user.dto.ts
+        └── update-user.dto.ts
+
+database/
+├── prisma.module.ts
+└── prisma.service.ts
+```
+
+Best practices:
+
+- Keep database access out of controllers.
+- Use migrations rather than manually modifying production databases.
+- Use transactions when multiple database operations must succeed together.
+- Add indexes for frequently queried columns.
+- Avoid returning internal database fields unnecessarily.
+- Don't expose ORM models directly as your public API contract.
+
+# **9. Write tests from the beginning**
+
+Don't wait until the project becomes large.
+
+NestJS supports several testing approaches:
+
+| Test type         | What it tests                                  |
+| ----------------- | ---------------------------------------------- |
+| Unit tests        | Individual services and functions              |
+| Integration tests | Interaction between components and database    |
+| E2E tests         | Actual HTTP endpoints and application behavior |
+
+Example unit test:
+
+```typescript
+describe('UsersService', () => {
+  let service: UsersService;
+
+  const mockPrisma = {
+    user: {
+      findUnique: jest.fn(),
+    },
+  };
+
+  beforeEach(async () => {
+    const module = await Test.createTestingModule({
+      providers: [
+        UsersService,
+        {
+          provide: PrismaService,
+          useValue: mockPrisma,
+        },
+      ],
+    }).compile();
+
+    service = module.get<UsersService>(UsersService);
+  });
+
+  it('should be defined', () => {
+    expect(service).toBeDefined();
+  });
+});
+```
+
+Test important business rules, authorization, validation, and failure cases—not just whether a service exists.
+
+See the [official NestJS testing documentation](https://docs.nestjs.com/fundamentals/testing?utm_source=chatgpt.com).
+
+# **10. Use pagination, filtering, and sorting**
+
+Avoid returning thousands of records from a single endpoint.
+
+Instead of:
+
+```typescript
+@Get()
+findAll() {
+  return this.usersService.findAll();
+}
+```
+
+Use pagination:
+
+```typescript
+@Get()
+findAll(@Query() query: PaginationDto) {
+  return this.usersService.findAll(query);
+}
+```
+
+Example DTO:
+
+```typescript
+export class PaginationDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  limit = 10;
+}
+```
+
+A typical response:
+
+```json
+{
+  "data": [],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 100,
+    "totalPages": 10
+  }
+}
+```
+
+Also consider:
+
+- Search
+- Filtering
+- Sorting
+- Maximum page size
+- Database indexes
+
+# **11. Document your API**
+
+Use Swagger so frontend developers and other backend developers can understand your API without reading all your source code.
+
+Install:
+
+```bash
+npm install @nestjs/swagger
+```
+
+Configure it in `main.ts`:
+
+```typescript
+const config = new DocumentBuilder()
+  .setTitle('My API')
+  .setDescription('API documentation')
+  .setVersion('1.0')
+  .addBearerAuth()
+  .build();
+
+const document = SwaggerModule.createDocument(app, config);
+
+SwaggerModule.setup('api/docs', app, document);
+```
+
+Add decorators to your controllers and DTOs:
+
+```typescript
+@ApiTags('Users')
+@Controller('users')
+export class UsersController {
+  // endpoints
+}
+```
+
+Your API documentation will be available at:
+
+```plaintext
+http://localhost:3000/api/docs
+```
+
+# **12. Establish coding standards**
+
+Consistency becomes extremely important when multiple developers work on the same project.
+
+My recommendations:
+
+| Area         | Recommendation                      |
+| ------------ | ----------------------------------- |
+| TypeScript   | Enable strict mode                  |
+| Naming       | camelCase for variables and methods |
+| Classes      | PascalCase                          |
+| Constants    | UPPER_SNAKE_CASE where appropriate  |
+| Formatting   | Prettier                            |
+| Linting      | ESLint                              |
+| Git commits  | Conventional Commits                |
+| Dependencies | Avoid unnecessary packages          |
+
+Some important rules:
+
+1. Avoid `any`; use proper types.
+2. Avoid unnecessary `@Global()` modules.
+3. Avoid circular dependencies and `forwardRef()` where possible.
+4. Keep functions small and focused.
+5. Avoid deeply nested business logic.
+6. Don't create abstractions before you need them.
+7. Use async/await consistently.
+8. Keep TypeScript strict mode enabled.
+
+# **13. Prepare for production**
+
+Before deploying, consider these things:
+
+- Structured logging.
+- Health check endpoints.
+- Graceful shutdown.
+- Database connection management.
+- Environment-specific configuration.
+- Docker support.
+- CI/CD pipelines.
+- Monitoring and error tracking.
+- Database backup strategy.
+
+Useful NestJS packages:
+
+| Package             | Purpose           |
+| ------------------- | ----------------- |
+| `@nestjs/terminus`  | Health checks     |
+| `@nestjs/throttler` | Rate limiting     |
+| `@nestjs/swagger`   | API documentation |
+| `@nestjs/config`    | Configuration     |
+| `@nestjs/bullmq`    | Background jobs   |
+| `@nestjs/schedule`  | Scheduled tasks   |
+
+See the [official NestJS documentation](https://docs.nestjs.com/?utm_source=chatgpt.com) for the full package ecosystem.
+
+# **My recommended architecture**
+
+For most business applications, I'd start with this:
+
+**HTTP Layer**
+
+Controllers · DTOs · Guards · Pipes
+
+**Business Layer**
+
+Services · Business rules · Domain logic
+
+**Data Access Layer**
+
+Repositories (when useful) · Prisma / TypeORM
+
+**Database**
+
+PostgreSQL / MySQL
+
+This is a good starting point without introducing unnecessary complexity.
+
+## **One final recommendation**
+
+Don't try to implement every enterprise pattern immediately. Start with a modular monolith, keep boundaries clean, write tests, and introduce additional architectural patterns when the requirements justify them.

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grab_ideation_app/features/loans/models/daily_loan_offer.dart';
-import 'package:grab_ideation_app/features/loans/models/loan_comparison.dart';
-import 'package:grab_ideation_app/features/loans/models/loan_offer.dart';
-import 'package:grab_ideation_app/features/loans/models/vehicle.dart';
-import 'package:grab_ideation_app/features/loans/repository/loan_repository.dart';
-import 'package:grab_ideation_app/features/loans/repository/mock_loan_repository.dart';
-import 'package:grab_ideation_app/features/loans/screens/compare_loan_next_screen.dart';
-import 'package:grab_ideation_app/features/loans/screens/compare_loan_offers_loader.dart';
-import 'package:grab_ideation_app/features/loans/screens/compare_loan_offers_screen.dart';
-import 'package:grab_ideation_app/features/loans/widgets/loan_colors.dart';
-import 'package:grab_ideation_app/features/loans/widgets/loan_offer_card.dart';
-import 'package:grab_ideation_app/l10n/app_localizations.dart';
+import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
+import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
+import 'package:grab_driver/features/loans/data/models/loan_offer.dart';
+import 'package:grab_driver/features/loans/data/models/vehicle.dart';
+import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
+import 'package:grab_driver/features/loans/presentation/screens/compare_loan_next_screen.dart';
+import 'package:grab_driver/features/loans/presentation/screens/compare_loan_offers_loader.dart';
+import 'package:grab_driver/features/loans/presentation/screens/compare_loan_offers_screen.dart';
+import 'package:grab_driver/features/loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/features/loans/presentation/widgets/loan_offer_card.dart';
+import 'package:grab_driver/l10n/app_localizations.dart';
 
 Widget _app(Widget home, {String language = 'en', double textScale = 1}) {
   return MaterialApp(

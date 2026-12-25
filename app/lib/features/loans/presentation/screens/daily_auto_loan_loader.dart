@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
-import '../models/daily_loan_offer.dart';
-import '../repository/loan_repository.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/models/daily_loan_offer.dart';
+import '../../data/repository/loan_repository.dart';
 import 'daily_auto_loan_screen.dart';
 
 /// Loads an offer from [repository] and opens [DailyAutoLoanScreen] with it.

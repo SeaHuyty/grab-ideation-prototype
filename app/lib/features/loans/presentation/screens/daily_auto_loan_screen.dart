@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
-import '../models/loan_plan.dart';
-import '../models/vehicle.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/ui/back_button.dart';
+import '../../data/models/loan_plan.dart';
+import '../../data/models/vehicle.dart';
 import '../widgets/daily_payment_card.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
@@ -33,11 +34,7 @@ class DailyAutoLoanScreen extends StatelessWidget {
         foregroundColor: LoanColors.text,
         centerTitle: true,
         toolbarHeight: 44,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => Navigator.maybePop(context),
-        ),
+        leading: const AppBackButton(),
         title: Text(
           l10n.dailyLoanTitle,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),

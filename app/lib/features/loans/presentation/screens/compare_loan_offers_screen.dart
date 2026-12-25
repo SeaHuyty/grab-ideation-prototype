@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
-import '../models/loan_comparison.dart';
-import '../models/loan_offer.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/ui/back_button.dart';
+import '../../data/models/loan_comparison.dart';
+import '../../data/models/loan_offer.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
 import '../widgets/loan_offer_card.dart';
@@ -28,11 +29,7 @@ class CompareLoanOffersScreen extends StatelessWidget {
         foregroundColor: LoanColors.text,
         centerTitle: true,
         toolbarHeight: 44,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => Navigator.maybePop(context),
-        ),
+        leading: const AppBackButton(),
         title: Text(
           l10n.compareLoanTitle,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),

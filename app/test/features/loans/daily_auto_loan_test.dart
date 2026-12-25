@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grab_ideation_app/features/loans/models/daily_loan_offer.dart';
-import 'package:grab_ideation_app/features/loans/models/loan_comparison.dart';
-import 'package:grab_ideation_app/features/loans/models/loan_plan.dart';
-import 'package:grab_ideation_app/features/loans/models/vehicle.dart';
-import 'package:grab_ideation_app/features/loans/repository/loan_repository.dart';
-import 'package:grab_ideation_app/features/loans/repository/mock_loan_repository.dart';
-import 'package:grab_ideation_app/features/loans/screens/daily_auto_loan_loader.dart';
-import 'package:grab_ideation_app/features/loans/screens/daily_auto_loan_next_screen.dart';
-import 'package:grab_ideation_app/features/loans/screens/daily_auto_loan_screen.dart';
-import 'package:grab_ideation_app/l10n/app_localizations.dart';
-import 'package:grab_ideation_app/main.dart';
+import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
+import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
+import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
+import 'package:grab_driver/features/loans/data/models/vehicle.dart';
+import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
+import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
+import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_next_screen.dart';
+import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
+import 'package:grab_driver/l10n/app_localizations.dart';
+import 'package:grab_driver/main.dart';
 
 Widget _app(Widget home, {String language = 'en', double textScale = 1}) {
   return MaterialApp(

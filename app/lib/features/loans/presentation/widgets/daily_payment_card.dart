@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
-import '../models/loan_plan.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/models/loan_plan.dart';
 import 'loan_colors.dart';
 import 'money_format.dart';
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
-import '../models/loan_comparison.dart';
-import '../repository/loan_repository.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/models/loan_comparison.dart';
+import '../../data/repository/loan_repository.dart';
 import 'compare_loan_offers_screen.dart';
 
 /// Loads the offers from [repository] and opens [CompareLoanOffersScreen].

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Placeholder for M.07, the step after the daily auto-loan screen.
 class DailyAutoLoanNextScreen extends StatelessWidget {

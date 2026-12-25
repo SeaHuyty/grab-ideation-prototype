@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Placeholder for the step after a driver applies for a loan offer.
 class CompareLoanNextScreen extends StatelessWidget {

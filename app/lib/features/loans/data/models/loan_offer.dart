@@ -2,7 +2,7 @@
 sealed class LoanOffer {
   const LoanOffer({
     required this.name,
-    required this.logoAsset,
+    this.logoAsset,
     required this.monthlyPayment,
     required this.termYears,
     required this.acceptsBadCbc,
@@ -11,8 +11,9 @@ sealed class LoanOffer {
   /// Who the driver applies to, such as "WEGO" or "Woori Bank".
   final String name;
 
-  /// Asset path of the logo. A neutral icon shows if it is missing.
-  final String logoAsset;
+  /// Asset path of the logo. A neutral icon shows if the file is missing, and
+  /// nothing shows if this is null.
+  final String? logoAsset;
 
   final double monthlyPayment;
   final int termYears;
@@ -25,7 +26,7 @@ sealed class LoanOffer {
 class BrandLoanOffer extends LoanOffer {
   const BrandLoanOffer({
     required super.name,
-    required super.logoAsset,
+    super.logoAsset,
     required super.monthlyPayment,
     required super.termYears,
     required super.acceptsBadCbc,
@@ -39,7 +40,7 @@ class BrandLoanOffer extends LoanOffer {
 class BankLoanOffer extends LoanOffer {
   const BankLoanOffer({
     required super.name,
-    required super.logoAsset,
+    super.logoAsset,
     required super.monthlyPayment,
     required super.termYears,
     required super.acceptsBadCbc,

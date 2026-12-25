@@ -55,13 +55,16 @@ class _FailsOnceRepository implements LoanRepository {
   int calls = 0;
 
   @override
-  Future<DailyLoanOffer> fetchDailyLoanOffer() => throw UnimplementedError();
+  Future<DailyLoanOffer> fetchDailyLoanOffer({required String vehicleId}) =>
+      throw UnimplementedError();
 
   @override
-  Future<LoanComparison> fetchLoanComparison() async {
+  Future<LoanComparison> fetchLoanComparison({
+    required String vehicleId,
+  }) async {
     calls++;
     if (calls == 1) throw Exception('offline');
-    return const MockLoanRepository().fetchLoanComparison();
+    return const MockLoanRepository().fetchLoanComparison(vehicleId: vehicleId);
   }
 
   @override
@@ -79,7 +82,10 @@ class _FailsOnceRepository implements LoanRepository {
 }
 
 void main() {
-  const loader = CompareLoanOffersLoader(repository: MockLoanRepository());
+  const loader = CompareLoanOffersLoader(
+    repository: MockLoanRepository(),
+    vehicleId: 'wego',
+  );
 
   testWidgets('shows both offers in English', (tester) async {
     _setPhoneSize(tester, const Size(375, 812));
@@ -211,7 +217,9 @@ void main() {
         CompareLoanOffersScreen(
           comparison: LoanComparison(
             vehicle: const Vehicle(
+              id: 'volt',
               name: 'Volt',
+              brand: 'Volt',
               type: VehicleType.tukTuk,
               price: 5000,
               imageAsset: 'assets/images/vehicles/missing.png',
@@ -232,7 +240,12 @@ void main() {
 
   testWidgets('can retry after a failed load', (tester) async {
     await tester.pumpWidget(
-      _app(CompareLoanOffersLoader(repository: _FailsOnceRepository())),
+      _app(
+        CompareLoanOffersLoader(
+          repository: _FailsOnceRepository(),
+          vehicleId: 'wego',
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Could not load the loan offers'), findsOneWidget);

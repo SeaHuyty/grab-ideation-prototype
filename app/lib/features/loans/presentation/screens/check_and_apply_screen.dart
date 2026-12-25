@@ -142,7 +142,7 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
                     ),
                     ConsentCheckbox(
                       value: _agreed,
-                      label: l10n.checkApplyConsent(widget.vehicle.name),
+                      label: l10n.checkApplyConsent(widget.vehicle.brand),
                       onChanged: (value) => setState(() => _agreed = value),
                     ),
                   ],

@@ -97,20 +97,25 @@ class _Header extends StatelessWidget {
     required this.tag,
   });
 
-  final String logoAsset;
+  /// Only the title shows when this is null.
+  final String? logoAsset;
+
   final String title;
   final String? tag;
 
   @override
   Widget build(BuildContext context) {
+    final logoAsset = this.logoAsset;
     final tag = this.tag;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
       child: Row(
         children: [
-          PartnerLogo(asset: logoAsset),
-          const SizedBox(width: 8),
+          if (logoAsset != null) ...[
+            PartnerLogo(asset: logoAsset),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Text(
               title,

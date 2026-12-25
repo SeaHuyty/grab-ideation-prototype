@@ -8,6 +8,190 @@ import '../models/loan_plan.dart';
 import '../models/vehicle.dart';
 import 'loan_repository.dart';
 
+typedef _VehicleLoans = ({
+  Vehicle vehicle,
+  LoanPlan dailyPlan,
+  List<LoanOffer> offers,
+});
+
+/// Every vehicle with its loans, by vehicle id. To add a vehicle, add it here.
+const _loansByVehicleId = <String, _VehicleLoans>{
+  'wego': (
+    vehicle: Vehicle(
+      id: 'wego',
+      name: 'WEGO',
+      brand: 'WEGO',
+      type: VehicleType.tukTuk,
+      price: 3900,
+      imageAsset: 'assets/images/vehicles/wego.png',
+    ),
+    dailyPlan: LoanPlan(
+      depositPercent: 20,
+      dailyEarnings: 22,
+      dailyPayment: 3,
+      termMonths: 36,
+    ),
+    offers: [
+      BrandLoanOffer(
+        name: 'WEGO',
+        logoAsset: 'assets/images/partners/wego.png',
+        upfrontPayment: 300,
+        monthlyPayment: 100,
+        termYears: 3,
+        acceptsBadCbc: true,
+      ),
+      BankLoanOffer(
+        name: 'Woori Bank',
+        shortName: 'WOORI',
+        logoAsset: 'assets/images/partners/woori.png',
+        yearlyInterestPercent: 9.5,
+        monthlyPayment: 125,
+        termYears: 3,
+        acceptsBadCbc: false,
+      ),
+    ],
+  ),
+  'chetak': (
+    vehicle: Vehicle(
+      id: 'chetak',
+      name: 'Chetak',
+      brand: 'Chetak',
+      type: VehicleType.motorbike,
+      price: 1600,
+      imageAsset: 'assets/images/vehicles/chetak.png',
+    ),
+    dailyPlan: LoanPlan(
+      depositPercent: 20,
+      dailyEarnings: 15,
+      dailyPayment: 1.20,
+      termMonths: 36,
+    ),
+    offers: [
+      BrandLoanOffer(
+        name: 'Chetak',
+        upfrontPayment: 150,
+        monthlyPayment: 50,
+        termYears: 3,
+        acceptsBadCbc: false,
+      ),
+      BankLoanOffer(
+        name: 'ABA Bank',
+        shortName: 'ABA',
+        logoAsset: 'assets/images/partners/aba.png',
+        yearlyInterestPercent: 9,
+        monthlyPayment: 47,
+        termYears: 3,
+        acceptsBadCbc: true,
+      ),
+    ],
+  ),
+  'byd_m6': (
+    vehicle: Vehicle(
+      id: 'byd_m6',
+      name: 'BYD M6',
+      brand: 'BYD',
+      type: VehicleType.car,
+      price: 32900,
+      imageAsset: 'assets/images/vehicles/byd_m6.png',
+    ),
+    dailyPlan: LoanPlan(
+      depositPercent: 20,
+      dailyEarnings: 45,
+      dailyPayment: 14,
+      termMonths: 60,
+    ),
+    offers: [
+      BrandLoanOffer(
+        name: 'BYD',
+        logoAsset: 'assets/images/partners/byd.png',
+        upfrontPayment: 1000,
+        monthlyPayment: 660,
+        termYears: 5,
+        acceptsBadCbc: true,
+      ),
+      BankLoanOffer(
+        name: 'ABA Bank',
+        shortName: 'ABA',
+        logoAsset: 'assets/images/partners/aba.png',
+        yearlyInterestPercent: 7.5,
+        monthlyPayment: 639,
+        termYears: 5,
+        acceptsBadCbc: false,
+      ),
+    ],
+  ),
+  'changan_eado': (
+    vehicle: Vehicle(
+      id: 'changan_eado',
+      name: 'Changan EADO EV',
+      brand: 'Changan',
+      type: VehicleType.car,
+      price: 16900,
+      imageAsset: 'assets/images/vehicles/changan_eado.png',
+    ),
+    dailyPlan: LoanPlan(
+      depositPercent: 20,
+      dailyEarnings: 40,
+      dailyPayment: 8,
+      termMonths: 60,
+    ),
+    offers: [
+      BrandLoanOffer(
+        name: 'Changan',
+        logoAsset: 'assets/images/partners/changan.png',
+        upfrontPayment: 500,
+        monthlyPayment: 345,
+        termYears: 5,
+        acceptsBadCbc: false,
+      ),
+      BankLoanOffer(
+        name: 'Woori Bank',
+        shortName: 'WOORI',
+        logoAsset: 'assets/images/partners/woori.png',
+        yearlyInterestPercent: 8,
+        monthlyPayment: 333,
+        termYears: 5,
+        acceptsBadCbc: false,
+      ),
+    ],
+  ),
+  'gac_aion_y_plus': (
+    vehicle: Vehicle(
+      id: 'gac_aion_y_plus',
+      name: 'GAC Aion Y Plus',
+      brand: 'GAC Aion',
+      type: VehicleType.car,
+      price: 26000,
+      imageAsset: 'assets/images/vehicles/gac_aion_y_plus.png',
+    ),
+    dailyPlan: LoanPlan(
+      depositPercent: 20,
+      dailyEarnings: 45,
+      dailyPayment: 12,
+      termMonths: 60,
+    ),
+    offers: [
+      BrandLoanOffer(
+        name: 'GAC Aion',
+        logoAsset: 'assets/images/partners/gac_aion.png',
+        upfrontPayment: 800,
+        monthlyPayment: 525,
+        termYears: 5,
+        acceptsBadCbc: false,
+      ),
+      BankLoanOffer(
+        name: 'ABA Bank',
+        shortName: 'ABA',
+        logoAsset: 'assets/images/partners/aba.png',
+        yearlyInterestPercent: 7.9,
+        monthlyPayment: 510,
+        termYears: 5,
+        acceptsBadCbc: true,
+      ),
+    ],
+  ),
+};
+
 class MockLoanRepository implements LoanRepository {
   const MockLoanRepository({this.now = DateTime.now});
 
@@ -15,52 +199,19 @@ class MockLoanRepository implements LoanRepository {
   final DateTime Function() now;
 
   @override
-  Future<DailyLoanOffer> fetchDailyLoanOffer() async {
-    return const DailyLoanOffer(
-      vehicle: Vehicle(
-        name: 'WEGO',
-        type: VehicleType.tukTuk,
-        price: 3900,
-        imageAsset: 'assets/images/vehicles/wego.png',
-      ),
-      plan: LoanPlan(
-        depositPercent: 20,
-        dailyEarnings: 22,
-        dailyPayment: 3,
-        termMonths: 36,
-      ),
-    );
+  Future<DailyLoanOffer> fetchDailyLoanOffer({
+    required String vehicleId,
+  }) async {
+    final loans = _loansFor(vehicleId);
+    return DailyLoanOffer(vehicle: loans.vehicle, plan: loans.dailyPlan);
   }
 
   @override
-  Future<LoanComparison> fetchLoanComparison() async {
-    return const LoanComparison(
-      vehicle: Vehicle(
-        name: 'WEGO',
-        type: VehicleType.tukTuk,
-        price: 3900,
-        imageAsset: 'assets/images/vehicles/wego.png',
-      ),
-      offers: [
-        BrandLoanOffer(
-          name: 'WEGO',
-          logoAsset: 'assets/images/partners/wego.png',
-          upfrontPayment: 300,
-          monthlyPayment: 100,
-          termYears: 3,
-          acceptsBadCbc: true,
-        ),
-        BankLoanOffer(
-          name: 'Woori Bank',
-          shortName: 'WOORI',
-          logoAsset: 'assets/images/partners/woori.png',
-          yearlyInterestPercent: 9.5,
-          monthlyPayment: 125,
-          termYears: 3,
-          acceptsBadCbc: false,
-        ),
-      ],
-    );
+  Future<LoanComparison> fetchLoanComparison({
+    required String vehicleId,
+  }) async {
+    final loans = _loansFor(vehicleId);
+    return LoanComparison(vehicle: loans.vehicle, offers: loans.offers);
   }
 
   @override
@@ -90,10 +241,14 @@ class MockLoanRepository implements LoanRepository {
   Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle}) async {
     return LoanApproval(
       pickupDate: _pickupDate(),
-      pickupPlace: '${vehicle.name} shop, Toul Kork',
-      khmerPickupPlace: 'ហាង ${vehicle.name} ទួលគោក',
+      pickupPlace: '${vehicle.brand} shop, Toul Kork',
+      khmerPickupPlace: 'ហាង ${vehicle.brand} ទួលគោក',
     );
   }
+
+  _VehicleLoans _loansFor(String vehicleId) =>
+      _loansByVehicleId[vehicleId] ??
+      (throw UnknownVehicleException(vehicleId));
 
   /// Three days from today, or the Monday after if that is a Sunday, because
   /// the showroom is closed on Sundays.

@@ -78,7 +78,7 @@ class DailyAutoLoanScreen extends StatelessWidget {
                       depositAmount: plan.depositFor(vehicle.price),
                     ),
                     const SizedBox(height: 10),
-                    DailyPaymentCard(vehicleName: vehicle.name, plan: plan),
+                    DailyPaymentCard(brand: vehicle.brand, plan: plan),
                   ],
                 ),
               ),

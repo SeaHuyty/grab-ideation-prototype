@@ -21,16 +21,17 @@
   "@dailyLoanPerDay": {
     "placeholders": { "amount": { "type": "String" } }
   },
-  "dailyLoanTerms": "Taken from Grab earnings · Grab pays {vehicle} monthly · {months} months",
+  "dailyLoanTerms": "Taken from Grab earnings · Grab pays {brand} monthly · {months} months",
   "@dailyLoanTerms": {
     "placeholders": {
-      "vehicle": { "type": "String" },
+      "brand": { "type": "String" },
       "months": { "type": "int" }
     }
   },
   "dailyLoanContinue": "Continue",
   "dailyLoanLoadError": "Could not load the loan",
   "dailyLoanRetry": "Try again",
+  "loanUnknownVehicle": "We could not find a loan for this vehicle",
   "compareLoanTitle": "Auto-loan",
   "compareLoanHeadline": "What you need to pay",
   "compareLoanVehicle": "{vehicle} · {price}",
@@ -128,10 +129,10 @@
       "months": { "type": "int" }
     }
   },
-  "checkApplyConsent": "I agree that Grab can send these details to {vehicle}",
+  "checkApplyConsent": "I agree that Grab can send these details to {brand}",
   "@checkApplyConsent": {
     "placeholders": {
-      "vehicle": { "type": "String" }
+      "brand": { "type": "String" }
     }
   },
   "checkApplyApply": "Apply",

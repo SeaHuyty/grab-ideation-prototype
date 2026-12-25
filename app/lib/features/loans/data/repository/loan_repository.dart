@@ -6,10 +6,22 @@ import '../models/loan_comparison.dart';
 import '../models/loan_plan.dart';
 import '../models/vehicle.dart';
 
-abstract interface class LoanRepository {
-  Future<DailyLoanOffer> fetchDailyLoanOffer();
+/// Thrown when there are no loans for [vehicleId].
+class UnknownVehicleException implements Exception {
+  const UnknownVehicleException(this.vehicleId);
 
-  Future<LoanComparison> fetchLoanComparison();
+  final String vehicleId;
+
+  @override
+  String toString() => 'UnknownVehicleException: $vehicleId';
+}
+
+abstract interface class LoanRepository {
+  /// Fails with an [UnknownVehicleException] if the vehicle is not known.
+  Future<DailyLoanOffer> fetchDailyLoanOffer({required String vehicleId});
+
+  /// Fails with an [UnknownVehicleException] if the vehicle is not known.
+  Future<LoanComparison> fetchLoanComparison({required String vehicleId});
 
   Future<DriverProfile> fetchDriverProfile();
 

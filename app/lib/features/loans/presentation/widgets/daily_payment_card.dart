@@ -7,13 +7,11 @@ import 'money_format.dart';
 
 /// The daily repayment and how it is collected.
 class DailyPaymentCard extends StatelessWidget {
-  const DailyPaymentCard({
-    super.key,
-    required this.vehicleName,
-    required this.plan,
-  });
+  const DailyPaymentCard({super.key, required this.brand, required this.plan});
 
-  final String vehicleName;
+  /// Who Grab pays every month.
+  final String brand;
+
   final LoanPlan plan;
 
   @override
@@ -64,7 +62,7 @@ class DailyPaymentCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  l10n.dailyLoanTerms(vehicleName, plan.termMonths),
+                  l10n.dailyLoanTerms(brand, plan.termMonths),
                   style: const TextStyle(
                     fontSize: 13,
                     height: 1.45,

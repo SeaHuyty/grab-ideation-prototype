@@ -35,7 +35,14 @@ Vehicle _vehicle({
   String name = 'WEGO',
   VehicleType type = VehicleType.tukTuk,
 }) {
-  return Vehicle(name: name, type: type, price: 3900, imageAsset: 'missing');
+  return Vehicle(
+    id: 'test',
+    name: name,
+    brand: name,
+    type: type,
+    price: 3900,
+    imageAsset: 'missing',
+  );
 }
 
 /// A mock whose pickup date is Thu 31 Dec 2026.
@@ -78,10 +85,12 @@ class _FailsOnceRepository implements LoanRepository {
   int calls = 0;
 
   @override
-  Future<DailyLoanOffer> fetchDailyLoanOffer() => throw UnimplementedError();
+  Future<DailyLoanOffer> fetchDailyLoanOffer({required String vehicleId}) =>
+      throw UnimplementedError();
 
   @override
-  Future<LoanComparison> fetchLoanComparison() => throw UnimplementedError();
+  Future<LoanComparison> fetchLoanComparison({required String vehicleId}) =>
+      throw UnimplementedError();
 
   @override
   Future<DriverProfile> fetchDriverProfile() => throw UnimplementedError();
@@ -291,7 +300,7 @@ void main() {
     testWidgets('$name on M.09 never shows M.07', (tester) async {
       _setPhoneSize(tester, const Size(375, 812));
       await tester.pumpWidget(
-        _app(DailyAutoLoanLoader(repository: _repository)),
+        _app(DailyAutoLoanLoader(repository: _repository, vehicleId: 'wego')),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));

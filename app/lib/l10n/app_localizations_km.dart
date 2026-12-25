@@ -44,8 +44,8 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
-  String dailyLoanTerms(String vehicle, int months) {
-    return 'កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ · Grab បង់ឲ្យ $vehicle ប្រចាំខែ · $months ខែ';
+  String dailyLoanTerms(String brand, int months) {
+    return 'កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ · Grab បង់ឲ្យ $brand ប្រចាំខែ · $months ខែ';
   }
 
   @override
@@ -56,6 +56,9 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get dailyLoanRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get loanUnknownVehicle => 'រកមិនឃើញកម្ចីសម្រាប់យានយន្តនេះទេ';
 
   @override
   String get compareLoanTitle => 'បង់រំលោះ';
@@ -191,8 +194,8 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
-  String checkApplyConsent(String vehicle) {
-    return 'ខ្ញុំយល់ព្រមឲ្យ Grab ផ្ញើព័ត៌មាននេះទៅ $vehicle';
+  String checkApplyConsent(String brand) {
+    return 'ខ្ញុំយល់ព្រមឲ្យ Grab ផ្ញើព័ត៌មាននេះទៅ $brand';
   }
 
   @override

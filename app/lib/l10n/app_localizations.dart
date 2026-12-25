@@ -155,8 +155,8 @@ abstract class AppLocalizations {
   /// No description provided for @dailyLoanTerms.
   ///
   /// In en, this message translates to:
-  /// **'Taken from Grab earnings · Grab pays {vehicle} monthly · {months} months'**
-  String dailyLoanTerms(String vehicle, int months);
+  /// **'Taken from Grab earnings · Grab pays {brand} monthly · {months} months'**
+  String dailyLoanTerms(String brand, int months);
 
   /// No description provided for @dailyLoanContinue.
   ///
@@ -175,6 +175,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get dailyLoanRetry;
+
+  /// No description provided for @loanUnknownVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find a loan for this vehicle'**
+  String get loanUnknownVehicle;
 
   /// No description provided for @compareLoanTitle.
   ///
@@ -401,8 +407,8 @@ abstract class AppLocalizations {
   /// No description provided for @checkApplyConsent.
   ///
   /// In en, this message translates to:
-  /// **'I agree that Grab can send these details to {vehicle}'**
-  String checkApplyConsent(String vehicle);
+  /// **'I agree that Grab can send these details to {brand}'**
+  String checkApplyConsent(String brand);
 
   /// No description provided for @checkApplyApply.
   ///

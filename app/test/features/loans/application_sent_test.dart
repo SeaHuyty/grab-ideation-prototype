@@ -24,7 +24,9 @@ import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/ui/back_button.dart';
 
 const _vehicle = Vehicle(
+  id: 'volt',
   name: 'Volt',
+  brand: 'Volt',
   type: VehicleType.motorbike,
   price: 5000,
   imageAsset: 'missing',
@@ -85,11 +87,12 @@ class _ManualRepository implements LoanRepository {
   final sends = <Completer<LoanApplication>>[];
 
   @override
-  Future<DailyLoanOffer> fetchDailyLoanOffer() =>
-      const MockLoanRepository().fetchDailyLoanOffer();
+  Future<DailyLoanOffer> fetchDailyLoanOffer({required String vehicleId}) =>
+      const MockLoanRepository().fetchDailyLoanOffer(vehicleId: vehicleId);
 
   @override
-  Future<LoanComparison> fetchLoanComparison() => throw UnimplementedError();
+  Future<LoanComparison> fetchLoanComparison({required String vehicleId}) =>
+      throw UnimplementedError();
 
   @override
   Future<DriverProfile> fetchDriverProfile() =>
@@ -283,7 +286,10 @@ void main() {
             builder: (context) => TextButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => DailyAutoLoanLoader(repository: repository),
+                  builder: (_) => DailyAutoLoanLoader(
+                    repository: repository,
+                    vehicleId: 'wego',
+                  ),
                 ),
               ),
               child: const Text('Home'),
@@ -314,7 +320,7 @@ void main() {
     ) async {
       final repository = _ManualRepository();
       await tester.pumpWidget(
-        _app(DailyAutoLoanLoader(repository: repository)),
+        _app(DailyAutoLoanLoader(repository: repository, vehicleId: 'wego')),
       );
       await tester.pumpAndSettle();
       await _applyFromDailyLoan(tester, repository);

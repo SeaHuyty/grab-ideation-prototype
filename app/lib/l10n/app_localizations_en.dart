@@ -44,8 +44,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String dailyLoanTerms(String vehicle, int months) {
-    return 'Taken from Grab earnings · Grab pays $vehicle monthly · $months months';
+  String dailyLoanTerms(String brand, int months) {
+    return 'Taken from Grab earnings · Grab pays $brand monthly · $months months';
   }
 
   @override
@@ -56,6 +56,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyLoanRetry => 'Try again';
+
+  @override
+  String get loanUnknownVehicle => 'We could not find a loan for this vehicle';
 
   @override
   String get compareLoanTitle => 'Auto-loan';
@@ -203,8 +206,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String checkApplyConsent(String vehicle) {
-    return 'I agree that Grab can send these details to $vehicle';
+  String checkApplyConsent(String brand) {
+    return 'I agree that Grab can send these details to $brand';
   }
 
   @override

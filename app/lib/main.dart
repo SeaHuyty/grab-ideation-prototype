@@ -30,7 +30,10 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const DailyAutoLoanLoader(repository: MockLoanRepository()),
+      home: const DailyAutoLoanLoader(
+        repository: MockLoanRepository(),
+        vehicleId: 'wego',
+      ),
     );
   }
 }

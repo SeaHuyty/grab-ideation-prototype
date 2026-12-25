@@ -40,14 +40,17 @@ class _FailsOnceRepository implements LoanRepository {
   int calls = 0;
 
   @override
-  Future<DailyLoanOffer> fetchDailyLoanOffer() async {
+  Future<DailyLoanOffer> fetchDailyLoanOffer({
+    required String vehicleId,
+  }) async {
     calls++;
     if (calls == 1) throw Exception('offline');
-    return const MockLoanRepository().fetchDailyLoanOffer();
+    return const MockLoanRepository().fetchDailyLoanOffer(vehicleId: vehicleId);
   }
 
   @override
-  Future<LoanComparison> fetchLoanComparison() => throw UnimplementedError();
+  Future<LoanComparison> fetchLoanComparison({required String vehicleId}) =>
+      throw UnimplementedError();
 
   @override
   Future<DriverProfile> fetchDriverProfile() => throw UnimplementedError();
@@ -64,7 +67,10 @@ class _FailsOnceRepository implements LoanRepository {
 }
 
 void main() {
-  const loader = DailyAutoLoanLoader(repository: MockLoanRepository());
+  const loader = DailyAutoLoanLoader(
+    repository: MockLoanRepository(),
+    vehicleId: 'wego',
+  );
 
   testWidgets('the app opens on the daily auto-loan screen', (tester) async {
     await tester.pumpWidget(const MyApp());
@@ -126,7 +132,9 @@ void main() {
         const DailyAutoLoanScreen(
           repository: MockLoanRepository(),
           vehicle: Vehicle(
+            id: 'volt',
             name: 'Volt',
+            brand: 'Volt',
             type: VehicleType.tukTuk,
             price: 5000,
             imageAsset: 'assets/images/vehicles/missing.png',
@@ -165,7 +173,12 @@ void main() {
 
   testWidgets('can retry after a failed load', (tester) async {
     await tester.pumpWidget(
-      _app(DailyAutoLoanLoader(repository: _FailsOnceRepository())),
+      _app(
+        DailyAutoLoanLoader(
+          repository: _FailsOnceRepository(),
+          vehicleId: 'wego',
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Could not load the loan'), findsOneWidget);

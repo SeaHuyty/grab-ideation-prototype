@@ -26,7 +26,11 @@ class VehicleSummary extends StatelessWidget {
             width: 90,
             height: 64,
             child: Icon(
-              Icons.electric_rickshaw,
+              switch (vehicle.type) {
+                VehicleType.tukTuk => Icons.electric_rickshaw,
+                VehicleType.motorbike => Icons.two_wheeler,
+                VehicleType.car => Icons.directions_car,
+              },
               size: 60,
               color: LoanColors.darkGreen,
               semanticLabel: vehicle.name,

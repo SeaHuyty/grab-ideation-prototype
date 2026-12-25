@@ -16,7 +16,9 @@ import 'package:grab_driver/features/loans/presentation/widgets/consent_checkbox
 import 'package:grab_driver/l10n/app_localizations.dart';
 
 const _wego = Vehicle(
+  id: 'wego',
   name: 'WEGO',
+  brand: 'WEGO',
   type: VehicleType.tukTuk,
   price: 3900,
   imageAsset: 'assets/images/vehicles/wego.png',
@@ -54,10 +56,12 @@ class _FailsOnceRepository implements LoanRepository {
   int calls = 0;
 
   @override
-  Future<DailyLoanOffer> fetchDailyLoanOffer() => throw UnimplementedError();
+  Future<DailyLoanOffer> fetchDailyLoanOffer({required String vehicleId}) =>
+      throw UnimplementedError();
 
   @override
-  Future<LoanComparison> fetchLoanComparison() => throw UnimplementedError();
+  Future<LoanComparison> fetchLoanComparison({required String vehicleId}) =>
+      throw UnimplementedError();
 
   @override
   Future<DriverProfile> fetchDriverProfile() async {
@@ -163,7 +167,9 @@ void main() {
             rating: 5,
           ),
           vehicle: Vehicle(
+            id: 'volt',
             name: 'Volt',
+            brand: 'Volt',
             type: VehicleType.tukTuk,
             price: 5000,
             imageAsset: 'missing',

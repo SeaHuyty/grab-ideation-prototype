@@ -1,0 +1,42 @@
+import { z } from 'zod';
+import {
+  MAX_PASSWORD_LENGTH,
+  MIN_PASSWORD_LENGTH,
+} from '../../common/utils/password-rules.js';
+
+const environmentSchema = z
+  .object({
+    DATABASE_URL: z.url(),
+
+    JWT_SECRET: z.string().refine((value) => Buffer.byteLength(value) >= 32, {
+      error: 'must be at least 32 bytes',
+    }),
+    FRONTEND_URL: z.url(),
+    PORT: z.coerce.number().int().positive().default(3000),
+    
+    SUPER_ADMIN_EMAIL: z.union([z.literal(''), z.email()]).default(''),
+    SUPER_ADMIN_PASSWORD: z
+      .union([
+        z.literal(''),
+        z.string().min(MIN_PASSWORD_LENGTH).max(MAX_PASSWORD_LENGTH),
+      ])
+      .default(''),
+  })
+  .refine((env) => !env.SUPER_ADMIN_EMAIL === !env.SUPER_ADMIN_PASSWORD, {
+    error: 'Set both SUPER_ADMIN_EMAIL and SUPER_ADMIN_PASSWORD, or neither',
+  });
+
+export type Environment = z.infer<typeof environmentSchema>;
+
+/** Stops the app at startup when a required variable is missing or invalid. */
+export function validateEnvironment(
+  config: Record<string, unknown>,
+): Environment {
+  const result = environmentSchema.safeParse(config);
+  if (!result.success) {
+    throw new Error(
+      `Invalid environment variables:\n${z.prettifyError(result.error)}`,
+    );
+  }
+  return result.data;
+}

@@ -1,4 +1,5 @@
 import '../models/daily_loan_offer.dart';
+import '../models/driver_profile.dart';
 import '../models/loan_comparison.dart';
 import '../models/loan_offer.dart';
 import '../models/loan_plan.dart';
@@ -18,7 +19,7 @@ class MockLoanRepository implements LoanRepository {
       ),
       plan: LoanPlan(
         depositPercent: 20,
-        dailyEarnings: 20,
+        dailyEarnings: 22,
         dailyPayment: 3,
         termMonths: 36,
       ),
@@ -52,6 +53,18 @@ class MockLoanRepository implements LoanRepository {
           acceptsBadCbc: false,
         ),
       ],
+    );
+  }
+
+  @override
+  Future<DriverProfile> fetchDriverProfile() async {
+    return const DriverProfile(
+      name: 'Sok Dara',
+      khmerName: 'សុខ ដារ៉ា',
+      phone: '012 345 678',
+      yearsDriving: 2,
+      monthsDriving: 4,
+      rating: 4.9,
     );
   }
 }

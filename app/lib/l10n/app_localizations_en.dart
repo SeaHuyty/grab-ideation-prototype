@@ -58,9 +58,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyLoanRetry => 'Try again';
 
   @override
-  String get dailyLoanNextPlaceholder => 'Coming soon';
-
-  @override
   String get compareLoanTitle => 'Auto-loan';
 
   @override
@@ -140,4 +137,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareLoanNextPlaceholder => 'Coming soon';
+
+  @override
+  String get checkApplyTitle => 'Auto-loan';
+
+  @override
+  String get checkApplyHeadline => 'Check and apply';
+
+  @override
+  String get checkApplySubtitle => 'Already filled in from your Grab record';
+
+  @override
+  String get checkApplyDetails => 'Your details';
+
+  @override
+  String get checkApplyFromGrab => 'From Grab';
+
+  @override
+  String get checkApplyName => 'Name';
+
+  @override
+  String get checkApplyPhone => 'Phone';
+
+  @override
+  String get checkApplyDriving => 'Driving with Grab';
+
+  @override
+  String checkApplyDrivingTime(int years, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years yrs',
+      one: '1 yr',
+    );
+    return '$_temp0 $months mo';
+  }
+
+  @override
+  String get checkApplyRating => 'Rating';
+
+  @override
+  String checkApplyRatingValue(String rating, int max) {
+    return '$rating / $max';
+  }
+
+  @override
+  String get checkApplyEarnings => 'Avg. earnings';
+
+  @override
+  String checkApplyPerDay(String amount) {
+    return '$amount / day';
+  }
+
+  @override
+  String get checkApplyPlan => 'Your plan';
+
+  @override
+  String checkApplyPlanName(String vehicle) {
+    return '$vehicle · daily auto-loan';
+  }
+
+  @override
+  String checkApplyPlanTerms(String amount, int months) {
+    return '$amount / day · from Grab earnings · $months months';
+  }
+
+  @override
+  String checkApplyConsent(String vehicle) {
+    return 'I agree that Grab can send these details to $vehicle';
+  }
+
+  @override
+  String get checkApplyApply => 'Apply';
+
+  @override
+  String get checkApplyLoadError => 'Could not load the loan';
+
+  @override
+  String get checkApplyRetry => 'Try again';
+
+  @override
+  String get checkApplyNextPlaceholder => 'Coming soon';
 }

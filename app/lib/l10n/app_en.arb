@@ -31,7 +31,6 @@
   "dailyLoanContinue": "Continue",
   "dailyLoanLoadError": "Could not load the loan",
   "dailyLoanRetry": "Try again",
-  "dailyLoanNextPlaceholder": "Coming soon",
   "compareLoanTitle": "Auto-loan",
   "compareLoanHeadline": "What you need to pay",
   "compareLoanVehicle": "{vehicle} · {price}",
@@ -84,5 +83,59 @@
   },
   "compareLoanLoadError": "Could not load the loan offers",
   "compareLoanRetry": "Try again",
-  "compareLoanNextPlaceholder": "Coming soon"
+  "compareLoanNextPlaceholder": "Coming soon",
+  "checkApplyTitle": "Auto-loan",
+  "checkApplyHeadline": "Check and apply",
+  "checkApplySubtitle": "Already filled in from your Grab record",
+  "checkApplyDetails": "Your details",
+  "checkApplyFromGrab": "From Grab",
+  "checkApplyName": "Name",
+  "checkApplyPhone": "Phone",
+  "checkApplyDriving": "Driving with Grab",
+  "checkApplyDrivingTime": "{years, plural, =1{1 yr} other{{years} yrs}} {months} mo",
+  "@checkApplyDrivingTime": {
+    "placeholders": {
+      "years": { "type": "int" },
+      "months": { "type": "int" }
+    }
+  },
+  "checkApplyRating": "Rating",
+  "checkApplyRatingValue": "{rating} / {max}",
+  "@checkApplyRatingValue": {
+    "placeholders": {
+      "rating": { "type": "String" },
+      "max": { "type": "int" }
+    }
+  },
+  "checkApplyEarnings": "Avg. earnings",
+  "checkApplyPerDay": "{amount} / day",
+  "@checkApplyPerDay": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "checkApplyPlan": "Your plan",
+  "checkApplyPlanName": "{vehicle} · daily auto-loan",
+  "@checkApplyPlanName": {
+    "placeholders": {
+      "vehicle": { "type": "String" }
+    }
+  },
+  "checkApplyPlanTerms": "{amount} / day · from Grab earnings · {months} months",
+  "@checkApplyPlanTerms": {
+    "placeholders": {
+      "amount": { "type": "String" },
+      "months": { "type": "int" }
+    }
+  },
+  "checkApplyConsent": "I agree that Grab can send these details to {vehicle}",
+  "@checkApplyConsent": {
+    "placeholders": {
+      "vehicle": { "type": "String" }
+    }
+  },
+  "checkApplyApply": "Apply",
+  "checkApplyLoadError": "Could not load the loan",
+  "checkApplyRetry": "Try again",
+  "checkApplyNextPlaceholder": "Coming soon"
 }

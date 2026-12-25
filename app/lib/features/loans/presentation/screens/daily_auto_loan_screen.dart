@@ -4,20 +4,25 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
 import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
+import '../../data/repository/loan_repository.dart';
 import '../widgets/daily_payment_card.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
 import '../widgets/pay_today_card.dart';
 import '../widgets/vehicle_summary.dart';
-import 'daily_auto_loan_next_screen.dart';
+import 'check_and_apply_loader.dart';
 
 /// M.06: shows what a driver pays today and every day for [vehicle].
 class DailyAutoLoanScreen extends StatelessWidget {
   const DailyAutoLoanScreen({
     super.key,
+    required this.repository,
     required this.vehicle,
     required this.plan,
   });
+
+  /// Passed on to the next step, which loads the driver's details.
+  final LoanRepository repository;
 
   final Vehicle vehicle;
   final LoanPlan plan;
@@ -83,7 +88,11 @@ class DailyAutoLoanScreen extends StatelessWidget {
               child: FilledButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const DailyAutoLoanNextScreen(),
+                    builder: (_) => CheckAndApplyLoader(
+                      repository: repository,
+                      vehicle: vehicle,
+                      plan: plan,
+                    ),
                   ),
                 ),
                 style: FilledButton.styleFrom(

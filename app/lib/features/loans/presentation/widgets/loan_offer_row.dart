@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'loan_colors.dart';
 
-/// One detail of a loan offer: a label with its value on the right.
+/// One detail in a card: a label with its value on the right.
 class LoanOfferRow extends StatelessWidget {
   const LoanOfferRow({
     super.key,

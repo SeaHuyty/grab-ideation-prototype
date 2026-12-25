@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
+import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_offer.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
@@ -59,6 +60,9 @@ class _FailsOnceRepository implements LoanRepository {
     if (calls == 1) throw Exception('offline');
     return const MockLoanRepository().fetchLoanComparison();
   }
+
+  @override
+  Future<DriverProfile> fetchDriverProfile() => throw UnimplementedError();
 }
 
 void main() {

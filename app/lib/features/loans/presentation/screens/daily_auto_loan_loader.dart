@@ -56,7 +56,11 @@ class _DailyAutoLoanLoaderState extends State<DailyAutoLoanLoader> {
           );
         }
 
-        return DailyAutoLoanScreen(vehicle: offer.vehicle, plan: offer.plan);
+        return DailyAutoLoanScreen(
+          repository: widget.repository,
+          vehicle: offer.vehicle,
+          plan: offer.plan,
+        );
       },
     );
   }

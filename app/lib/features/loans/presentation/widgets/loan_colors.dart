@@ -14,4 +14,7 @@ abstract final class LoanColors {
   static const tagBackground = Color(0xFFE5F7ED);
   static const green = Color(0xFF00B14F);
   static const red = Color(0xFFD92D20);
+  static const orange = Color(0xFFF5A623);
+  static const inactiveText = Color(0xFF9E9E9E);
+  static const inactiveBorder = Color(0xFFBDBDBD);
 }

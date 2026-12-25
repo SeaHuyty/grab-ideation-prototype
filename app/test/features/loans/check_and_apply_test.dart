@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
 import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
+import 'package:grab_driver/features/loans/data/models/loan_application.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
+import 'package:grab_driver/features/loans/presentation/screens/application_sent_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_loader.dart';
-import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_next_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_screen.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/consent_checkbox.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
@@ -62,6 +63,12 @@ class _FailsOnceRepository implements LoanRepository {
     if (calls == 1) throw Exception('offline');
     return const MockLoanRepository().fetchDriverProfile();
   }
+
+  @override
+  Future<LoanApplication> sendApplication({
+    required Vehicle vehicle,
+    required LoanPlan plan,
+  }) => throw UnimplementedError();
 }
 
 void main() {
@@ -140,6 +147,7 @@ void main() {
     await tester.pumpWidget(
       _app(
         const CheckAndApplyScreen(
+          repository: MockLoanRepository(),
           profile: DriverProfile(
             name: 'Chan Lina',
             khmerName: 'ចាន់ លីណា',
@@ -185,7 +193,7 @@ void main() {
 
     await tester.tap(find.text('Apply'));
     await tester.pumpAndSettle();
-    expect(find.byType(CheckAndApplyNextScreen), findsNothing);
+    expect(find.byType(ApplicationSentScreen), findsNothing);
 
     // Tapping the text ticks it.
     await tester.tap(find.textContaining('I agree'));
@@ -207,8 +215,7 @@ void main() {
     await tester.tap(find.text('Apply'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(CheckAndApplyNextScreen), findsOneWidget);
-    expect(find.text('Coming soon'), findsOneWidget);
+    expect(find.byType(ApplicationSentScreen), findsOneWidget);
   });
 
   testWidgets('can retry after a failed load', (tester) async {

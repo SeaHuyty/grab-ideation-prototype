@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
 import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
+import 'package:grab_driver/features/loans/data/models/loan_application.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
@@ -49,6 +50,12 @@ class _FailsOnceRepository implements LoanRepository {
 
   @override
   Future<DriverProfile> fetchDriverProfile() => throw UnimplementedError();
+
+  @override
+  Future<LoanApplication> sendApplication({
+    required Vehicle vehicle,
+    required LoanPlan plan,
+  }) => throw UnimplementedError();
 }
 
 void main() {

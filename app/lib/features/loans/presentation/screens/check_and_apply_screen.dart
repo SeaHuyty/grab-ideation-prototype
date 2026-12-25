@@ -3,23 +3,29 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
 import '../../data/models/driver_profile.dart';
+import '../../data/models/loan_application.dart';
 import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
+import '../../data/repository/loan_repository.dart';
 import '../widgets/chosen_plan_card.dart';
 import '../widgets/consent_checkbox.dart';
 import '../widgets/driver_details_card.dart';
 import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
-import 'check_and_apply_next_screen.dart';
+import 'application_sent_screen.dart';
 
 /// M.07: lets a driver check their details and apply for [plan].
 class CheckAndApplyScreen extends StatefulWidget {
   const CheckAndApplyScreen({
     super.key,
+    required this.repository,
     required this.profile,
     required this.vehicle,
     required this.plan,
   });
+
+  /// Sends the application.
+  final LoanRepository repository;
 
   final DriverProfile profile;
   final Vehicle vehicle;
@@ -31,10 +37,45 @@ class CheckAndApplyScreen extends StatefulWidget {
 
 class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
   bool _agreed = false;
+  bool _sending = false;
+  bool _sendFailed = false;
 
-  void _apply() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const CheckAndApplyNextScreen()),
+  Future<void> _apply() async {
+    // A second tap can arrive before the button is redrawn as disabled.
+    if (_sending) return;
+    setState(() {
+      _sending = true;
+      _sendFailed = false;
+    });
+
+    final LoanApplication application;
+    try {
+      application = await widget.repository.sendApplication(
+        vehicle: widget.vehicle,
+        plan: widget.plan,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _sendFailed = true;
+      });
+      return;
+    }
+
+    if (!mounted) return;
+    // Going back must not lead here again, so only the first screen of the app
+    // is kept, unless that is this screen.
+    final thisRoute = ModalRoute.of(context);
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(
+        builder: (_) => ApplicationSentScreen(
+          application: application,
+          vehicle: widget.vehicle,
+          plan: widget.plan,
+        ),
+      ),
+      (route) => route.isFirst && route != thisRoute,
     );
   }
 
@@ -107,10 +148,22 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
                 ),
               ),
             ),
+            if (_sendFailed)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    l10n.applicationSentSendError,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 14, color: LoanColors.red),
+                  ),
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
               child: FilledButton(
-                onPressed: _agreed ? _apply : null,
+                onPressed: _agreed && !_sending ? _apply : null,
                 style: FilledButton.styleFrom(
                   backgroundColor: LoanColors.button,
                   foregroundColor: Colors.white,

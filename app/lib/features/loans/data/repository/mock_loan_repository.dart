@@ -1,5 +1,6 @@
 import '../models/daily_loan_offer.dart';
 import '../models/driver_profile.dart';
+import '../models/loan_application.dart';
 import '../models/loan_comparison.dart';
 import '../models/loan_offer.dart';
 import '../models/loan_plan.dart';
@@ -65,6 +66,17 @@ class MockLoanRepository implements LoanRepository {
       yearsDriving: 2,
       monthsDriving: 4,
       rating: 4.9,
+    );
+  }
+
+  @override
+  Future<LoanApplication> sendApplication({
+    required Vehicle vehicle,
+    required LoanPlan plan,
+  }) async {
+    return LoanApplication(
+      appliedAt: DateTime.now(),
+      currentStep: LoanApplicationStep.grabCheck,
     );
   }
 }

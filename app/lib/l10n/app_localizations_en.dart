@@ -217,5 +217,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkApplyRetry => 'Try again';
 
   @override
-  String get checkApplyNextPlaceholder => 'Coming soon';
+  String get applicationSentTitle => 'Auto-loan';
+
+  @override
+  String get applicationSentHeadline => 'Application sent';
+
+  @override
+  String get applicationSentSubtitle => 'Grab is checking your application';
+
+  @override
+  String get applicationSentAnswerIn => 'Answer in';
+
+  @override
+  String get applicationSentToday => 'Today';
+
+  @override
+  String get applicationSentMessage =>
+      'We will message you · no need to keep checking';
+
+  @override
+  String get applicationSentApplied => 'Applied';
+
+  @override
+  String applicationSentAppliedTime(String time) {
+    return 'Today $time';
+  }
+
+  @override
+  String get applicationSentGrabCheck => 'Grab check';
+
+  @override
+  String get applicationSentInProgress => 'In progress';
+
+  @override
+  String get applicationSentAnswer => 'Answer + what to bring';
+
+  @override
+  String get applicationSentOk => 'OK';
+
+  @override
+  String get applicationSentSendError =>
+      'Could not send your application. Try again.';
+
+  @override
+  String get applicationSentNextPlaceholder => 'Coming soon';
 }

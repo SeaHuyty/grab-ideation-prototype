@@ -68,6 +68,7 @@ class _CheckAndApplyLoaderState extends State<CheckAndApplyLoader> {
         }
 
         return CheckAndApplyScreen(
+          repository: widget.repository,
           profile: profile,
           vehicle: widget.vehicle,
           plan: widget.plan,

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
 import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
+import 'package:grab_driver/features/loans/data/models/loan_approval.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_offer.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
@@ -71,6 +72,10 @@ class _FailsOnceRepository implements LoanRepository {
     required Vehicle vehicle,
     required LoanPlan plan,
   }) => throw UnimplementedError();
+
+  @override
+  Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle}) =>
+      throw UnimplementedError();
 }
 
 void main() {
@@ -207,6 +212,7 @@ void main() {
           comparison: LoanComparison(
             vehicle: const Vehicle(
               name: 'Volt',
+              type: VehicleType.tukTuk,
               price: 5000,
               imageAsset: 'assets/images/vehicles/missing.png',
             ),

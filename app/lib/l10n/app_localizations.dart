@@ -500,11 +500,71 @@ abstract class AppLocalizations {
   /// **'Could not send your application. Try again.'**
   String get applicationSentSendError;
 
-  /// No description provided for @applicationSentNextPlaceholder.
+  /// No description provided for @applicationApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-loan'**
+  String get applicationApprovedTitle;
+
+  /// No description provided for @applicationApprovedHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved!'**
+  String get applicationApprovedHeadline;
+
+  /// No description provided for @applicationApprovedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} {type, select, tukTuk{electric tuk-tuk} motorbike{electric motorbike} car{electric car} other{electric vehicle}} · daily auto-loan'**
+  String applicationApprovedSubtitle(String vehicle, String type);
+
+  /// No description provided for @applicationApprovedPayDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay every day'**
+  String get applicationApprovedPayDaily;
+
+  /// No description provided for @applicationApprovedFromEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from Grab earnings automatically'**
+  String get applicationApprovedFromEarnings;
+
+  /// No description provided for @applicationApprovedPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up your {type, select, tukTuk{tuk-tuk} motorbike{motorbike} car{car} other{vehicle}}'**
+  String applicationApprovedPickup(String type);
+
+  /// No description provided for @applicationApprovedPickupDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {place}'**
+  String applicationApprovedPickupDetails(String date, String place);
+
+  /// No description provided for @applicationApprovedWhatToBring.
+  ///
+  /// In en, this message translates to:
+  /// **'What to bring'**
+  String get applicationApprovedWhatToBring;
+
+  /// No description provided for @applicationApprovedLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the loan'**
+  String get applicationApprovedLoadError;
+
+  /// No description provided for @applicationApprovedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get applicationApprovedRetry;
+
+  /// No description provided for @applicationApprovedNextPlaceholder.
   ///
   /// In en, this message translates to:
   /// **'Coming soon'**
-  String get applicationSentNextPlaceholder;
+  String get applicationApprovedNextPlaceholder;
 }
 
 class _AppLocalizationsDelegate

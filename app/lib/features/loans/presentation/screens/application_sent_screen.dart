@@ -5,23 +5,28 @@ import '../../../../shared/ui/back_button.dart';
 import '../../data/models/loan_application.dart';
 import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
+import '../../data/repository/loan_repository.dart';
 import '../widgets/answer_time_card.dart';
 import '../widgets/application_steps_card.dart';
 import '../widgets/loan_colors.dart';
-import 'application_sent_next_screen.dart';
+import 'application_approved_loader.dart';
 
 /// M.08: confirms that [application] was sent and shows how far it is.
 class ApplicationSentScreen extends StatelessWidget {
   const ApplicationSentScreen({
     super.key,
+    required this.repository,
     required this.application,
     required this.vehicle,
     required this.plan,
   });
 
+  /// Loads the approval for the next step, M.09.
+  final LoanRepository repository;
+
   final LoanApplication application;
 
-  /// What the driver applied for. Kept here for the next step, M.09.
+  /// What the driver applied for. Passed on to M.09.
   final Vehicle vehicle;
   final LoanPlan plan;
 
@@ -96,7 +101,11 @@ class ApplicationSentScreen extends StatelessWidget {
               child: FilledButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const ApplicationSentNextScreen(),
+                    builder: (_) => ApplicationApprovedLoader(
+                      repository: repository,
+                      vehicle: vehicle,
+                      plan: plan,
+                    ),
                   ),
                 ),
                 style: FilledButton.styleFrom(

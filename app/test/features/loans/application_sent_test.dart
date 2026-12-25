@@ -5,12 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
 import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
+import 'package:grab_driver/features/loans/data/models/loan_approval.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
-import 'package:grab_driver/features/loans/presentation/screens/application_sent_next_screen.dart';
+import 'package:grab_driver/features/loans/presentation/screens/application_approved_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_sent_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_screen.dart';
@@ -22,7 +23,12 @@ import 'package:grab_driver/features/loans/presentation/widgets/listen_button.da
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/ui/back_button.dart';
 
-const _vehicle = Vehicle(name: 'Volt', price: 5000, imageAsset: 'missing');
+const _vehicle = Vehicle(
+  name: 'Volt',
+  type: VehicleType.motorbike,
+  price: 5000,
+  imageAsset: 'missing',
+);
 
 const _plan = LoanPlan(
   depositPercent: 10,
@@ -61,6 +67,7 @@ Widget _app(Widget home, {String language = 'en', double textScale = 1}) {
 
 Widget _screen([LoanApplication? application]) {
   return ApplicationSentScreen(
+    repository: const MockLoanRepository(),
     application: application ?? _application(),
     vehicle: _vehicle,
     plan: _plan,
@@ -97,6 +104,10 @@ class _ManualRepository implements LoanRepository {
     sends.add(send);
     return send.future;
   }
+
+  @override
+  Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle}) =>
+      const MockLoanRepository().fetchLoanApproval(vehicle: vehicle);
 }
 
 /// Opens M.07 and ticks the consent.
@@ -168,7 +179,7 @@ void main() {
       'ថ្ងៃនេះ 10:12',
       'Grab ពិនិត្យ',
       'កំពុងធ្វើ',
-      'ចម្លើយ និងរបស់ត្រូវយកមក',
+      'ចម្លើយ និងឯកសារត្រូវយកមក',
       'យល់ហើយ',
     ],
   };
@@ -357,15 +368,18 @@ void main() {
     expect(find.byType(ApplicationSentScreen), findsOneWidget);
   });
 
-  testWidgets('OK opens the placeholder', (tester) async {
+  testWidgets('OK opens M.09 with the same vehicle and plan', (tester) async {
     await tester.pumpWidget(_app(_screen()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ApplicationSentNextScreen), findsOneWidget);
-    expect(find.text('Coming soon'), findsOneWidget);
+    final screen = tester.widget<ApplicationApprovedScreen>(
+      find.byType(ApplicationApprovedScreen),
+    );
+    expect(screen.vehicle, same(_vehicle));
+    expect(screen.plan, same(_plan));
   });
 
   for (final language in ['en', 'km']) {

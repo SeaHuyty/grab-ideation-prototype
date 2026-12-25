@@ -260,5 +260,54 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not send your application. Try again.';
 
   @override
-  String get applicationSentNextPlaceholder => 'Coming soon';
+  String get applicationApprovedTitle => 'Auto-loan';
+
+  @override
+  String get applicationApprovedHeadline => 'Approved!';
+
+  @override
+  String applicationApprovedSubtitle(String vehicle, String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'electric tuk-tuk',
+      'motorbike': 'electric motorbike',
+      'car': 'electric car',
+      'other': 'electric vehicle',
+    });
+    return '$vehicle $_temp0 · daily auto-loan';
+  }
+
+  @override
+  String get applicationApprovedPayDaily => 'You pay every day';
+
+  @override
+  String get applicationApprovedFromEarnings =>
+      'Taken from Grab earnings automatically';
+
+  @override
+  String applicationApprovedPickup(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'tuk-tuk',
+      'motorbike': 'motorbike',
+      'car': 'car',
+      'other': 'vehicle',
+    });
+    return 'Pick up your $_temp0';
+  }
+
+  @override
+  String applicationApprovedPickupDetails(String date, String place) {
+    return '$date · $place';
+  }
+
+  @override
+  String get applicationApprovedWhatToBring => 'What to bring';
+
+  @override
+  String get applicationApprovedLoadError => 'Could not load the loan';
+
+  @override
+  String get applicationApprovedRetry => 'Try again';
+
+  @override
+  String get applicationApprovedNextPlaceholder => 'Coming soon';
 }

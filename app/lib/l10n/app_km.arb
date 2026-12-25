@@ -64,8 +64,18 @@
   "applicationSentAppliedTime": "ថ្ងៃនេះ {time}",
   "applicationSentGrabCheck": "Grab ពិនិត្យ",
   "applicationSentInProgress": "កំពុងធ្វើ",
-  "applicationSentAnswer": "ចម្លើយ និងរបស់ត្រូវយកមក",
+  "applicationSentAnswer": "ចម្លើយ និងឯកសារត្រូវយកមក",
   "applicationSentOk": "យល់ហើយ",
   "applicationSentSendError": "មិនអាចផ្ញើពាក្យបានទេ។ សូមព្យាយាមម្តងទៀត។",
-  "applicationSentNextPlaceholder": "នឹងមកដល់ឆាប់ៗ"
+  "applicationApprovedTitle": "បង់រំលោះ",
+  "applicationApprovedHeadline": "បានអនុម័ត!",
+  "applicationApprovedSubtitle": "{vehicle} {type, select, tukTuk{រ៉ឺម៉កអគ្គិសនី} motorbike{ម៉ូតូអគ្គិសនី} car{រថយន្តអគ្គិសនី} other{យានយន្តអគ្គិសនី}} · បង់រំលោះប្រចាំថ្ងៃ",
+  "applicationApprovedPayDaily": "បង់រាល់ថ្ងៃ",
+  "applicationApprovedFromEarnings": "កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ",
+  "applicationApprovedPickup": "ទទួល{type, select, tukTuk{រ៉ឺម៉ក} motorbike{ម៉ូតូ} car{រថយន្ត} other{យានយន្ត}}របស់អ្នក",
+  "applicationApprovedPickupDetails": "ថ្ងៃ{date} · {place}",
+  "applicationApprovedWhatToBring": "ឯកសារត្រូវយកមក",
+  "applicationApprovedLoadError": "មិនអាចផ្ទុកព័ត៌មានកម្ចីបានទេ",
+  "applicationApprovedRetry": "ព្យាយាមម្តងទៀត",
+  "applicationApprovedNextPlaceholder": "នឹងមកដល់ឆាប់ៗ"
 }

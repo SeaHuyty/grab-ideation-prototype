@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/daily_loan_offer.dart';
+import 'package:grab_driver/features/loans/data/models/driver_profile.dart';
 import 'package:grab_driver/features/loans/data/models/loan_comparison.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
+import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
-import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_next_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/main.dart';
@@ -45,6 +46,9 @@ class _FailsOnceRepository implements LoanRepository {
 
   @override
   Future<LoanComparison> fetchLoanComparison() => throw UnimplementedError();
+
+  @override
+  Future<DriverProfile> fetchDriverProfile() => throw UnimplementedError();
 }
 
 void main() {
@@ -70,7 +74,7 @@ void main() {
       r'$3,900',
       'Deposit 20%',
       'You pay today',
-      r'Your daily earnings · $20',
+      r'Your daily earnings · $22',
       'Then pay every day',
       r'$3 / day',
       'Taken from Grab earnings · Grab pays WEGO monthly · 36 months',
@@ -94,7 +98,7 @@ void main() {
       r'$3,900',
       'ប្រាក់កក់ 20%',
       'អ្នកបង់ថ្ងៃនេះ',
-      r'ចំណូលប្រចាំថ្ងៃរបស់អ្នក · $20',
+      r'ចំណូលប្រចាំថ្ងៃរបស់អ្នក · $22',
       'បន្ទាប់មក បង់រាល់ថ្ងៃ',
       r'$3 / ថ្ងៃ',
       'កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ · Grab បង់ឲ្យ WEGO ប្រចាំខែ · 36 ខែ',
@@ -108,6 +112,7 @@ void main() {
     await tester.pumpWidget(
       _app(
         const DailyAutoLoanScreen(
+          repository: MockLoanRepository(),
           vehicle: Vehicle(
             name: 'Volt',
             price: 5000,
@@ -133,14 +138,16 @@ void main() {
     expect(find.byIcon(Icons.electric_rickshaw), findsOneWidget);
   });
 
-  testWidgets('Continue opens the next step', (tester) async {
+  testWidgets('Continue opens the check and apply screen', (tester) async {
     await tester.pumpWidget(_app(loader));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(DailyAutoLoanNextScreen), findsOneWidget);
+    expect(find.byType(CheckAndApplyScreen), findsOneWidget);
+    expect(find.text('WEGO · daily auto-loan'), findsOneWidget);
+    expect(find.text(r'$22 / day'), findsOneWidget);
   });
 
   testWidgets('can retry after a failed load', (tester) async {

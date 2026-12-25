@@ -176,12 +176,6 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get dailyLoanRetry;
 
-  /// No description provided for @dailyLoanNextPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get dailyLoanNextPlaceholder;
-
   /// No description provided for @compareLoanTitle.
   ///
   /// In en, this message translates to:
@@ -307,6 +301,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get compareLoanNextPlaceholder;
+
+  /// No description provided for @checkApplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-loan'**
+  String get checkApplyTitle;
+
+  /// No description provided for @checkApplyHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and apply'**
+  String get checkApplyHeadline;
+
+  /// No description provided for @checkApplySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Already filled in from your Grab record'**
+  String get checkApplySubtitle;
+
+  /// No description provided for @checkApplyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get checkApplyDetails;
+
+  /// No description provided for @checkApplyFromGrab.
+  ///
+  /// In en, this message translates to:
+  /// **'From Grab'**
+  String get checkApplyFromGrab;
+
+  /// No description provided for @checkApplyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get checkApplyName;
+
+  /// No description provided for @checkApplyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get checkApplyPhone;
+
+  /// No description provided for @checkApplyDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Driving with Grab'**
+  String get checkApplyDriving;
+
+  /// No description provided for @checkApplyDrivingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, =1{1 yr} other{{years} yrs}} {months} mo'**
+  String checkApplyDrivingTime(int years, int months);
+
+  /// No description provided for @checkApplyRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get checkApplyRating;
+
+  /// No description provided for @checkApplyRatingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} / {max}'**
+  String checkApplyRatingValue(String rating, int max);
+
+  /// No description provided for @checkApplyEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. earnings'**
+  String get checkApplyEarnings;
+
+  /// No description provided for @checkApplyPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / day'**
+  String checkApplyPerDay(String amount);
+
+  /// No description provided for @checkApplyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get checkApplyPlan;
+
+  /// No description provided for @checkApplyPlanName.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} · daily auto-loan'**
+  String checkApplyPlanName(String vehicle);
+
+  /// No description provided for @checkApplyPlanTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / day · from Grab earnings · {months} months'**
+  String checkApplyPlanTerms(String amount, int months);
+
+  /// No description provided for @checkApplyConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that Grab can send these details to {vehicle}'**
+  String checkApplyConsent(String vehicle);
+
+  /// No description provided for @checkApplyApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get checkApplyApply;
+
+  /// No description provided for @checkApplyLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the loan'**
+  String get checkApplyLoadError;
+
+  /// No description provided for @checkApplyRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get checkApplyRetry;
+
+  /// No description provided for @checkApplyNextPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get checkApplyNextPlaceholder;
 }
 
 class _AppLocalizationsDelegate

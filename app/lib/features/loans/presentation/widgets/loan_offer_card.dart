@@ -5,6 +5,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_offer.dart';
 import 'loan_colors.dart';
 import 'loan_offer_row.dart';
+import 'loan_tag.dart';
 import 'money_format.dart';
 import 'partner_logo.dart';
 
@@ -120,26 +121,7 @@ class _Header extends StatelessWidget {
               ),
             ),
           ),
-          if (tag != null) ...[
-            const SizedBox(width: 8),
-            Container(
-              // Leaves room for the title when the text is large.
-              constraints: const BoxConstraints(maxWidth: 140),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: LoanColors.tagBackground,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                tag,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: LoanColors.green,
-                ),
-              ),
-            ),
-          ],
+          if (tag != null) ...[const SizedBox(width: 8), LoanTag(label: tag)],
         ],
       ),
     );

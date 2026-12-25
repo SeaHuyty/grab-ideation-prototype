@@ -58,9 +58,6 @@ class AppLocalizationsKm extends AppLocalizations {
   String get dailyLoanRetry => 'ព្យាយាមម្តងទៀត';
 
   @override
-  String get dailyLoanNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
-
-  @override
   String get compareLoanTitle => 'បង់រំលោះ';
 
   @override
@@ -134,4 +131,79 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get compareLoanNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
+
+  @override
+  String get checkApplyTitle => 'បង់រំលោះ';
+
+  @override
+  String get checkApplyHeadline => 'ពិនិត្យ ហើយដាក់ពាក្យ';
+
+  @override
+  String get checkApplySubtitle => 'យើងបំពេញឲ្យរួចហើយ ពីប្រវត្តិ Grab របស់អ្នក';
+
+  @override
+  String get checkApplyDetails => 'ព័ត៌មានរបស់អ្នក';
+
+  @override
+  String get checkApplyFromGrab => 'ពី Grab';
+
+  @override
+  String get checkApplyName => 'ឈ្មោះ';
+
+  @override
+  String get checkApplyPhone => 'លេខទូរស័ព្ទ';
+
+  @override
+  String get checkApplyDriving => 'បើកជាមួយ Grab';
+
+  @override
+  String checkApplyDrivingTime(int years, int months) {
+    return '$years ឆ្នាំ $months ខែ';
+  }
+
+  @override
+  String get checkApplyRating => 'ពិន្ទុ';
+
+  @override
+  String checkApplyRatingValue(String rating, int max) {
+    return '$rating / $max';
+  }
+
+  @override
+  String get checkApplyEarnings => 'ចំណូលជាមធ្យម';
+
+  @override
+  String checkApplyPerDay(String amount) {
+    return '$amount / ថ្ងៃ';
+  }
+
+  @override
+  String get checkApplyPlan => 'ជម្រើសរបស់អ្នក';
+
+  @override
+  String checkApplyPlanName(String vehicle) {
+    return '$vehicle · បង់រំលោះប្រចាំថ្ងៃ';
+  }
+
+  @override
+  String checkApplyPlanTerms(String amount, int months) {
+    return '$amount / ថ្ងៃ · កាត់ពីចំណូល Grab · $months ខែ';
+  }
+
+  @override
+  String checkApplyConsent(String vehicle) {
+    return 'ខ្ញុំយល់ព្រមឲ្យ Grab ផ្ញើព័ត៌មាននេះទៅ $vehicle';
+  }
+
+  @override
+  String get checkApplyApply => 'ដាក់ពាក្យ';
+
+  @override
+  String get checkApplyLoadError => 'មិនអាចផ្ទុកព័ត៌មានកម្ចីបានទេ';
+
+  @override
+  String get checkApplyRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get checkApplyNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 }

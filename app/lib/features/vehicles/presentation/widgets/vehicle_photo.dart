@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../loans/data/models/vehicle.dart';
-import '../../../loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// The photo of [vehicle], or an icon for its type if the photo is missing.
 class VehiclePhoto extends StatelessWidget {
@@ -34,7 +34,7 @@ class VehiclePhoto extends StatelessWidget {
             VehicleType.car => Icons.directions_car,
           },
           size: height * 0.65,
-          color: LoanColors.darkGreen,
+          color: AppColors.darkGreen,
           semanticLabel: vehicle.name,
         ),
       ),

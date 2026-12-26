@@ -18,8 +18,8 @@ import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/what_to_bring_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/what_to_bring_screen.dart';
-import 'package:grab_driver/features/loans/presentation/widgets/consent_checkbox.dart';
-import 'package:grab_driver/features/loans/presentation/widgets/listen_button.dart';
+import 'package:grab_driver/shared/ui/consent_checkbox.dart';
+import 'package:grab_driver/shared/ui/listen_button.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/partner_contact_card.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/partner_place_card.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';

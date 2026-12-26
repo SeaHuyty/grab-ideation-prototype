@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 typedef BringItem = ({String title, String detail});
 
@@ -18,7 +18,7 @@ class BringListCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: LoanColors.offerBorder),
+        border: Border.all(color: AppColors.offerBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -28,7 +28,7 @@ class BringListCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: LoanColors.mutedText,
+              color: AppColors.mutedText,
             ),
           ),
           for (final (index, item) in items.indexed)
@@ -56,7 +56,7 @@ class _BringRow extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 16,
-            backgroundColor: isFirst ? LoanColors.green : LoanColors.mint,
+            backgroundColor: isFirst ? AppColors.green : AppColors.mint,
             child: Transform.translate(
               // The digit 1 is drawn left of the middle of its own space.
               offset: Offset(isFirst ? 0.7 : 0, 0),
@@ -68,7 +68,7 @@ class _BringRow extends StatelessWidget {
                   fontSize: 15,
                   letterSpacing: 0,
                   fontWeight: FontWeight.w700,
-                  color: isFirst ? Colors.white : LoanColors.darkGreen,
+                  color: isFirst ? Colors.white : AppColors.darkGreen,
                 ),
               ),
             ),
@@ -83,7 +83,7 @@ class _BringRow extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: LoanColors.text,
+                    color: AppColors.text,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -91,7 +91,7 @@ class _BringRow extends StatelessWidget {
                   item.detail,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: LoanColors.mutedText,
+                    color: AppColors.mutedText,
                   ),
                 ),
               ],

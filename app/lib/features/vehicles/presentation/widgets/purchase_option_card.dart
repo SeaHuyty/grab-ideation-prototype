@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// One way to get a vehicle. The whole card can be tapped.
 class PurchaseOptionCard extends StatelessWidget {
@@ -22,7 +22,7 @@ class PurchaseOptionCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: LoanColors.border),
+        side: const BorderSide(color: AppColors.border),
       ),
       child: InkWell(
         onTap: onTap,
@@ -39,7 +39,7 @@ class PurchaseOptionCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: LoanColors.text,
+                        color: AppColors.text,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -47,7 +47,7 @@ class PurchaseOptionCard extends StatelessWidget {
                       subtitle,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: LoanColors.mutedText,
+                        color: AppColors.mutedText,
                       ),
                     ),
                   ],
@@ -57,7 +57,7 @@ class PurchaseOptionCard extends StatelessWidget {
               const Icon(
                 Icons.arrow_forward_ios,
                 size: 20,
-                color: LoanColors.text,
+                color: AppColors.text,
               ),
             ],
           ),

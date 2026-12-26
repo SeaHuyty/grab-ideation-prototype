@@ -3,10 +3,10 @@ import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_offer.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'loan_offer_row.dart';
-import 'loan_tag.dart';
-import 'money_format.dart';
+import 'package:grab_driver/shared/ui/tag_chip.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 import 'partner_logo.dart';
 
 /// One loan offer, with a row at the bottom to apply for it.
@@ -42,7 +42,7 @@ class LoanOfferCard extends StatelessWidget {
           LoanOfferRow(
             label: l10n.compareLoanPayUpfront,
             value: formatUsd(offer.upfrontPayment),
-            valueColor: LoanColors.green,
+            valueColor: AppColors.green,
           ),
           LoanOfferRow(label: l10n.compareLoanAutoLoan, value: monthly),
         ],
@@ -57,7 +57,7 @@ class LoanOfferCard extends StatelessWidget {
             value: l10n.compareLoanInterestPerYear(
               NumberFormat('0.##', 'en_US').format(offer.yearlyInterestPercent),
             ),
-            valueColor: LoanColors.green,
+            valueColor: AppColors.green,
           ),
           LoanOfferRow(label: l10n.compareLoanMonthly, value: monthly),
         ],
@@ -69,7 +69,7 @@ class LoanOfferCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: LoanColors.offerBorder),
+        side: const BorderSide(color: AppColors.offerBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -81,7 +81,7 @@ class LoanOfferCard extends StatelessWidget {
             value: offer.acceptsBadCbc
                 ? l10n.compareLoanAccepted
                 : l10n.compareLoanNotAccepted,
-            valueColor: offer.acceptsBadCbc ? LoanColors.green : LoanColors.red,
+            valueColor: offer.acceptsBadCbc ? AppColors.green : AppColors.red,
           ),
           _ApplyRow(label: l10n.compareLoanApply(offer.name), onTap: onApply),
         ],
@@ -122,11 +122,11 @@ class _Header extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
-                color: LoanColors.text,
+                color: AppColors.text,
               ),
             ),
           ),
-          if (tag != null) ...[const SizedBox(width: 8), LoanTag(label: tag)],
+          if (tag != null) ...[const SizedBox(width: 8), TagChip(label: tag)],
         ],
       ),
     );
@@ -155,7 +155,7 @@ class _ApplyRow extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: LoanColors.green,
+                    color: AppColors.green,
                   ),
                 ),
               ),
@@ -163,7 +163,7 @@ class _ApplyRow extends StatelessWidget {
               const Icon(
                 Icons.chevron_right_rounded,
                 size: 20,
-                color: LoanColors.green,
+                color: AppColors.green,
               ),
             ],
           ),

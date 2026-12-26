@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import '../../../loans/presentation/widgets/loan_colors.dart';
-import '../../../loans/presentation/widgets/money_format.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 import '../../data/models/vehicle_details.dart';
 
 /// The price, battery, charging time and range, two on each row.
@@ -79,7 +79,7 @@ class _Spec extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 13, color: LoanColors.mutedText),
+          style: const TextStyle(fontSize: 13, color: AppColors.mutedText),
         ),
         const SizedBox(height: 2),
         Text(
@@ -87,7 +87,7 @@ class _Spec extends StatelessWidget {
           style: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
-            color: LoanColors.green,
+            color: AppColors.green,
           ),
         ),
       ],

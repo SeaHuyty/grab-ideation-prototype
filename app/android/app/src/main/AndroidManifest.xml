@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Loads map tiles from OpenStreetMap. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="grab_driver"
         android:name="${applicationName}"

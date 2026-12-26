@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_application.dart';
 import 'application_step_row.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// How far [application] has come.
 class ApplicationStepsCard extends StatelessWidget {
@@ -33,7 +33,7 @@ class ApplicationStepsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: LoanColors.offerBorder),
+        border: Border.all(color: AppColors.offerBorder),
       ),
       child: Column(
         children: [

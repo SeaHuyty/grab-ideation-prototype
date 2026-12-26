@@ -470,4 +470,208 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get vehicleListRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get commonRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get commonComingSoon => 'នឹងមកដល់ឆាប់ៗ';
+
+  @override
+  String vehicleTypeName(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'រ៉ឺម៉ក',
+      'motorbike': 'ម៉ូតូ',
+      'car': 'រថយន្ត',
+      'other': 'យានយន្ត',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get homeEarnings => 'ចំណូល';
+
+  @override
+  String get homeGoOnline => 'បើកទទួលការងារ';
+
+  @override
+  String get homeGoOffline => 'បិទទទួលការងារ';
+
+  @override
+  String get homeOffline => 'អ្នកកំពុងបិទ មិនទទួលការងារ';
+
+  @override
+  String get homeOnline => 'អ្នកកំពុងបើក ទទួលការងារ';
+
+  @override
+  String get homeAutoAccept => 'ទទួលស្វ័យប្រវត្តិ';
+
+  @override
+  String get homeServiceTypes => 'ប្រភេទសេវា';
+
+  @override
+  String get homeWorkingCapital => 'ទុនបង្វិល';
+
+  @override
+  String get homeMyDestination => 'គោលដៅរបស់ខ្ញុំ';
+
+  @override
+  String get homeMore => 'ច្រើនទៀត';
+
+  @override
+  String get homeSwitchSave => 'ប្តូរ & សន្សំ';
+
+  @override
+  String get homeVehicleTypes => 'ឡាន ម៉ូតូ រ៉ឺម៉ក';
+
+  @override
+  String get homeEvTitle => 'EV សន្សំប្រាក់បានរាល់ថ្ងៃ';
+
+  @override
+  String get homeEvSubtitle => 'ជ្រើស EV · បង់តិចៗពីចំណូល Grab';
+
+  @override
+  String get homeGetStarted => 'ចាប់ផ្ដើម';
+
+  @override
+  String get homeMapLayers => 'ស្រទាប់ផែនទី';
+
+  @override
+  String get homeProfile => 'ប្រវត្តិរូប';
+
+  @override
+  String get homeLoadError => 'មិនអាចផ្ទុកទំព័រដើមបានទេ';
+
+  @override
+  String get consentTitle => 'ប្តូរ & សន្សំ';
+
+  @override
+  String get consentHeadline => 'ចូលជាមួយ Grab';
+
+  @override
+  String get consentSubtitle =>
+      'អនុញ្ញាតឲ្យ ប្តូរ & សន្សំ ប្រើព័ត៌មាន Grab របស់អ្នក';
+
+  @override
+  String get consentFromAccount => 'ពីគណនី Grab របស់អ្នក';
+
+  @override
+  String get consentFromGrab => 'ពី Grab';
+
+  @override
+  String get consentName => 'ឈ្មោះ';
+
+  @override
+  String get consentVehicle => 'យានយន្ត';
+
+  @override
+  String consentVehicleValue(String model, String vehicle) {
+    return '$model · $vehicleសាំង';
+  }
+
+  @override
+  String get consentDistance => 'ចម្ងាយធ្វើដំណើរ';
+
+  @override
+  String consentKmPerDay(int km) {
+    return '$km គ.ម / ថ្ងៃ';
+  }
+
+  @override
+  String get consentFuelSpend => 'ចំណាយសាំង (ប៉ាន់ស្មាន)';
+
+  @override
+  String get consentAvgEarnings => 'ចំណូលជាមធ្យម';
+
+  @override
+  String consentPerDay(String amount) {
+    return '$amount / ថ្ងៃ';
+  }
+
+  @override
+  String get consentNoticeEyebrow => 'យើងប្រើព័ត៌មាននេះដើម្បី';
+
+  @override
+  String get consentNoticeTitle => 'គណនាប្រាក់សន្សំរបស់អ្នក';
+
+  @override
+  String consentNoticeBody(String vehicle) {
+    return 'បង្ហាញ EV និងកម្ចីសម្រាប់$vehicleរបស់អ្នក';
+  }
+
+  @override
+  String get consentCheckbox =>
+      'ខ្ញុំអនុញ្ញាតឲ្យ ប្តូរ & សន្សំ ប្រើព័ត៌មាន Grab របស់ខ្ញុំ';
+
+  @override
+  String get consentAllow => 'អនុញ្ញាត';
+
+  @override
+  String get consentLoadError => 'មិនអាចផ្ទុកព័ត៌មាន Grab របស់អ្នកបានទេ';
+
+  @override
+  String get savingsTitle => 'ប្រាក់សន្សំរបស់ខ្ញុំ';
+
+  @override
+  String get savingsHeadline => 'ប្តូរ ហើយសន្សំ';
+
+  @override
+  String savingsSubtitle(String vehicle, int km) {
+    return '$vehicleរបស់អ្នក · $km គ.ម ក្នុងមួយថ្ងៃ លើដំណើរ Grab';
+  }
+
+  @override
+  String get savingsYouSave => 'អ្នកសន្សំបានរាល់ថ្ងៃ';
+
+  @override
+  String savingsPerDay(String amount) {
+    return '$amount / ថ្ងៃ';
+  }
+
+  @override
+  String savingsMonthly(String amount) {
+    return 'ប្រហែល $amount ក្នុងមួយខែ';
+  }
+
+  @override
+  String savingsNowPetrol(String vehicle) {
+    return 'ឥឡូវ · $vehicleសាំង';
+  }
+
+  @override
+  String savingsWithEv(String vehicle) {
+    return 'ជាមួយ$vehicleអគ្គិសនី';
+  }
+
+  @override
+  String get savingsEarned => 'ចំណូល';
+
+  @override
+  String get savingsPetrol => 'សាំង';
+
+  @override
+  String get savingsCharging => 'សាកថ្ម';
+
+  @override
+  String get savingsYouKeep => 'អ្នកនៅសល់';
+
+  @override
+  String savingsCost(String amount) {
+    return '− $amount';
+  }
+
+  @override
+  String get savingsTestDrive => 'ចង់សាកបើកតែប៉ុណ្ណោះ? មើលព្រឹត្តិការណ៍ ›';
+
+  @override
+  String get savingsFuelSpend =>
+      'មិនត្រឹមត្រូវ? បញ្ចូលចំណាយសាំងប្រចាំសប្តាហ៍ ›';
+
+  @override
+  String savingsSeeEvs(String vehicle) {
+    return 'មើល EV សម្រាប់$vehicleរបស់អ្នក';
+  }
+
+  @override
+  String get savingsLoadError => 'មិនអាចផ្ទុកប្រាក់សន្សំរបស់អ្នកបានទេ';
 }

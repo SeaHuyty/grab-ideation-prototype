@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/app_localizations.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/l10n/app_localizations.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 class ListenButton extends StatelessWidget {
   const ListenButton({super.key});
@@ -12,8 +12,8 @@ class ListenButton extends StatelessWidget {
       // Audio is not available yet.
       onPressed: () {},
       style: TextButton.styleFrom(
-        backgroundColor: LoanColors.mint,
-        foregroundColor: LoanColors.darkGreen,
+        backgroundColor: AppColors.mint,
+        foregroundColor: AppColors.darkGreen,
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         minimumSize: const Size(0, 28),

@@ -11,7 +11,7 @@ import 'package:grab_driver/features/loans/presentation/screens/compare_loan_off
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/unknown_vehicle_screen.dart';
-import 'package:grab_driver/features/loans/presentation/widgets/consent_checkbox.dart';
+import 'package:grab_driver/shared/ui/consent_checkbox.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/loan_offer_card.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/partner_logo.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/vehicle_summary.dart';

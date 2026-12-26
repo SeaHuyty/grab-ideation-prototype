@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../../loans/data/models/vehicle.dart';
-import '../../../loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// Switches between tuk-tuks, scooters and cars.
 class VehicleTypeToggle extends StatelessWidget {
@@ -20,7 +20,7 @@ class VehicleTypeToggle extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Material(
-      color: LoanColors.tagBackground,
+      color: AppColors.tagBackground,
       borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.all(4),
@@ -56,8 +56,8 @@ class VehicleTypeToggle extends StatelessWidget {
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: type == selected
-                                  ? LoanColors.darkGreen
-                                  : LoanColors.mutedText,
+                                  ? AppColors.darkGreen
+                                  : AppColors.mutedText,
                             ),
                           ),
                         ),

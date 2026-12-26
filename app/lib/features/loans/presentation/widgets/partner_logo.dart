@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// The logo of a brand or bank. The name is always shown beside it.
 class PartnerLogo extends StatelessWidget {
@@ -23,12 +23,12 @@ class PartnerLogo extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: LoanColors.offerBorder),
+          border: Border.all(color: AppColors.offerBorder),
         ),
         child: const Icon(
           Icons.business_outlined,
           size: 18,
-          color: LoanColors.mutedText,
+          color: AppColors.mutedText,
         ),
       ),
     );

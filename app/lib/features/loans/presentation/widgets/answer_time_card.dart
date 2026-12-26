@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import 'highlight_card.dart';
+import 'package:grab_driver/shared/ui/highlight_card.dart';
 
 /// When the driver can expect an answer.
 class AnswerTimeCard extends StatelessWidget {

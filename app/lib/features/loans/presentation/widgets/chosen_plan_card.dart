@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_plan.dart';
-import 'loan_colors.dart';
-import 'money_format.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 
 /// A short summary of the plan the driver is applying for.
 class ChosenPlanCard extends StatelessWidget {
@@ -23,7 +23,7 @@ class ChosenPlanCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: LoanColors.tagBackground,
+        color: AppColors.tagBackground,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -31,7 +31,7 @@ class ChosenPlanCard extends StatelessWidget {
         children: [
           Text(
             l10n.checkApplyPlan,
-            style: const TextStyle(fontSize: 13, color: LoanColors.darkGreen),
+            style: const TextStyle(fontSize: 13, color: AppColors.darkGreen),
           ),
           const SizedBox(height: 4),
           Text(
@@ -39,7 +39,7 @@ class ChosenPlanCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: LoanColors.text,
+              color: AppColors.text,
             ),
           ),
           const SizedBox(height: 4),
@@ -51,7 +51,7 @@ class ChosenPlanCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: LoanColors.text,
+              color: AppColors.text,
             ),
           ),
         ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 enum ApplicationStepStatus { done, inProgress, notStarted }
 
@@ -35,8 +35,8 @@ class ApplicationStepRow extends StatelessWidget {
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: status == ApplicationStepStatus.notStarted
-                      ? LoanColors.inactiveText
-                      : LoanColors.text,
+                      ? AppColors.inactiveText
+                      : AppColors.text,
                 ),
               ),
               if (detail != null)
@@ -44,7 +44,7 @@ class ApplicationStepRow extends StatelessWidget {
                   detail,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: LoanColors.mutedText,
+                    color: AppColors.mutedText,
                   ),
                 ),
             ],
@@ -67,16 +67,16 @@ class _StepIcon extends StatelessWidget {
       height: 24,
       decoration: switch (status) {
         ApplicationStepStatus.done => const BoxDecoration(
-          color: LoanColors.green,
+          color: AppColors.green,
           shape: BoxShape.circle,
         ),
         ApplicationStepStatus.inProgress => BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: LoanColors.orange, width: 6),
+          border: Border.all(color: AppColors.orange, width: 6),
         ),
         ApplicationStepStatus.notStarted => BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: LoanColors.inactiveBorder, width: 2),
+          border: Border.all(color: AppColors.inactiveBorder, width: 2),
         ),
       },
       child: status == ApplicationStepStatus.done

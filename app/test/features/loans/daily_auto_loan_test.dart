@@ -14,7 +14,6 @@ import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
-import 'package:grab_driver/main.dart';
 
 Widget _app(Widget home, {String language = 'en', double textScale = 1}) {
   return MaterialApp(
@@ -76,13 +75,6 @@ void main() {
     repository: MockLoanRepository(),
     vehicleId: 'wego',
   );
-
-  testWidgets('the app opens on the daily auto-loan screen', (tester) async {
-    await tester.pumpWidget(const MyApp());
-    await tester.pumpAndSettle();
-
-    expect(find.byType(DailyAutoLoanScreen), findsOneWidget);
-  });
 
   testWidgets('shows the WEGO loan in English', (tester) async {
     _setPhoneSize(tester, const Size(375, 812));

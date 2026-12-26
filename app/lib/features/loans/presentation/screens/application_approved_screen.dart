@@ -6,9 +6,9 @@ import '../../data/models/loan_approval.dart';
 import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
 import '../../data/repository/loan_repository.dart';
-import '../widgets/highlight_card.dart';
-import '../widgets/loan_colors.dart';
-import '../widgets/money_format.dart';
+import 'package:grab_driver/shared/ui/highlight_card.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 import '../widgets/pickup_card.dart';
 import 'what_to_bring_loader.dart';
 
@@ -38,7 +38,7 @@ class ApplicationApprovedScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: LoanColors.text,
+        foregroundColor: AppColors.text,
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
@@ -60,7 +60,7 @@ class ApplicationApprovedScreen extends StatelessWidget {
                       const Center(
                         child: CircleAvatar(
                           radius: 36,
-                          backgroundColor: LoanColors.green,
+                          backgroundColor: AppColors.green,
                           child: Icon(
                             Icons.check_rounded,
                             size: 50,
@@ -75,7 +75,7 @@ class ApplicationApprovedScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w700,
-                          color: LoanColors.text,
+                          color: AppColors.text,
                         ),
                       ),
                       const SizedBox(height: 9),
@@ -87,7 +87,7 @@ class ApplicationApprovedScreen extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 14,
-                          color: LoanColors.mutedText,
+                          color: AppColors.mutedText,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -116,7 +116,7 @@ class ApplicationApprovedScreen extends StatelessWidget {
                   ),
                 ),
                 style: FilledButton.styleFrom(
-                  backgroundColor: LoanColors.button,
+                  backgroundColor: AppColors.button,
                   foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(48),
                   shape: RoundedRectangleBorder(

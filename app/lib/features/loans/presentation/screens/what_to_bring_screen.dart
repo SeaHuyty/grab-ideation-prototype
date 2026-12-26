@@ -4,9 +4,9 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
 import '../../data/models/loan_partner.dart';
 import '../widgets/bring_list_card.dart';
-import '../widgets/listen_button.dart';
-import '../widgets/loan_colors.dart';
-import '../widgets/money_format.dart';
+import 'package:grab_driver/shared/ui/listen_button.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 import '../widgets/partner_contact_card.dart';
 import '../widgets/partner_place_card.dart';
 
@@ -65,7 +65,7 @@ class WhatToBringScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: LoanColors.text,
+        foregroundColor: AppColors.text,
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
@@ -95,7 +95,7 @@ class WhatToBringScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
-                            color: LoanColors.text,
+                            color: AppColors.text,
                           ),
                         ),
                       ),
@@ -143,7 +143,7 @@ class WhatToBringScreen extends StatelessWidget {
             onPressed: () =>
                 Navigator.of(context).popUntil((route) => route.isFirst),
             style: FilledButton.styleFrom(
-              backgroundColor: LoanColors.button,
+              backgroundColor: AppColors.button,
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(48),
               shape: RoundedRectangleBorder(

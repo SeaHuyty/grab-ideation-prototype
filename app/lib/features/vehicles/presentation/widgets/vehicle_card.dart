@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import '../../../loans/presentation/widgets/loan_colors.dart';
-import '../../../loans/presentation/widgets/money_format.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 import '../../data/models/vehicle_details.dart';
 import 'vehicle_photo.dart';
 
@@ -23,7 +23,7 @@ class VehicleCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: LoanColors.border),
+        side: const BorderSide(color: AppColors.border),
       ),
       child: InkWell(
         onTap: onTap,
@@ -42,7 +42,7 @@ class VehicleCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
-                        color: LoanColors.text,
+                        color: AppColors.text,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -50,7 +50,7 @@ class VehicleCard extends StatelessWidget {
                       isKhmer ? details.khmerDescription : details.description,
                       style: const TextStyle(
                         fontSize: 13,
-                        color: LoanColors.mutedText,
+                        color: AppColors.mutedText,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -60,8 +60,8 @@ class VehicleCard extends StatelessWidget {
                       children: [
                         _Tag(
                           label: formatUsd(vehicle.price),
-                          background: LoanColors.mint,
-                          foreground: LoanColors.darkGreen,
+                          background: AppColors.mint,
+                          foreground: AppColors.darkGreen,
                         ),
                         _Tag(
                           label: AppLocalizations.of(

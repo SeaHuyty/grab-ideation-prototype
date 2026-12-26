@@ -874,6 +874,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get vehicleListRetry;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonRetry;
+
+  /// No description provided for @commonComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get commonComingSoon;
+
+  /// No description provided for @vehicleTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, tukTuk{tuk-tuk} motorbike{motorbike} car{car} other{vehicle}}'**
+  String vehicleTypeName(String type);
+
+  /// No description provided for @homeEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get homeEarnings;
+
+  /// No description provided for @homeGoOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Online'**
+  String get homeGoOnline;
+
+  /// No description provided for @homeGoOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Offline'**
+  String get homeGoOffline;
+
+  /// No description provided for @homeOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline.'**
+  String get homeOffline;
+
+  /// No description provided for @homeOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re online.'**
+  String get homeOnline;
+
+  /// No description provided for @homeAutoAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Accept'**
+  String get homeAutoAccept;
+
+  /// No description provided for @homeServiceTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Service types'**
+  String get homeServiceTypes;
+
+  /// No description provided for @homeWorkingCapital.
+  ///
+  /// In en, this message translates to:
+  /// **'Working Capital'**
+  String get homeWorkingCapital;
+
+  /// No description provided for @homeMyDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'My Destination'**
+  String get homeMyDestination;
+
+  /// No description provided for @homeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get homeMore;
+
+  /// No description provided for @homeSwitchSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch & Save'**
+  String get homeSwitchSave;
+
+  /// No description provided for @homeVehicleTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Car · Moto · Tuk-tuk'**
+  String get homeVehicleTypes;
+
+  /// No description provided for @homeEvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save every day with an EV'**
+  String get homeEvTitle;
+
+  /// No description provided for @homeEvSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an EV · Pay daily from earnings'**
+  String get homeEvSubtitle;
+
+  /// No description provided for @homeGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get homeGetStarted;
+
+  /// No description provided for @homeMapLayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Map layers'**
+  String get homeMapLayers;
+
+  /// No description provided for @homeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get homeProfile;
+
+  /// No description provided for @homeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your home screen'**
+  String get homeLoadError;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch & Save'**
+  String get consentTitle;
+
+  /// No description provided for @consentHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Grab'**
+  String get consentHeadline;
+
+  /// No description provided for @consentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Switch & Save to use your Grab info'**
+  String get consentSubtitle;
+
+  /// No description provided for @consentFromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'From your Grab account'**
+  String get consentFromAccount;
+
+  /// No description provided for @consentFromGrab.
+  ///
+  /// In en, this message translates to:
+  /// **'From Grab'**
+  String get consentFromGrab;
+
+  /// No description provided for @consentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get consentName;
+
+  /// No description provided for @consentVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get consentVehicle;
+
+  /// No description provided for @consentVehicleValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} · petrol {vehicle}'**
+  String consentVehicleValue(String model, String vehicle);
+
+  /// No description provided for @consentDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance on trips'**
+  String get consentDistance;
+
+  /// No description provided for @consentKmPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km / day'**
+  String consentKmPerDay(int km);
+
+  /// No description provided for @consentFuelSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel spend (estimate)'**
+  String get consentFuelSpend;
+
+  /// No description provided for @consentAvgEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. earnings'**
+  String get consentAvgEarnings;
+
+  /// No description provided for @consentPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / day'**
+  String consentPerDay(String amount);
+
+  /// No description provided for @consentNoticeEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'We use this to'**
+  String get consentNoticeEyebrow;
+
+  /// No description provided for @consentNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out your savings'**
+  String get consentNoticeTitle;
+
+  /// No description provided for @consentNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show EVs and loans for your {vehicle}'**
+  String consentNoticeBody(String vehicle);
+
+  /// No description provided for @consentCheckbox.
+  ///
+  /// In en, this message translates to:
+  /// **'I allow Switch & Save to use my Grab info'**
+  String get consentCheckbox;
+
+  /// No description provided for @consentAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get consentAllow;
+
+  /// No description provided for @consentLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your Grab info'**
+  String get consentLoadError;
+
+  /// No description provided for @savingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My savings'**
+  String get savingsTitle;
+
+  /// No description provided for @savingsHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch and save'**
+  String get savingsHeadline;
+
+  /// No description provided for @savingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {vehicle} · {km} km a day on Grab trips'**
+  String savingsSubtitle(String vehicle, int km);
+
+  /// No description provided for @savingsYouSave.
+  ///
+  /// In en, this message translates to:
+  /// **'You save every day'**
+  String get savingsYouSave;
+
+  /// No description provided for @savingsPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / day'**
+  String savingsPerDay(String amount);
+
+  /// No description provided for @savingsMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a month'**
+  String savingsMonthly(String amount);
+
+  /// No description provided for @savingsNowPetrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Now · petrol {vehicle}'**
+  String savingsNowPetrol(String vehicle);
+
+  /// No description provided for @savingsWithEv.
+  ///
+  /// In en, this message translates to:
+  /// **'With an electric {vehicle}'**
+  String savingsWithEv(String vehicle);
+
+  /// No description provided for @savingsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get savingsEarned;
+
+  /// No description provided for @savingsPetrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol'**
+  String get savingsPetrol;
+
+  /// No description provided for @savingsCharging.
+  ///
+  /// In en, this message translates to:
+  /// **'Charging'**
+  String get savingsCharging;
+
+  /// No description provided for @savingsYouKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep'**
+  String get savingsYouKeep;
+
+  /// No description provided for @savingsCost.
+  ///
+  /// In en, this message translates to:
+  /// **'− {amount}'**
+  String savingsCost(String amount);
+
+  /// No description provided for @savingsTestDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Just want a test drive? See events ›'**
+  String get savingsTestDrive;
+
+  /// No description provided for @savingsFuelSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Not right? Enter your weekly fuel spend ›'**
+  String get savingsFuelSpend;
+
+  /// No description provided for @savingsSeeEvs.
+  ///
+  /// In en, this message translates to:
+  /// **'See EVs for your {vehicle}'**
+  String savingsSeeEvs(String vehicle);
+
+  /// No description provided for @savingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your savings'**
+  String get savingsLoadError;
 }
 
 class _AppLocalizationsDelegate

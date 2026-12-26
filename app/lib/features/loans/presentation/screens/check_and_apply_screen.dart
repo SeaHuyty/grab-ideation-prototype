@@ -8,9 +8,9 @@ import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
 import '../../data/repository/loan_repository.dart';
 import '../widgets/chosen_plan_card.dart';
-import '../widgets/consent_checkbox.dart';
+import 'package:grab_driver/shared/ui/consent_checkbox.dart';
 import '../widgets/driver_details_card.dart';
-import '../widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'application_sent_screen.dart';
 
 /// M.07: lets a driver check their details and apply for [plan].
@@ -88,7 +88,7 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: LoanColors.text,
+        foregroundColor: AppColors.text,
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
@@ -111,14 +111,14 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
-                        color: LoanColors.text,
+                        color: AppColors.text,
                       ),
                     ),
                     Text(
                       l10n.checkApplySubtitle,
                       style: const TextStyle(
                         fontSize: 16,
-                        color: LoanColors.mutedText,
+                        color: AppColors.mutedText,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -148,7 +148,7 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
                   child: Text(
                     l10n.applicationSentSendError,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 14, color: LoanColors.red),
+                    style: const TextStyle(fontSize: 14, color: AppColors.red),
                   ),
                 ),
               ),
@@ -157,7 +157,7 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
               child: FilledButton(
                 onPressed: _agreed && !_sending ? _apply : null,
                 style: FilledButton.styleFrom(
-                  backgroundColor: LoanColors.button,
+                  backgroundColor: AppColors.button,
                   foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(48),
                   shape: RoundedRectangleBorder(

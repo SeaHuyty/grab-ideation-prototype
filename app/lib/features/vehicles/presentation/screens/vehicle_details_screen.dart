@@ -5,7 +5,7 @@ import '../../../../shared/ui/back_button.dart';
 import '../../../loans/data/repository/loan_repository.dart';
 import '../../../loans/presentation/screens/compare_loan_offers_loader.dart';
 import '../../../loans/presentation/screens/daily_auto_loan_loader.dart';
-import '../../../loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import '../../data/models/vehicle_details.dart';
 import '../widgets/purchase_option_card.dart';
 import '../widgets/vehicle_photo.dart';
@@ -77,7 +77,7 @@ class VehicleDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: LoanColors.text,
+        foregroundColor: AppColors.text,
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
@@ -98,7 +98,7 @@ class VehicleDetailsScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: LoanColors.text,
+                  color: AppColors.text,
                 ),
               ),
               const SizedBox(height: 4),
@@ -107,7 +107,7 @@ class VehicleDetailsScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 15,
-                  color: LoanColors.mutedText,
+                  color: AppColors.mutedText,
                 ),
               ),
               const SizedBox(height: 16),
@@ -120,7 +120,7 @@ class VehicleDetailsScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
-                  color: LoanColors.text,
+                  color: AppColors.text,
                 ),
               ),
               for (final option in options) ...[

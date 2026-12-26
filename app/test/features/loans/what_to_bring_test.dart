@@ -22,6 +22,7 @@ import 'package:grab_driver/shared/ui/consent_checkbox.dart';
 import 'package:grab_driver/shared/ui/listen_button.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/partner_contact_card.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/partner_place_card.dart';
+import 'package:grab_driver/features/vehicles/data/repository/mock_vehicle_repository.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/ui/back_button.dart';
 
@@ -56,6 +57,48 @@ const _partners = <String, Map<String, List<String>>>{
       'ទៅ Chetak ដើម្បីបញ្ចប់',
       'ផ្នែកលក់ · 012 345 678',
       'ហាង Chetak · ទួលគោក',
+      'ទួលគោក ភ្នំពេញ',
+    ],
+  },
+  'TVS': {
+    'en': [
+      'Visit TVS to finish',
+      'Sales team · 012 345 678',
+      'TVS showroom · Toul Kork',
+      'Toul Kork, Phnom Penh',
+    ],
+    'km': [
+      'ទៅ TVS ដើម្បីបញ្ចប់',
+      'ផ្នែកលក់ · 012 345 678',
+      'ហាង TVS · ទួលគោក',
+      'ទួលគោក ភ្នំពេញ',
+    ],
+  },
+  'Mahindra': {
+    'en': [
+      'Visit Mahindra to finish',
+      'Sales team · 012 345 678',
+      'Mahindra showroom · Toul Kork',
+      'Toul Kork, Phnom Penh',
+    ],
+    'km': [
+      'ទៅ Mahindra ដើម្បីបញ្ចប់',
+      'ផ្នែកលក់ · 012 345 678',
+      'ហាង Mahindra · ទួលគោក',
+      'ទួលគោក ភ្នំពេញ',
+    ],
+  },
+  'VinFast': {
+    'en': [
+      'Visit VinFast to finish',
+      'Sales team · 012 345 678',
+      'VinFast showroom · Toul Kork',
+      'Toul Kork, Phnom Penh',
+    ],
+    'km': [
+      'ទៅ VinFast ដើម្បីបញ្ចប់',
+      'ផ្នែកលក់ · 012 345 678',
+      'ហាង VinFast · ទួលគោក',
       'ទួលគោក ភ្នំពេញ',
     ],
   },
@@ -189,7 +232,10 @@ const _bankTexts = {
 /// Each vehicle with its brand, 20% deposit, upfront payment and bank.
 const _vehicles = [
   ('wego', 'WEGO', r'$780', r'$300', 'Woori Bank'),
+  ('tvs_king_ev_max', 'TVS', r'$634', r'$290', 'Woori Bank'),
+  ('mahindra_treo', 'Mahindra', r'$696', r'$240', 'Woori Bank'),
   ('chetak', 'Chetak', r'$320', r'$150', 'ABA Bank'),
+  ('vinfast_evo', 'VinFast', r'$276', r'$120', 'ABA Bank'),
   ('byd_m6', 'BYD', r'$6,580', r'$1,000', 'ABA Bank'),
   ('changan_eado', 'Changan', r'$3,380', r'$500', 'Woori Bank'),
   ('gac_aion_y_plus', 'GAC Aion', r'$5,200', r'$800', 'ABA Bank'),
@@ -543,6 +589,30 @@ void main() {
 
     expect(find.text('Visit the bank'), findsOneWidget);
     expect(find.textContaining('WEGO'), findsNothing);
+  });
+
+  test('every vehicle has contact details for its brand and offers', () async {
+    final vehicles = await const MockVehicleRepository().fetchVehicles();
+    expect(vehicles, isNotEmpty);
+
+    final missing = <String>{};
+    for (final details in vehicles) {
+      final vehicle = details.vehicle;
+      final comparison = await _repository.fetchLoanComparison(
+        vehicleId: vehicle.id,
+      );
+      for (final name in {
+        vehicle.brand,
+        for (final offer in comparison.offers) offer.name,
+      }) {
+        try {
+          await _repository.fetchLoanPartner(name: name);
+        } on UnknownPartnerException {
+          missing.add(name);
+        }
+      }
+    }
+    expect(missing, isEmpty, reason: 'Add these to _partnersByName');
   });
 
   test('the mock fails for an unknown brand or bank', () {

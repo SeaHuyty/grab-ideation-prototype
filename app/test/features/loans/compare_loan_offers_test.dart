@@ -94,7 +94,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('What you need to pay'), findsOneWidget);
-    expect(find.text('Listen'), findsOneWidget);
+    expect(find.text('Listen'), findsNothing);
     expect(find.text(r'WEGO · $3,900'), findsOneWidget);
     expect(
       find.descendant(
@@ -135,12 +135,7 @@ void main() {
     await tester.pumpWidget(_app(loader, language: 'km'));
     await tester.pumpAndSettle();
 
-    for (final text in [
-      'បង់រំលោះ',
-      'ត្រូវបង់ប៉ុន្មាន?',
-      'ស្ដាប់',
-      r'WEGO · $3,900',
-    ]) {
+    for (final text in ['បង់រំលោះ', 'ត្រូវបង់ប៉ុន្មាន?', r'WEGO · $3,900']) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
     _expectInCard(0, [

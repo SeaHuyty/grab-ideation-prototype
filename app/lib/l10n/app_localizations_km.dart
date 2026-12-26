@@ -301,4 +301,67 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get applicationApprovedNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
+
+  @override
+  String get vehicleDetailsFullPrice => 'តម្លៃពេញ';
+
+  @override
+  String get vehicleDetailsBattery => 'ថ្ម';
+
+  @override
+  String vehicleDetailsBatteryValue(String amount) {
+    return '$amount kWh';
+  }
+
+  @override
+  String get vehicleDetailsCharging => 'រយៈពេលសាកថ្ម';
+
+  @override
+  String vehicleDetailsChargingValue(int minutes, int hours) {
+    return 'លឿន $minutes នាទី · នៅផ្ទះ $hours ម៉ោង';
+  }
+
+  @override
+  String get vehicleDetailsRange => 'ចម្ងាយពេលសាកពេញ';
+
+  @override
+  String vehicleDetailsRangeValue(int km) {
+    return '$km គ.ម.';
+  }
+
+  @override
+  String get vehicleDetailsHowToGet => 'តើអ្នកចង់បានវាតាមវិធីណា?';
+
+  @override
+  String get vehicleDetailsAutoLoan => 'បង់រំលោះ';
+
+  @override
+  String get vehicleDetailsDailyLoan => 'បង់រំលោះ ជាប្រចាំថ្ងៃ';
+
+  @override
+  String get vehicleDetailsWithDeposit => 'បង់ដោយមានប្រាក់កក់';
+
+  @override
+  String get vehicleDetailsRent => 'ជួល';
+
+  @override
+  String get vehicleDetailsRentDeposit => 'បង់ប្រាក់កក់';
+
+  @override
+  String get vehicleDetailsBuy => 'ទិញ';
+
+  @override
+  String get vehicleDetailsPayInFull => 'បង់ពេញ';
+
+  @override
+  String get vehicleDetailsUnknown => 'រកមិនឃើញយានយន្តនេះទេ';
+
+  @override
+  String get vehicleDetailsLoadError => 'មិនអាចផ្ទុកព័ត៌មានយានយន្តបានទេ';
+
+  @override
+  String get vehicleDetailsRetry => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get vehicleDetailsNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 }

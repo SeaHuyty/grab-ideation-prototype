@@ -10,7 +10,6 @@ import '../../data/repository/loan_repository.dart';
 import '../widgets/chosen_plan_card.dart';
 import '../widgets/consent_checkbox.dart';
 import '../widgets/driver_details_card.dart';
-import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
 import 'application_sent_screen.dart';
 
@@ -107,21 +106,13 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l10n.checkApplyHeadline,
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                              color: LoanColors.text,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        const ListenButton(),
-                      ],
+                    Text(
+                      l10n.checkApplyHeadline,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: LoanColors.text,
+                      ),
                     ),
                     Text(
                       l10n.checkApplySubtitle,

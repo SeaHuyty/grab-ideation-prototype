@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -571,6 +568,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get applicationApprovedNextPlaceholder;
+
+  /// No description provided for @vehicleDetailsFullPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Full price'**
+  String get vehicleDetailsFullPrice;
+
+  /// No description provided for @vehicleDetailsBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get vehicleDetailsBattery;
+
+  /// No description provided for @vehicleDetailsBatteryValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} kWh'**
+  String vehicleDetailsBatteryValue(String amount);
+
+  /// No description provided for @vehicleDetailsCharging.
+  ///
+  /// In en, this message translates to:
+  /// **'Charging time'**
+  String get vehicleDetailsCharging;
+
+  /// No description provided for @vehicleDetailsChargingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast {minutes} min · home {hours} h'**
+  String vehicleDetailsChargingValue(int minutes, int hours);
+
+  /// No description provided for @vehicleDetailsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range on full charge'**
+  String get vehicleDetailsRange;
+
+  /// No description provided for @vehicleDetailsRangeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String vehicleDetailsRangeValue(int km);
+
+  /// No description provided for @vehicleDetailsHowToGet.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to get it?'**
+  String get vehicleDetailsHowToGet;
+
+  /// No description provided for @vehicleDetailsAutoLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-loan'**
+  String get vehicleDetailsAutoLoan;
+
+  /// No description provided for @vehicleDetailsDailyLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily auto-loan'**
+  String get vehicleDetailsDailyLoan;
+
+  /// No description provided for @vehicleDetailsWithDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with a deposit'**
+  String get vehicleDetailsWithDeposit;
+
+  /// No description provided for @vehicleDetailsRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get vehicleDetailsRent;
+
+  /// No description provided for @vehicleDetailsRentDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay a deposit'**
+  String get vehicleDetailsRentDeposit;
+
+  /// No description provided for @vehicleDetailsBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get vehicleDetailsBuy;
+
+  /// No description provided for @vehicleDetailsPayInFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in full'**
+  String get vehicleDetailsPayInFull;
+
+  /// No description provided for @vehicleDetailsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find this vehicle'**
+  String get vehicleDetailsUnknown;
+
+  /// No description provided for @vehicleDetailsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the vehicle'**
+  String get vehicleDetailsLoadError;
+
+  /// No description provided for @vehicleDetailsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get vehicleDetailsRetry;
+
+  /// No description provided for @vehicleDetailsNextPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get vehicleDetailsNextPlaceholder;
 }
 
 class _AppLocalizationsDelegate

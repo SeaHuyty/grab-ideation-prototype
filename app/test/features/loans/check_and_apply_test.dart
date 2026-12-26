@@ -97,7 +97,6 @@ void main() {
     for (final text in [
       'Auto-loan',
       'Check and apply',
-      'Listen',
       'Already filled in from your Grab record',
       'Your details',
       'From Grab',
@@ -129,7 +128,6 @@ void main() {
     for (final text in [
       'បង់រំលោះ',
       'ពិនិត្យ ហើយដាក់ពាក្យ',
-      'ស្ដាប់',
       'យើងបំពេញឲ្យរួចហើយ ពីប្រវត្តិ Grab របស់អ្នក',
       'ព័ត៌មានរបស់អ្នក',
       'ពី Grab',

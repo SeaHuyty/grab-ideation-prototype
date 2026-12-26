@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// A dark green card with one large [value] between two short texts.
 class HighlightCard extends StatelessWidget {
@@ -20,7 +20,7 @@ class HighlightCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       decoration: BoxDecoration(
-        color: LoanColors.card,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -28,7 +28,7 @@ class HighlightCard extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14, color: LoanColors.mint),
+            style: const TextStyle(fontSize: 14, color: AppColors.mint),
           ),
           const SizedBox(height: 3),
           // Shrinks instead of being cut off when the text size is large.
@@ -48,7 +48,7 @@ class HighlightCard extends StatelessWidget {
           Text(
             note,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 13, color: LoanColors.mint),
+            style: const TextStyle(fontSize: 13, color: AppColors.mint),
           ),
         ],
       ),

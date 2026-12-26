@@ -19,8 +19,8 @@ import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/application_step_row.dart';
-import 'package:grab_driver/features/loans/presentation/widgets/consent_checkbox.dart';
-import 'package:grab_driver/features/loans/presentation/widgets/listen_button.dart';
+import 'package:grab_driver/shared/ui/consent_checkbox.dart';
+import 'package:grab_driver/shared/ui/listen_button.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/ui/back_button.dart';
 

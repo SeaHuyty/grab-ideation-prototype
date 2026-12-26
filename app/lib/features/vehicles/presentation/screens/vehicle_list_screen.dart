@@ -4,7 +4,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
 import '../../../loans/data/models/vehicle.dart';
 import '../../../loans/data/repository/loan_repository.dart';
-import '../../../loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import '../../data/models/vehicle_details.dart';
 import '../../data/repository/vehicle_repository.dart';
 import '../widgets/brand_filter.dart';
@@ -76,7 +76,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: LoanColors.text,
+        foregroundColor: AppColors.text,
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
@@ -97,7 +97,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: LoanColors.text,
+                  color: AppColors.text,
                 ),
               ),
               const SizedBox(height: 4),
@@ -105,7 +105,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
                 l10n.vehicleListSubtitle,
                 style: const TextStyle(
                   fontSize: 15,
-                  color: LoanColors.mutedText,
+                  color: AppColors.mutedText,
                 ),
               ),
               const SizedBox(height: 12),

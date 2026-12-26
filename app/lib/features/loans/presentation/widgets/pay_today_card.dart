@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import 'loan_colors.dart';
-import 'money_format.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 
 /// The deposit and the total due today.
 class PayTodayCard extends StatelessWidget {
@@ -25,7 +25,7 @@ class PayTodayCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: LoanColors.border),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         children: [
@@ -34,7 +34,7 @@ class PayTodayCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.dailyLoanDeposit(depositPercent),
-                  style: const TextStyle(fontSize: 15, color: LoanColors.text),
+                  style: const TextStyle(fontSize: 15, color: AppColors.text),
                 ),
               ),
               const SizedBox(width: 12),
@@ -43,12 +43,12 @@ class PayTodayCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: LoanColors.text,
+                  color: AppColors.text,
                 ),
               ),
             ],
           ),
-          const Divider(height: 18, thickness: 1, color: LoanColors.border),
+          const Divider(height: 18, thickness: 1, color: AppColors.border),
           Row(
             children: [
               Expanded(
@@ -57,7 +57,7 @@ class PayTodayCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: LoanColors.text,
+                    color: AppColors.text,
                   ),
                 ),
               ),
@@ -67,7 +67,7 @@ class PayTodayCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w700,
-                  color: LoanColors.darkGreen,
+                  color: AppColors.darkGreen,
                 ),
               ),
             ],

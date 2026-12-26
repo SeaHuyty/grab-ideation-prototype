@@ -6,7 +6,7 @@ import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
 import '../../data/repository/loan_repository.dart';
 import '../widgets/daily_payment_card.dart';
-import '../widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import '../widgets/pay_today_card.dart';
 import '../widgets/vehicle_summary.dart';
 import 'check_and_apply_loader.dart';
@@ -35,7 +35,7 @@ class DailyAutoLoanScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: LoanColors.text,
+        foregroundColor: AppColors.text,
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
@@ -58,7 +58,7 @@ class DailyAutoLoanScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
-                        color: LoanColors.text,
+                        color: AppColors.text,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -87,7 +87,7 @@ class DailyAutoLoanScreen extends StatelessWidget {
                   ),
                 ),
                 style: FilledButton.styleFrom(
-                  backgroundColor: LoanColors.button,
+                  backgroundColor: AppColors.button,
                   foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(48),
                   shape: RoundedRectangleBorder(

@@ -13,7 +13,7 @@ import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.
 import 'package:grab_driver/features/loans/presentation/screens/application_sent_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/check_and_apply_screen.dart';
-import 'package:grab_driver/features/loans/presentation/widgets/consent_checkbox.dart';
+import 'package:grab_driver/shared/ui/consent_checkbox.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 
 const _wego = Vehicle(

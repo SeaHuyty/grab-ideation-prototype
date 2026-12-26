@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_partner.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// A map with the address of [partner] below it.
 class PartnerPlaceCard extends StatelessWidget {
@@ -28,7 +28,7 @@ class PartnerPlaceCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: LoanColors.offerBorder),
+        side: const BorderSide(color: AppColors.offerBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -41,8 +41,8 @@ class PartnerPlaceCard extends StatelessWidget {
             errorBuilder: (_, _, _) => const SizedBox(
               height: 96,
               child: ColoredBox(
-                color: LoanColors.tagBackground,
-                child: Icon(Icons.place_outlined, color: LoanColors.mutedText),
+                color: AppColors.tagBackground,
+                child: Icon(Icons.place_outlined, color: AppColors.mutedText),
               ),
             ),
           ),
@@ -53,7 +53,7 @@ class PartnerPlaceCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
-                color: LoanColors.text,
+                color: AppColors.text,
               ),
             ),
           ),
@@ -66,7 +66,7 @@ class PartnerPlaceCard extends StatelessWidget {
                       address,
                       NumberFormat('0.#', 'en_US').format(distanceKm),
                     ),
-              style: const TextStyle(fontSize: 13, color: LoanColors.mutedText),
+              style: const TextStyle(fontSize: 13, color: AppColors.mutedText),
             ),
           ),
           Semantics(
@@ -80,7 +80,7 @@ class PartnerPlaceCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: LoanColors.green,
+                    color: AppColors.green,
                   ),
                 ),
               ),

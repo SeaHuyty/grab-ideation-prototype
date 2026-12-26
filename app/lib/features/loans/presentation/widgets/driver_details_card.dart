@@ -3,10 +3,10 @@ import 'package:intl/intl.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/driver_profile.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'loan_offer_row.dart';
-import 'loan_tag.dart';
-import 'money_format.dart';
+import 'package:grab_driver/shared/ui/tag_chip.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 
 /// The driver details that Grab fills in for the application.
 class DriverDetailsCard extends StatelessWidget {
@@ -29,7 +29,7 @@ class DriverDetailsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: LoanColors.offerBorder),
+        border: Border.all(color: AppColors.offerBorder),
       ),
       child: Column(
         children: [
@@ -43,12 +43,12 @@ class DriverDetailsCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: LoanColors.text,
+                      color: AppColors.text,
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
-                LoanTag(label: l10n.checkApplyFromGrab),
+                TagChip(label: l10n.checkApplyFromGrab),
               ],
             ),
           ),

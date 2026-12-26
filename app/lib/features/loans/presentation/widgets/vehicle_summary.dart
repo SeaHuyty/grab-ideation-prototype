@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/vehicle.dart';
-import 'loan_colors.dart';
-import 'money_format.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 
 /// The vehicle photo with its price beside it.
 class VehicleSummary extends StatelessWidget {
@@ -32,7 +32,7 @@ class VehicleSummary extends StatelessWidget {
                 VehicleType.car => Icons.directions_car,
               },
               size: 60,
-              color: LoanColors.darkGreen,
+              color: AppColors.darkGreen,
               semanticLabel: vehicle.name,
             ),
           ),
@@ -46,7 +46,7 @@ class VehicleSummary extends StatelessWidget {
                 AppLocalizations.of(context).dailyLoanPrice,
                 style: const TextStyle(
                   fontSize: 14,
-                  color: LoanColors.mutedText,
+                  color: AppColors.mutedText,
                 ),
               ),
               const SizedBox(height: 4),
@@ -55,7 +55,7 @@ class VehicleSummary extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: LoanColors.text,
+                  color: AppColors.text,
                 ),
               ),
             ],

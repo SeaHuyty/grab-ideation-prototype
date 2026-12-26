@@ -483,4 +483,205 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehicleListRetry => 'Try again';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String get commonComingSoon => 'Coming soon';
+
+  @override
+  String vehicleTypeName(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'tuk-tuk',
+      'motorbike': 'motorbike',
+      'car': 'car',
+      'other': 'vehicle',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get homeEarnings => 'Earnings';
+
+  @override
+  String get homeGoOnline => 'Go Online';
+
+  @override
+  String get homeGoOffline => 'Go Offline';
+
+  @override
+  String get homeOffline => 'You\'re offline.';
+
+  @override
+  String get homeOnline => 'You\'re online.';
+
+  @override
+  String get homeAutoAccept => 'Auto Accept';
+
+  @override
+  String get homeServiceTypes => 'Service types';
+
+  @override
+  String get homeWorkingCapital => 'Working Capital';
+
+  @override
+  String get homeMyDestination => 'My Destination';
+
+  @override
+  String get homeMore => 'More';
+
+  @override
+  String get homeSwitchSave => 'Switch & Save';
+
+  @override
+  String get homeVehicleTypes => 'Car · Moto · Tuk-tuk';
+
+  @override
+  String get homeEvTitle => 'Save every day with an EV';
+
+  @override
+  String get homeEvSubtitle => 'Choose an EV · Pay daily from earnings';
+
+  @override
+  String get homeGetStarted => 'Get started';
+
+  @override
+  String get homeMapLayers => 'Map layers';
+
+  @override
+  String get homeProfile => 'Profile';
+
+  @override
+  String get homeLoadError => 'Could not load your home screen';
+
+  @override
+  String get consentTitle => 'Switch & Save';
+
+  @override
+  String get consentHeadline => 'Sign in with Grab';
+
+  @override
+  String get consentSubtitle => 'Allow Switch & Save to use your Grab info';
+
+  @override
+  String get consentFromAccount => 'From your Grab account';
+
+  @override
+  String get consentFromGrab => 'From Grab';
+
+  @override
+  String get consentName => 'Name';
+
+  @override
+  String get consentVehicle => 'Vehicle';
+
+  @override
+  String consentVehicleValue(String model, String vehicle) {
+    return '$model · petrol $vehicle';
+  }
+
+  @override
+  String get consentDistance => 'Distance on trips';
+
+  @override
+  String consentKmPerDay(int km) {
+    return '$km km / day';
+  }
+
+  @override
+  String get consentFuelSpend => 'Fuel spend (estimate)';
+
+  @override
+  String get consentAvgEarnings => 'Avg. earnings';
+
+  @override
+  String consentPerDay(String amount) {
+    return '$amount / day';
+  }
+
+  @override
+  String get consentNoticeEyebrow => 'We use this to';
+
+  @override
+  String get consentNoticeTitle => 'Work out your savings';
+
+  @override
+  String consentNoticeBody(String vehicle) {
+    return 'Show EVs and loans for your $vehicle';
+  }
+
+  @override
+  String get consentCheckbox => 'I allow Switch & Save to use my Grab info';
+
+  @override
+  String get consentAllow => 'Allow';
+
+  @override
+  String get consentLoadError => 'Could not load your Grab info';
+
+  @override
+  String get savingsTitle => 'My savings';
+
+  @override
+  String get savingsHeadline => 'Switch and save';
+
+  @override
+  String savingsSubtitle(String vehicle, int km) {
+    return 'Your $vehicle · $km km a day on Grab trips';
+  }
+
+  @override
+  String get savingsYouSave => 'You save every day';
+
+  @override
+  String savingsPerDay(String amount) {
+    return '$amount / day';
+  }
+
+  @override
+  String savingsMonthly(String amount) {
+    return 'About $amount a month';
+  }
+
+  @override
+  String savingsNowPetrol(String vehicle) {
+    return 'Now · petrol $vehicle';
+  }
+
+  @override
+  String savingsWithEv(String vehicle) {
+    return 'With an electric $vehicle';
+  }
+
+  @override
+  String get savingsEarned => 'Earned';
+
+  @override
+  String get savingsPetrol => 'Petrol';
+
+  @override
+  String get savingsCharging => 'Charging';
+
+  @override
+  String get savingsYouKeep => 'You keep';
+
+  @override
+  String savingsCost(String amount) {
+    return '− $amount';
+  }
+
+  @override
+  String get savingsTestDrive => 'Just want a test drive? See events ›';
+
+  @override
+  String get savingsFuelSpend => 'Not right? Enter your weekly fuel spend ›';
+
+  @override
+  String savingsSeeEvs(String vehicle) {
+    return 'See EVs for your $vehicle';
+  }
+
+  @override
+  String get savingsLoadError => 'Could not load your savings';
 }

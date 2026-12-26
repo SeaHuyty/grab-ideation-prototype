@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// One detail in a card: a label with its value on the right.
 class LoanOfferRow extends StatelessWidget {
@@ -8,7 +8,7 @@ class LoanOfferRow extends StatelessWidget {
     super.key,
     required this.label,
     required this.value,
-    this.valueColor = LoanColors.text,
+    this.valueColor = AppColors.text,
   });
 
   final String label;
@@ -25,7 +25,7 @@ class LoanOfferRow extends StatelessWidget {
             flex: 2,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 14, color: LoanColors.mutedText),
+              style: const TextStyle(fontSize: 14, color: AppColors.mutedText),
             ),
           ),
           const SizedBox(width: 12),

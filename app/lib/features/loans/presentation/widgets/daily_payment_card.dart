@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_plan.dart';
-import 'loan_colors.dart';
-import 'money_format.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
 
 /// The daily repayment and how it is collected.
 class DailyPaymentCard extends StatelessWidget {
@@ -21,15 +21,15 @@ class DailyPaymentCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: LoanColors.card,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
           const CircleAvatar(
             radius: 24,
-            backgroundColor: LoanColors.mint,
-            child: Icon(Icons.payments, size: 28, color: LoanColors.darkGreen),
+            backgroundColor: AppColors.mint,
+            child: Icon(Icons.payments, size: 28, color: AppColors.darkGreen),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -41,7 +41,7 @@ class DailyPaymentCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: LoanColors.cardAccent,
+                    color: AppColors.cardAccent,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -49,7 +49,7 @@ class DailyPaymentCard extends StatelessWidget {
                   l10n.dailyLoanThenPay,
                   style: const TextStyle(
                     fontSize: 14,
-                    color: LoanColors.cardText,
+                    color: AppColors.cardText,
                   ),
                 ),
                 Text(
@@ -66,7 +66,7 @@ class DailyPaymentCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13,
                     height: 1.45,
-                    color: LoanColors.cardText,
+                    color: AppColors.cardText,
                   ),
                 ),
               ],

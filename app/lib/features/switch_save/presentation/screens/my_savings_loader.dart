@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+
+import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/shared/ui/async_loader.dart';
+
+import '../../data/models/savings_estimate.dart';
+import '../../data/repository/switch_save_repository.dart';
+import 'my_savings_screen.dart';
+
+/// Loads the savings estimate and opens [MySavingsScreen].
+class MySavingsLoader extends StatelessWidget {
+  const MySavingsLoader({
+    super.key,
+    required this.repository,
+    required this.loanRepository,
+  });
+
+  final SwitchSaveRepository repository;
+  final LoanRepository loanRepository;
+
+  @override
+  Widget build(BuildContext context) {
+    return AsyncLoader<SavingsEstimate>(
+      load: repository.fetchSavingsEstimate,
+      errorText: (l10n) => l10n.savingsLoadError,
+      builder: (context, estimate) =>
+          MySavingsScreen(estimate: estimate, loanRepository: loanRepository),
+    );
+  }
+}

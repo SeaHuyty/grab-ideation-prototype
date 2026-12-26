@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 
-abstract final class LoanColors {
+abstract final class AppColors {
   static const text = Color(0xFF1A1A1F);
   static const mutedText = Color(0xFF5F6368);
   static const border = Color(0xFFE3E5E8);
@@ -17,4 +17,5 @@ abstract final class LoanColors {
   static const orange = Color(0xFFF5A623);
   static const inactiveText = Color(0xFF9E9E9E);
   static const inactiveBorder = Color(0xFFBDBDBD);
+  static const surfaceGrey = Color(0xFFF2F3F5);
 }

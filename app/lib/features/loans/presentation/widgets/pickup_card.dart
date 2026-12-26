@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_approval.dart';
 import '../../data/models/vehicle.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'pickup_date_format.dart';
 
 /// When and where the driver collects the vehicle.
@@ -25,7 +25,7 @@ class PickupCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: LoanColors.tagBackground,
+        color: AppColors.tagBackground,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -33,7 +33,7 @@ class PickupCard extends StatelessWidget {
         children: [
           Text(
             l10n.applicationApprovedPickup(vehicleType.name),
-            style: const TextStyle(fontSize: 13, color: LoanColors.darkGreen),
+            style: const TextStyle(fontSize: 13, color: AppColors.darkGreen),
           ),
           const SizedBox(height: 4),
           Text(
@@ -44,7 +44,7 @@ class PickupCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: LoanColors.text,
+              color: AppColors.text,
             ),
           ),
         ],

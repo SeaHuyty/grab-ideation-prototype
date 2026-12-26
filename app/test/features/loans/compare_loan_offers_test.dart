@@ -14,7 +14,7 @@ import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.
 import 'package:grab_driver/features/loans/presentation/screens/compare_loan_offers_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/compare_loan_offers_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/what_to_bring_screen.dart';
-import 'package:grab_driver/features/loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/loan_offer_card.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 
@@ -175,8 +175,8 @@ void main() {
 
     Color? colorOf(String text) =>
         tester.widget<Text>(find.text(text)).style?.color;
-    expect(colorOf('Accepted'), LoanColors.green);
-    expect(colorOf('Not accepted'), LoanColors.red);
+    expect(colorOf('Accepted'), AppColors.green);
+    expect(colorOf('Not accepted'), AppColors.red);
   });
 
   for (final name in ['WEGO', 'Woori Bank']) {

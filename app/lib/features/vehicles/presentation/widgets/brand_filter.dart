@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import '../../../loans/presentation/widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// Buttons to show all [brands] or only one of them.
 class BrandFilter extends StatelessWidget {
@@ -32,15 +32,15 @@ class BrandFilter extends StatelessWidget {
             onSelected: (_) => onChanged(brand),
             showCheckmark: false,
             backgroundColor: Colors.white,
-            selectedColor: LoanColors.green,
+            selectedColor: AppColors.green,
             labelStyle: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: brand == selected ? Colors.white : LoanColors.text,
+              color: brand == selected ? Colors.white : AppColors.text,
             ),
             shape: const StadiumBorder(),
             side: BorderSide(
-              color: brand == selected ? LoanColors.green : LoanColors.border,
+              color: brand == selected ? AppColors.green : AppColors.border,
             ),
           ),
       ],

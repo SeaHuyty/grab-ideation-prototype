@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/loan_partner.dart';
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// Who to contact at [partner] and when it is open.
 class PartnerContactCard extends StatelessWidget {
@@ -23,12 +23,12 @@ class PartnerContactCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final languageCode = Localizations.localeOf(context).languageCode;
-    const detailStyle = TextStyle(fontSize: 13, color: LoanColors.mutedText);
+    const detailStyle = TextStyle(fontSize: 13, color: AppColors.mutedText);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: LoanColors.tagBackground,
+        color: AppColors.tagBackground,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -41,7 +41,7 @@ class PartnerContactCard extends StatelessWidget {
                   label,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: LoanColors.darkGreen,
+                    color: AppColors.darkGreen,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -50,7 +50,7 @@ class PartnerContactCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: LoanColors.text,
+                    color: AppColors.text,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -110,9 +110,9 @@ class _ContactButton extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
-        backgroundColor: filled ? LoanColors.green : Colors.white,
-        foregroundColor: filled ? Colors.white : LoanColors.green,
-        side: const BorderSide(color: LoanColors.green),
+        backgroundColor: filled ? AppColors.green : Colors.white,
+        foregroundColor: filled ? Colors.white : AppColors.green,
+        side: const BorderSide(color: AppColors.green),
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         minimumSize: const Size(84, 28),

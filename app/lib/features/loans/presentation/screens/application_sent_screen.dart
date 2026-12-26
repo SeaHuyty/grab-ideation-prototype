@@ -8,7 +8,7 @@ import '../../data/models/vehicle.dart';
 import '../../data/repository/loan_repository.dart';
 import '../widgets/answer_time_card.dart';
 import '../widgets/application_steps_card.dart';
-import '../widgets/loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'application_approved_loader.dart';
 
 /// M.08: confirms that [application] was sent and shows how far it is.
@@ -40,7 +40,7 @@ class ApplicationSentScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: LoanColors.text,
+        foregroundColor: AppColors.text,
         centerTitle: true,
         toolbarHeight: 44,
         leading: canGoBack ? const AppBackButton() : null,
@@ -61,7 +61,7 @@ class ApplicationSentScreen extends StatelessWidget {
                     const Center(
                       child: CircleAvatar(
                         radius: 36,
-                        backgroundColor: LoanColors.orange,
+                        backgroundColor: AppColors.orange,
                         child: Icon(
                           Icons.access_time_rounded,
                           size: 43,
@@ -76,7 +76,7 @@ class ApplicationSentScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w700,
-                        color: LoanColors.text,
+                        color: AppColors.text,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -85,7 +85,7 @@ class ApplicationSentScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: LoanColors.mutedText,
+                        color: AppColors.mutedText,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -109,7 +109,7 @@ class ApplicationSentScreen extends StatelessWidget {
                   ),
                 ),
                 style: FilledButton.styleFrom(
-                  backgroundColor: LoanColors.button,
+                  backgroundColor: AppColors.button,
                   foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(48),
                   shape: RoundedRectangleBorder(

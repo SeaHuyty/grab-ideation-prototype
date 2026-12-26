@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'loan_colors.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
 
 /// A checkbox with its text. Tapping either one toggles it.
 class ConsentCheckbox extends StatelessWidget {
@@ -30,11 +30,11 @@ class ConsentCheckbox extends StatelessWidget {
                   width: 24,
                   height: 24,
                   decoration: BoxDecoration(
-                    color: value ? LoanColors.green : Colors.white,
+                    color: value ? AppColors.green : Colors.white,
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(
                       width: 2,
-                      color: value ? LoanColors.green : LoanColors.mutedText,
+                      color: value ? AppColors.green : AppColors.mutedText,
                     ),
                   ),
                   child: value
@@ -51,7 +51,7 @@ class ConsentCheckbox extends StatelessWidget {
                     label,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: LoanColors.text,
+                      color: AppColors.text,
                     ),
                   ),
                 ),

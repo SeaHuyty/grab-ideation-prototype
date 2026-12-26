@@ -1,0 +1,156 @@
+import 'package:flutter/material.dart';
+
+import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
+import 'package:grab_driver/l10n/app_localizations.dart';
+import 'package:grab_driver/shared/format/money_format.dart';
+import 'package:grab_driver/shared/ui/app_colors.dart';
+import 'package:grab_driver/shared/ui/highlight_card.dart';
+import 'package:grab_driver/shared/ui/info_rows_card.dart';
+import 'package:grab_driver/shared/ui/link_text.dart';
+import 'package:grab_driver/shared/ui/primary_button.dart';
+import 'package:grab_driver/shared/ui/simple_app_bar.dart';
+
+import '../../data/models/savings_estimate.dart';
+
+/// Shows how much more the driver keeps each day with an EV.
+class MySavingsScreen extends StatelessWidget {
+  const MySavingsScreen({
+    super.key,
+    required this.estimate,
+    required this.loanRepository,
+  });
+
+  final SavingsEstimate estimate;
+  final LoanRepository loanRepository;
+
+  void _showComingSoon(BuildContext context) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final vehicle = l10n.vehicleTypeName(estimate.vehicleType.name);
+    String cost(double amount) => l10n.savingsCost(formatUsd(amount));
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: SimpleAppBar(title: l10n.savingsTitle),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.savingsHeadline,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      l10n.savingsSubtitle(vehicle, estimate.kmPerDay),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.mutedText,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    HighlightCard(
+                      label: l10n.savingsYouSave,
+                      value: l10n.savingsPerDay(
+                        formatUsd(estimate.dailySaving),
+                      ),
+                      note: l10n.savingsMonthly(
+                        formatUsd(estimate.monthlySaving.roundToDouble()),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    InfoRowsCard(
+                      title: l10n.savingsNowPetrol(vehicle),
+                      titleIsSmall: true,
+                      rows: [
+                        InfoRow(
+                          label: l10n.savingsEarned,
+                          value: formatUsd(estimate.earnedPerDay),
+                        ),
+                        InfoRow(
+                          label: l10n.savingsPetrol,
+                          value: cost(estimate.petrolPerDay),
+                          valueColor: AppColors.red,
+                        ),
+                      ],
+                      totalRow: InfoRow(
+                        label: l10n.savingsYouKeep,
+                        value: formatUsd(estimate.keepWithPetrol),
+                        emphasized: true,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    InfoRowsCard(
+                      title: l10n.savingsWithEv(vehicle),
+                      titleIsSmall: true,
+                      rows: [
+                        InfoRow(
+                          label: l10n.savingsEarned,
+                          value: formatUsd(estimate.earnedPerDay),
+                        ),
+                        InfoRow(
+                          label: l10n.savingsCharging,
+                          value: cost(estimate.chargingPerDay),
+                          valueColor: AppColors.red,
+                        ),
+                      ],
+                      totalRow: InfoRow(
+                        label: l10n.savingsYouKeep,
+                        value: formatUsd(estimate.keepWithEv),
+                        valueColor: AppColors.green,
+                        emphasized: true,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    LinkText(
+                      label: l10n.savingsTestDrive,
+                      onTap: () => _showComingSoon(context),
+                    ),
+                    LinkText(
+                      label: l10n.savingsFuelSpend,
+                      onTap: () => _showComingSoon(context),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
+              child: PrimaryButton(
+                label: l10n.savingsSeeEvs(vehicle),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => DailyAutoLoanLoader(
+                      repository: loanRepository,
+                      vehicleId: 'wego',
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

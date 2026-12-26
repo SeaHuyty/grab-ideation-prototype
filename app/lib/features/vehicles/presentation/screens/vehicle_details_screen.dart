@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
-import '../../../loans/data/models/vehicle.dart';
 import '../../../loans/data/repository/loan_repository.dart';
 import '../../../loans/presentation/screens/compare_loan_offers_loader.dart';
 import '../../../loans/presentation/screens/daily_auto_loan_loader.dart';
 import '../../../loans/presentation/widgets/loan_colors.dart';
 import '../../data/models/vehicle_details.dart';
 import '../widgets/purchase_option_card.dart';
+import '../widgets/vehicle_photo.dart';
 import '../widgets/vehicle_specs.dart';
 import 'vehicle_option_next_screen.dart';
 
@@ -111,7 +111,7 @@ class VehicleDetailsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              _Photo(vehicle: vehicle),
+              VehiclePhoto(vehicle: vehicle, height: 190),
               const SizedBox(height: 16),
               VehicleSpecs(details: details),
               const SizedBox(height: 16),
@@ -129,35 +129,6 @@ class VehicleDetailsScreen extends StatelessWidget {
               ],
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Photo extends StatelessWidget {
-  const _Photo({required this.vehicle});
-
-  final Vehicle vehicle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Image.asset(
-      vehicle.imageAsset,
-      height: 190,
-      fit: BoxFit.contain,
-      semanticLabel: vehicle.name,
-      errorBuilder: (_, _, _) => SizedBox(
-        height: 190,
-        child: Icon(
-          switch (vehicle.type) {
-            VehicleType.tukTuk => Icons.electric_rickshaw,
-            VehicleType.motorbike => Icons.two_wheeler,
-            VehicleType.car => Icons.directions_car,
-          },
-          size: 120,
-          color: LoanColors.darkGreen,
-          semanticLabel: vehicle.name,
         ),
       ),
     );

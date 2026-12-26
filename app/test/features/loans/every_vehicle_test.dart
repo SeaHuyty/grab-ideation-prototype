@@ -59,6 +59,63 @@ const _vehicles = <_Expected>[
     bankBadCbc: false,
   ),
   (
+    id: 'tvs_king_ev_max',
+    name: 'TVS King EV MAX',
+    brand: 'TVS',
+    type: VehicleType.tukTuk,
+    price: r'$3,170',
+    deposit: r'$634',
+    earnings: r'$22',
+    daily: r'$2.35',
+    months: 36,
+    upfront: r'$290',
+    brandMonthly: r'$80',
+    years: 3,
+    brandBadCbc: true,
+    bank: 'Woori',
+    interest: '9.5%',
+    bankMonthly: r'$102',
+    bankBadCbc: false,
+  ),
+  (
+    id: 'mahindra_treo',
+    name: 'Mahindra Treo',
+    brand: 'Mahindra',
+    type: VehicleType.tukTuk,
+    price: r'$3,480',
+    deposit: r'$696',
+    earnings: r'$22',
+    daily: r'$2.60',
+    months: 36,
+    upfront: r'$240',
+    brandMonthly: r'$90',
+    years: 3,
+    brandBadCbc: true,
+    bank: 'Woori',
+    interest: '9.5%',
+    bankMonthly: r'$111',
+    bankBadCbc: false,
+  ),
+  (
+    id: 'mahindra_treo_plus',
+    name: 'Mahindra Treo Plus',
+    brand: 'Mahindra',
+    type: VehicleType.tukTuk,
+    price: r'$4,060',
+    deposit: r'$812',
+    earnings: r'$22',
+    daily: r'$3.05',
+    months: 36,
+    upfront: r'$280',
+    brandMonthly: r'$105',
+    years: 3,
+    brandBadCbc: true,
+    bank: 'Woori',
+    interest: '9.5%',
+    bankMonthly: r'$130',
+    bankBadCbc: false,
+  ),
+  (
     id: 'chetak',
     name: 'Chetak',
     brand: 'Chetak',
@@ -75,6 +132,63 @@ const _vehicles = <_Expected>[
     bank: 'ABA',
     interest: '9%',
     bankMonthly: r'$47',
+    bankBadCbc: true,
+  ),
+  (
+    id: 'tvs_iqube',
+    name: 'TVS iQube 3.5 kWh',
+    brand: 'TVS',
+    type: VehicleType.motorbike,
+    price: r'$1,600',
+    deposit: r'$320',
+    earnings: r'$15',
+    daily: r'$1.20',
+    months: 36,
+    upfront: r'$160',
+    brandMonthly: r'$40',
+    years: 3,
+    brandBadCbc: false,
+    bank: 'ABA',
+    interest: '9%',
+    bankMonthly: r'$51',
+    bankBadCbc: true,
+  ),
+  (
+    id: 'vinfast_evo',
+    name: 'VinFast Evo',
+    brand: 'VinFast',
+    type: VehicleType.motorbike,
+    price: r'$1,380',
+    deposit: r'$276',
+    earnings: r'$15',
+    daily: r'$1.05',
+    months: 36,
+    upfront: r'$120',
+    brandMonthly: r'$35',
+    years: 3,
+    brandBadCbc: false,
+    bank: 'ABA',
+    interest: '9%',
+    bankMonthly: r'$44',
+    bankBadCbc: true,
+  ),
+  (
+    id: 'vinfast_feliz_ii',
+    name: 'VinFast Feliz II',
+    brand: 'VinFast',
+    type: VehicleType.motorbike,
+    price: r'$1,410',
+    deposit: r'$282',
+    earnings: r'$15',
+    daily: r'$1.05',
+    months: 36,
+    upfront: r'$150',
+    brandMonthly: r'$35',
+    years: 3,
+    brandBadCbc: false,
+    bank: 'ABA',
+    interest: '9%',
+    bankMonthly: r'$45',
     bankBadCbc: true,
   ),
   (
@@ -135,6 +249,17 @@ const _vehicles = <_Expected>[
     bankBadCbc: true,
   ),
 ];
+
+/// Their brands have no logo asset yet.
+const _withoutBrandLogo = {
+  'tvs_king_ev_max',
+  'mahindra_treo',
+  'mahindra_treo_plus',
+  'chetak',
+  'tvs_iqube',
+  'vinfast_evo',
+  'vinfast_feliz_ii',
+};
 
 const _typeNames = {
   'en': {
@@ -402,7 +527,7 @@ void main() {
     });
   }
 
-  testWidgets('only the Chetak offer has no logo', (tester) async {
+  testWidgets('brand offers show a logo if there is one', (tester) async {
     for (final v in _vehicles) {
       await tester.pumpWidget(_app(_comparison(v.id)));
       await tester.pumpAndSettle();
@@ -410,7 +535,7 @@ void main() {
       final brandCard = find.byType(LoanOfferCard).first;
       expect(
         find.descendant(of: brandCard, matching: find.byType(PartnerLogo)),
-        v.id == 'chetak' ? findsNothing : findsOneWidget,
+        _withoutBrandLogo.contains(v.id) ? findsNothing : findsOneWidget,
         reason: v.name,
       );
       expect(

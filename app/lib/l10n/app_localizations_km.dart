@@ -432,4 +432,42 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get vehicleDetailsNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
+
+  @override
+  String get vehicleListTukTukTitle => 'រ៉ឺម៉កអគ្គិសនី';
+
+  @override
+  String get vehicleListScooterTitle => 'ម៉ូតូអគ្គិសនី';
+
+  @override
+  String get vehicleListCarTitle => 'រថយន្តអគ្គិសនី';
+
+  @override
+  String get vehicleListHeadline => 'ជ្រើសរើសយានយន្ត';
+
+  @override
+  String get vehicleListSubtitle => 'ពីដៃគូរបស់ Grab';
+
+  @override
+  String get vehicleListTukTuk => 'រ៉ឺម៉ក';
+
+  @override
+  String get vehicleListScooter => 'ម៉ូតូ';
+
+  @override
+  String get vehicleListCar => 'រថយន្ត';
+
+  @override
+  String get vehicleListAll => 'ទាំងអស់';
+
+  @override
+  String vehicleListRange(int km) {
+    return '$km គ.ម. / សាកពេញ';
+  }
+
+  @override
+  String get vehicleListLoadError => 'មិនអាចផ្ទុកព័ត៌មានយានយន្តបានទេ';
+
+  @override
+  String get vehicleListRetry => 'ព្យាយាមម្តងទៀត';
 }

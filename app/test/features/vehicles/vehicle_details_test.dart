@@ -57,6 +57,9 @@ class _FailsOnceRepository implements VehicleRepository {
   int calls = 0;
 
   @override
+  Future<List<VehicleDetails>> fetchVehicles() => throw UnimplementedError();
+
+  @override
   Future<VehicleDetails> fetchVehicleDetails({
     required String vehicleId,
   }) async {
@@ -149,6 +152,34 @@ void main() {
       expect(find.text('Battery'), findsNothing);
       expect(find.text('Charging time'), findsNothing);
       expect(find.byType(PurchaseOptionCard), findsNWidgets(4));
+    });
+  }
+
+  for (final (id, name, price, range, battery) in [
+    ('tvs_king_ev_max', 'TVS King EV MAX', r'$3,170', '179 km', '9.2 kWh'),
+    ('mahindra_treo', 'Mahindra Treo', r'$3,480', '139 km', '7.4 kWh'),
+    (
+      'mahindra_treo_plus',
+      'Mahindra Treo Plus',
+      r'$4,060',
+      '167 km',
+      '10.2 kWh',
+    ),
+    ('tvs_iqube', 'TVS iQube 3.5 kWh', r'$1,600', '145 km', '3.5 kWh'),
+    ('vinfast_evo', 'VinFast Evo', r'$1,380', '150 km', '3 kWh'),
+    ('vinfast_feliz_ii', 'VinFast Feliz II', r'$1,410', '145 km', '3 kWh'),
+  ]) {
+    testWidgets('shows the battery of $name, but no charging time', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_app(_loader(id)));
+      await tester.pumpAndSettle();
+
+      expect(find.text(name), findsNWidgets(2));
+      for (final text in [price, range, battery]) {
+        expect(find.text(text), findsOneWidget, reason: text);
+      }
+      expect(find.text('Charging time'), findsNothing);
     });
   }
 

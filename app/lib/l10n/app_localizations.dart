@@ -802,6 +802,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get vehicleDetailsNextPlaceholder;
+
+  /// No description provided for @vehicleListTukTukTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric tuk-tuk'**
+  String get vehicleListTukTukTitle;
+
+  /// No description provided for @vehicleListScooterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric scooter'**
+  String get vehicleListScooterTitle;
+
+  /// No description provided for @vehicleListCarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric car'**
+  String get vehicleListCarTitle;
+
+  /// No description provided for @vehicleListHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a vehicle'**
+  String get vehicleListHeadline;
+
+  /// No description provided for @vehicleListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From Grab partners'**
+  String get vehicleListSubtitle;
+
+  /// No description provided for @vehicleListTukTuk.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuk-tuk'**
+  String get vehicleListTukTuk;
+
+  /// No description provided for @vehicleListScooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Scooter'**
+  String get vehicleListScooter;
+
+  /// No description provided for @vehicleListCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Car'**
+  String get vehicleListCar;
+
+  /// No description provided for @vehicleListAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get vehicleListAll;
+
+  /// No description provided for @vehicleListRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km / full charge'**
+  String vehicleListRange(int km);
+
+  /// No description provided for @vehicleListLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the vehicles'**
+  String get vehicleListLoadError;
+
+  /// No description provided for @vehicleListRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get vehicleListRetry;
 }
 
 class _AppLocalizationsDelegate

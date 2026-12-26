@@ -21,11 +21,65 @@ const _specsByVehicleId = <String, _Specs>{
     batteryKwh: null,
     chargingTime: null,
   ),
+  // tvsmotor.com/three-wheelers/king-ev-max
+  // Price: Rs 295,000 at launch (autocarindia.com)
+  'tvs_king_ev_max': (
+    description: 'Electric tuk-tuk · 3 passengers',
+    khmerDescription: 'រ៉ឺម៉កអគ្គិសនី · អ្នកដំណើរ 3 នាក់',
+    rangeKm: 179,
+    batteryKwh: 9.2,
+    chargingTime: null,
+  ),
+  // mahindralastmilemobility.com/treo
+  // Price: from Rs 323,000 (91trucks.com)
+  'mahindra_treo': (
+    description: 'Electric tuk-tuk · 3 passengers',
+    khmerDescription: 'រ៉ឺម៉កអគ្គិសនី · អ្នកដំណើរ 3 នាក់',
+    rangeKm: 139,
+    batteryKwh: 7.4,
+    chargingTime: null,
+  ),
+  // mahindralastmilemobility.com/treo-plus
+  // Price: Rs 377,000 (91trucks.com)
+  'mahindra_treo_plus': (
+    description: 'Electric tuk-tuk · 3 passengers',
+    khmerDescription: 'រ៉ឺម៉កអគ្គិសនី · អ្នកដំណើរ 3 នាក់',
+    rangeKm: 167,
+    batteryKwh: 10.24,
+    chargingTime: null,
+  ),
   'chetak': (
     description: 'Electric moto',
     khmerDescription: 'ម៉ូតូអគ្គិសនី',
     rangeKm: 113,
     batteryKwh: null,
+    chargingTime: null,
+  ),
+  // tvsmotor.com/electric-scooters/tvs-iqube-price-in-india
+  // Price: Rs 148,700 before Indian subsidies
+  'tvs_iqube': (
+    description: 'Electric moto',
+    khmerDescription: 'ម៉ូតូអគ្គិសនី',
+    rangeKm: 145,
+    batteryKwh: 3.5,
+    chargingTime: null,
+  ),
+  // vinfastauto.ph/en/evo, with two batteries
+  // Price: PHP 88,300 (topgear.com.ph)
+  'vinfast_evo': (
+    description: 'Electric moto',
+    khmerDescription: 'ម៉ូតូអគ្គិសនី',
+    rangeKm: 150,
+    batteryKwh: 3,
+    chargingTime: null,
+  ),
+  // vinfastauto.ph/en/feliz-ii, with two batteries
+  // Price: PHP 90,300 (topgear.com.ph)
+  'vinfast_feliz_ii': (
+    description: 'Electric moto',
+    khmerDescription: 'ម៉ូតូអគ្គិសនី',
+    rangeKm: 145,
+    batteryKwh: 3,
     chargingTime: null,
   ),
   'byd_m6': (
@@ -53,6 +107,11 @@ const _specsByVehicleId = <String, _Specs>{
 
 class MockVehicleRepository implements VehicleRepository {
   const MockVehicleRepository();
+
+  @override
+  Future<List<VehicleDetails>> fetchVehicles() => Future.wait([
+    for (final id in _specsByVehicleId.keys) fetchVehicleDetails(vehicleId: id),
+  ]);
 
   @override
   Future<VehicleDetails> fetchVehicleDetails({

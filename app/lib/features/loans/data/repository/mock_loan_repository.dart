@@ -447,7 +447,10 @@ final _partnersByName = <String, LoanPartner>{
     mapAsset: _toulKorkMap,
   ),
   // TODO: Replace these placeholders with the real contacts and addresses.
+  'TVS': _placeholderBrand('TVS'),
+  'Mahindra': _placeholderBrand('Mahindra'),
   'Chetak': _placeholderBrand('Chetak'),
+  'VinFast': _placeholderBrand('VinFast'),
   'BYD': _placeholderBrand('BYD'),
   'Changan': _placeholderBrand('Changan'),
   'GAC Aion': _placeholderBrand('GAC Aion'),

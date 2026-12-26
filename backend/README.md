@@ -588,3 +588,33 @@ This is a good starting point without introducing unnecessary complexity.
 ## **One final recommendation**
 
 Don't try to implement every enterprise pattern immediately. Start with a modular monolith, keep boundaries clean, write tests, and introduce additional architectural patterns when the requirements justify them.
+# Driver endpoints (Switch & Save)
+
+The Grab Driver app already signs drivers in, so these routes have no login of their own. Each request names the driver in an `X-Driver-Id` header.
+
+> **Prototype only.** The header is not verified: anyone who can reach the API can read or change any driver's data. Use seeded fake drivers, locally or in a closed demo. Before real data, replace it with a signed token from the Grab app.
+
+| Method | Path | Returns |
+| --- | --- | --- |
+| GET | `/drivers/me/home` | `rating`, `isOnline` |
+| GET | `/drivers/me/grab-info` | `name`, `khmerName`, `vehicleModel`, `vehicleType`, `fuelType`, `kmPerDay`, `fuelSpendPerDay`, `earningsPerDay` |
+| POST | `/drivers/me/consents/switch-save` | `consentedAt` (the first consent is kept) |
+| GET | `/drivers/me/savings-estimate` | `vehicleType`, `fuelType`, `kmPerDay`, `earnedPerDay`, `fuelPerDay`, `chargingPerDay`. 403 before consent, 409 for a driver who already has an EV |
+| PATCH | `/drivers/me/status` | Body `{ "isOnline": true }` |
+
+Errors: no header is 401, a header that isn't a UUID is 400, an unknown driver is 404.
+
+Set up the table and the fake driver:
+
+```bash
+npm run db:deploy   # applies the migrations
+npm run db:seed     # adds Sok Dara, id 0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60
+```
+
+Try it:
+
+```bash
+curl -H "X-Driver-Id: 0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60" http://localhost:3000/drivers/me/grab-info
+```
+
+EV charging costs per km are in `src/modules/drivers/charging-costs.ts`.

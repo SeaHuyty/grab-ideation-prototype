@@ -24,3 +24,39 @@ model Admin {
 
   @@map("admins")
 }
+
+enum VehicleType {
+  TUK_TUK
+  MOTORBIKE
+  CAR
+}
+
+enum FuelType {
+  PETROL
+  DIESEL
+  LPG
+  ELECTRIC
+}
+
+/// A Grab driver. Drivers sign in through the Grab Driver app, not here.
+model Driver {
+  id              String      @id @default(uuid()) @db.Uuid
+  phone           String      @unique
+  name            String
+  khmerName       String      @map("khmer_name")
+  rating          Decimal     @db.Decimal(3, 2)
+  isOnline        Boolean     @default(false) @map("is_online")
+  vehicleModel    String      @map("vehicle_model")
+  vehicleType     VehicleType @map("vehicle_type")
+  fuelType        FuelType    @map("fuel_type")
+  kmPerDay        Int         @map("km_per_day")
+  fuelSpendPerDay Decimal     @map("fuel_spend_per_day") @db.Decimal(8, 2)
+  /// Average US dollars a day from Grab trips.
+  earningsPerDay  Decimal     @map("earnings_per_day") @db.Decimal(8, 2)
+  /// When the driver let Switch & Save use their Grab info. Null until then.
+  switchSaveConsentAt DateTime? @map("switch_save_consent_at") @db.Timestamptz(3)
+  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("drivers")
+}

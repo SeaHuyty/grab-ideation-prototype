@@ -3,6 +3,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { ConfigModule } from '@nestjs/config';
 import { validateEnvironment } from './core/config/configuration.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { DriversModule } from './modules/drivers/drivers.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -19,6 +20,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       validate: validateEnvironment,
     }),
     AuthModule,
+    DriversModule,
   ],
 })
 export class AppModule {}

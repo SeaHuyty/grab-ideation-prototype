@@ -225,5 +225,40 @@
   "whatToBringDone": "Done",
   "whatToBringComingSoon": "Coming soon",
   "whatToBringLoadError": "Could not load the details",
-  "whatToBringRetry": "Try again"
+  "whatToBringRetry": "Try again",
+  "vehicleDetailsFullPrice": "Full price",
+  "vehicleDetailsBattery": "Battery",
+  "vehicleDetailsBatteryValue": "{amount} kWh",
+  "@vehicleDetailsBatteryValue": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "vehicleDetailsCharging": "Charging time",
+  "vehicleDetailsChargingValue": "Fast {minutes} min · home {hours} h",
+  "@vehicleDetailsChargingValue": {
+    "placeholders": {
+      "minutes": { "type": "int" },
+      "hours": { "type": "int" }
+    }
+  },
+  "vehicleDetailsRange": "Range on full charge",
+  "vehicleDetailsRangeValue": "{km} km",
+  "@vehicleDetailsRangeValue": {
+    "placeholders": {
+      "km": { "type": "int" }
+    }
+  },
+  "vehicleDetailsHowToGet": "How do you want to get it?",
+  "vehicleDetailsAutoLoan": "Auto-loan",
+  "vehicleDetailsDailyLoan": "Daily auto-loan",
+  "vehicleDetailsWithDeposit": "Pay with a deposit",
+  "vehicleDetailsRent": "Rent",
+  "vehicleDetailsRentDeposit": "Pay a deposit",
+  "vehicleDetailsBuy": "Buy",
+  "vehicleDetailsPayInFull": "Pay in full",
+  "vehicleDetailsUnknown": "We could not find this vehicle",
+  "vehicleDetailsLoadError": "Could not load the vehicle",
+  "vehicleDetailsRetry": "Try again",
+  "vehicleDetailsNextPlaceholder": "Coming soon"
 }

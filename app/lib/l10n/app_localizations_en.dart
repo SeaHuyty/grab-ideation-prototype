@@ -445,4 +445,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehicleDetailsNextPlaceholder => 'Coming soon';
+
+  @override
+  String get vehicleListTukTukTitle => 'Electric tuk-tuk';
+
+  @override
+  String get vehicleListScooterTitle => 'Electric scooter';
+
+  @override
+  String get vehicleListCarTitle => 'Electric car';
+
+  @override
+  String get vehicleListHeadline => 'Choose a vehicle';
+
+  @override
+  String get vehicleListSubtitle => 'From Grab partners';
+
+  @override
+  String get vehicleListTukTuk => 'Tuk-tuk';
+
+  @override
+  String get vehicleListScooter => 'Scooter';
+
+  @override
+  String get vehicleListCar => 'Car';
+
+  @override
+  String get vehicleListAll => 'All';
+
+  @override
+  String vehicleListRange(int km) {
+    return '$km km / full charge';
+  }
+
+  @override
+  String get vehicleListLoadError => 'Could not load the vehicles';
+
+  @override
+  String get vehicleListRetry => 'Try again';
 }

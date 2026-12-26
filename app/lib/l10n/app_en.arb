@@ -260,5 +260,22 @@
   "vehicleDetailsUnknown": "We could not find this vehicle",
   "vehicleDetailsLoadError": "Could not load the vehicle",
   "vehicleDetailsRetry": "Try again",
-  "vehicleDetailsNextPlaceholder": "Coming soon"
+  "vehicleDetailsNextPlaceholder": "Coming soon",
+  "vehicleListTukTukTitle": "Electric tuk-tuk",
+  "vehicleListScooterTitle": "Electric scooter",
+  "vehicleListCarTitle": "Electric car",
+  "vehicleListHeadline": "Choose a vehicle",
+  "vehicleListSubtitle": "From Grab partners",
+  "vehicleListTukTuk": "Tuk-tuk",
+  "vehicleListScooter": "Scooter",
+  "vehicleListCar": "Car",
+  "vehicleListAll": "All",
+  "vehicleListRange": "{km} km / full charge",
+  "@vehicleListRange": {
+    "placeholders": {
+      "km": { "type": "int" }
+    }
+  },
+  "vehicleListLoadError": "Could not load the vehicles",
+  "vehicleListRetry": "Try again"
 }

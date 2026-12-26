@@ -117,5 +117,17 @@
   "vehicleDetailsUnknown": "រកមិនឃើញយានយន្តនេះទេ",
   "vehicleDetailsLoadError": "មិនអាចផ្ទុកព័ត៌មានយានយន្តបានទេ",
   "vehicleDetailsRetry": "ព្យាយាមម្តងទៀត",
-  "vehicleDetailsNextPlaceholder": "នឹងមកដល់ឆាប់ៗ"
+  "vehicleDetailsNextPlaceholder": "នឹងមកដល់ឆាប់ៗ",
+  "vehicleListTukTukTitle": "រ៉ឺម៉កអគ្គិសនី",
+  "vehicleListScooterTitle": "ម៉ូតូអគ្គិសនី",
+  "vehicleListCarTitle": "រថយន្តអគ្គិសនី",
+  "vehicleListHeadline": "ជ្រើសរើសយានយន្ត",
+  "vehicleListSubtitle": "ពីដៃគូរបស់ Grab",
+  "vehicleListTukTuk": "រ៉ឺម៉ក",
+  "vehicleListScooter": "ម៉ូតូ",
+  "vehicleListCar": "រថយន្ត",
+  "vehicleListAll": "ទាំងអស់",
+  "vehicleListRange": "{km} គ.ម. / សាកពេញ",
+  "vehicleListLoadError": "មិនអាចផ្ទុកព័ត៌មានយានយន្តបានទេ",
+  "vehicleListRetry": "ព្យាយាមម្តងទៀត"
 }

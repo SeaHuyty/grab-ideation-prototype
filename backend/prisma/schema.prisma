@@ -60,3 +60,41 @@ model Driver {
 
   @@map("drivers")
 }
+
+/// A company that sells EVs through Switch & Save. Grab staff manage these.
+model PartnerCompany {
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String
+  /// The name in lowercase with single spaces, so that "BYD" and " byd " clash.
+  nameKey   String    @unique @map("name_key")
+  vehicles  Vehicle[]
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("partner_companies")
+}
+
+model Vehicle {
+  id                String         @id @default(uuid()) @db.Uuid
+  /// The ID the driver app uses. Made from the first name; never changes.
+  code              String         @unique
+  companyId         String         @map("company_id") @db.Uuid
+  company           PartnerCompany @relation(fields: [companyId], references: [id])
+  name              String
+  /// Like PartnerCompany.nameKey.
+  nameKey           String         @map("name_key")
+  type              VehicleType
+  priceUsd          Decimal        @map("price_usd") @db.Decimal(10, 2)
+  rangeKm           Int            @map("range_km")
+  batteryKwh        Decimal?       @map("battery_kwh") @db.Decimal(6, 2)
+  homeChargeHours   Int?           @map("home_charge_hours")
+  fastChargeMinutes Int?           @map("fast_charge_minutes")
+  discountUsd       Decimal?       @map("discount_usd") @db.Decimal(10, 2)
+  /// The last day of the discount, in Phnom Penh.
+  discountEndsOn    DateTime?      @map("discount_ends_on") @db.Date
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([companyId, nameKey])
+  @@map("vehicles")
+}

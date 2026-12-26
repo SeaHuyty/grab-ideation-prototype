@@ -618,3 +618,20 @@ curl -H "X-Driver-Id: 0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60" http://localhost:300
 ```
 
 EV charging costs per km are in `src/modules/drivers/charging-costs.ts`.
+
+# Partner companies (admin portal)
+
+For signed-in Grab staff, both `ADMIN` and `SUPER_ADMIN`. Send the token from `POST /auth/login` as `Authorization: Bearer <token>`.
+
+| Method | Path | Does |
+| --- | --- | --- |
+| GET | `/partner-companies` | Lists all companies with their vehicles, by name |
+| POST | `/partner-companies` | Adds a company: `{ "name": "BYD" }` |
+| PATCH | `/partner-companies/:id` | Renames a company |
+| POST | `/partner-companies/:id/vehicles` | Adds a vehicle. `name`, `type`, `priceUsd` and `rangeKm` are required |
+| PATCH | `/vehicles/:id` | Changes only the fields sent. Null clears an optional field |
+
+- `code` is the ID the driver app uses. It is made from the first name and never changes.
+- `discountUsd` and `discountEndsOn` (`YYYY-MM-DD`, the last day in Phnom Penh) go together. Send null for both to remove the discount. A discount that has ended stays saved, so check the date before showing it.
+
+Errors: a value that breaks a rule or an ID that isn't a UUID is 400, an unknown ID is 404, a duplicate name is 409. Editing a vehicle at the same moment as someone else is also 409.

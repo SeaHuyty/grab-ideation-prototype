@@ -5,7 +5,6 @@ import '../../../../shared/ui/back_button.dart';
 import '../../data/models/loan_comparison.dart';
 import '../../data/models/loan_offer.dart';
 import '../../data/repository/loan_repository.dart';
-import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
 import '../widgets/loan_offer_card.dart';
 import '../widgets/money_format.dart';
@@ -49,21 +48,13 @@ class CompareLoanOffersScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.compareLoanHeadline,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                        color: LoanColors.text,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  const ListenButton(),
-                ],
+              Text(
+                l10n.compareLoanHeadline,
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: LoanColors.text,
+                ),
               ),
               Text(
                 l10n.compareLoanVehicle(vehicle.name, formatUsd(vehicle.price)),

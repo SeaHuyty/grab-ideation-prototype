@@ -382,4 +382,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatToBringRetry => 'Try again';
+
+  @override
+  String get vehicleDetailsFullPrice => 'Full price';
+
+  @override
+  String get vehicleDetailsBattery => 'Battery';
+
+  @override
+  String vehicleDetailsBatteryValue(String amount) {
+    return '$amount kWh';
+  }
+
+  @override
+  String get vehicleDetailsCharging => 'Charging time';
+
+  @override
+  String vehicleDetailsChargingValue(int minutes, int hours) {
+    return 'Fast $minutes min · home $hours h';
+  }
+
+  @override
+  String get vehicleDetailsRange => 'Range on full charge';
+
+  @override
+  String vehicleDetailsRangeValue(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get vehicleDetailsHowToGet => 'How do you want to get it?';
+
+  @override
+  String get vehicleDetailsAutoLoan => 'Auto-loan';
+
+  @override
+  String get vehicleDetailsDailyLoan => 'Daily auto-loan';
+
+  @override
+  String get vehicleDetailsWithDeposit => 'Pay with a deposit';
+
+  @override
+  String get vehicleDetailsRent => 'Rent';
+
+  @override
+  String get vehicleDetailsRentDeposit => 'Pay a deposit';
+
+  @override
+  String get vehicleDetailsBuy => 'Buy';
+
+  @override
+  String get vehicleDetailsPayInFull => 'Pay in full';
+
+  @override
+  String get vehicleDetailsUnknown => 'We could not find this vehicle';
+
+  @override
+  String get vehicleDetailsLoadError => 'Could not load the vehicle';
+
+  @override
+  String get vehicleDetailsRetry => 'Try again';
+
+  @override
+  String get vehicleDetailsNextPlaceholder => 'Coming soon';
 }

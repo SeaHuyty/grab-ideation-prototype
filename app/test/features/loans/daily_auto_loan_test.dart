@@ -92,7 +92,6 @@ void main() {
     for (final text in [
       'Daily auto-loan',
       'WEGO can be yours',
-      'Listen',
       'Price',
       r'$3,900',
       'Deposit 20%',
@@ -116,7 +115,6 @@ void main() {
     for (final text in [
       'បង់រំលោះ ជាប្រចាំថ្ងៃ',
       'WEGO អាចជារបស់អ្នក',
-      'ស្ដាប់',
       'តម្លៃ',
       r'$3,900',
       'ប្រាក់កក់ 20%',

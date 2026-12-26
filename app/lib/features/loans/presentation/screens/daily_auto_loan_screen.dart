@@ -6,7 +6,6 @@ import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
 import '../../data/repository/loan_repository.dart';
 import '../widgets/daily_payment_card.dart';
-import '../widgets/listen_button.dart';
 import '../widgets/loan_colors.dart';
 import '../widgets/pay_today_card.dart';
 import '../widgets/vehicle_summary.dart';
@@ -54,21 +53,13 @@ class DailyAutoLoanScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l10n.dailyLoanHeadline(vehicle.name),
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                              color: LoanColors.text,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        const ListenButton(),
-                      ],
+                    Text(
+                      l10n.dailyLoanHeadline(vehicle.name),
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: LoanColors.text,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     VehicleSummary(vehicle: vehicle),

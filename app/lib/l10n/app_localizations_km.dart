@@ -499,6 +499,51 @@ class AppLocalizationsKm extends AppLocalizations {
   String get vehicleDetailsNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 
   @override
+  String rentHeadline(String vehicle) {
+    return 'ជួល $vehicle';
+  }
+
+  @override
+  String get rentDeposit => 'ប្រាក់កក់ (សងវិញ)';
+
+  @override
+  String get rentPayBefore => 'បង់មុនពេលទទួលយាន';
+
+  @override
+  String get rentThenPay => 'បន្ទាប់មក បង់រាល់ខែ';
+
+  @override
+  String rentPerMonth(String amount) {
+    return '$amount / ខែ';
+  }
+
+  @override
+  String get rentNotOwned => 'វាមិនមែនជារបស់អ្នកទេ · ប្រគល់វិញពេលចប់កិច្ចសន្យា';
+
+  @override
+  String get rentTerms => 'លក្ខខណ្ឌជួល';
+
+  @override
+  String get rentContract => 'កិច្ចសន្យា';
+
+  @override
+  String rentContractMonths(int months) {
+    return '$months ខែ';
+  }
+
+  @override
+  String get rentService => 'សេវាថែទាំ';
+
+  @override
+  String get rentServiceIncluded => 'រួមបញ្ចូល';
+
+  @override
+  String get rentAtTheEnd => 'នៅពេលចប់';
+
+  @override
+  String get rentGiveBack => 'ប្រគល់វិញ';
+
+  @override
   String get vehicleListTukTukTitle => 'រ៉ឺម៉កអគ្គិសនី';
 
   @override

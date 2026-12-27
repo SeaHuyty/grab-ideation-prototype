@@ -10,6 +10,7 @@ import '../../data/models/vehicle_details.dart';
 import '../widgets/purchase_option_card.dart';
 import '../widgets/vehicle_photo.dart';
 import '../widgets/vehicle_specs.dart';
+import 'rent_vehicle_screen.dart';
 import 'vehicle_option_next_screen.dart';
 
 /// O.03V: shows a vehicle and the ways a driver can get it.
@@ -29,6 +30,7 @@ class VehicleDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final vehicle = details.vehicle;
+    final rentOffer = details.rentOffer;
     final isKhmer = Localizations.localeOf(context).languageCode == 'km';
 
     void open(Widget screen) {
@@ -61,8 +63,11 @@ class VehicleDetailsScreen extends StatelessWidget {
       PurchaseOptionCard(
         title: l10n.vehicleDetailsRent,
         subtitle: l10n.vehicleDetailsRentDeposit,
-        onTap: () =>
-            open(VehicleOptionNextScreen(title: l10n.vehicleDetailsRent)),
+        onTap: () => open(
+          rentOffer == null
+              ? VehicleOptionNextScreen(title: l10n.vehicleDetailsRent)
+              : RentVehicleScreen(vehicle: vehicle, offer: rentOffer),
+        ),
       ),
       PurchaseOptionCard(
         title: l10n.vehicleDetailsBuy,

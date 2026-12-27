@@ -1,5 +1,6 @@
 import '../../../loans/data/repository/loan_repository.dart';
 import '../../../loans/data/repository/mock_loan_repository.dart';
+import '../models/rent_offer.dart';
 import '../models/vehicle_details.dart';
 import 'vehicle_repository.dart';
 
@@ -105,6 +106,16 @@ const _specsByVehicleId = <String, _Specs>{
   ),
 };
 
+/// The rent of the vehicles we know it for, by vehicle id.
+const _rentOffersByVehicleId = <String, RentOffer>{
+  'wego': RentOffer(
+    deposit: 150,
+    monthlyPayment: 70,
+    contractMonths: 12,
+    dailyEarnings: 20,
+  ),
+};
+
 class MockVehicleRepository implements VehicleRepository {
   const MockVehicleRepository();
 
@@ -131,6 +142,7 @@ class MockVehicleRepository implements VehicleRepository {
       rangeKm: specs.rangeKm,
       batteryKwh: specs.batteryKwh,
       chargingTime: specs.chargingTime,
+      rentOffer: _rentOffersByVehicleId[vehicleId],
     );
   }
 }

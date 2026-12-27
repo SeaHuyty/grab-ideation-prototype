@@ -8,3 +8,7 @@ export function getToken(): string | null {
 export function saveToken(token: string) {
   sessionStorage.setItem(TOKEN_KEY, token)
 }
+
+export function clearToken() {
+  sessionStorage.removeItem(TOKEN_KEY)
+}

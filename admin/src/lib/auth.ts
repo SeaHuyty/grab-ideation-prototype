@@ -1,6 +1,5 @@
+import { API_URL, NETWORK_ERROR } from './api.ts'
 import { saveToken } from './session.ts'
-
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
 const errorMessages: Record<number, string> = {
   400: 'Enter a valid email and password.',
@@ -18,7 +17,7 @@ export async function login(email: string, password: string) {
       body: JSON.stringify({ email, password }),
     })
   } catch {
-    throw new Error("Can't reach the server. Check your connection, then try again.")
+    throw new Error(NETWORK_ERROR)
   }
 
   if (!response.ok) {

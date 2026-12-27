@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
-import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_screen.dart';
 import 'package:grab_driver/features/switch_save/data/models/grab_account_info.dart';
 import 'package:grab_driver/features/switch_save/data/models/savings_estimate.dart';
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
 import 'package:grab_driver/features/switch_save/presentation/screens/grab_consent_loader.dart';
 import 'package:grab_driver/features/switch_save/presentation/screens/my_savings_loader.dart';
 import 'package:grab_driver/features/switch_save/presentation/screens/my_savings_screen.dart';
+import 'package:grab_driver/features/test_drive/data/repository/mock_test_drive_repository.dart';
+import 'package:grab_driver/features/test_drive/presentation/screens/test_drive_events_screen.dart';
+import 'package:grab_driver/features/vehicles/data/repository/mock_vehicle_repository.dart';
+import 'package:grab_driver/features/vehicles/presentation/screens/vehicle_list_screen.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 
 Widget _app(Widget home, {String language = 'en', double textScale = 1}) {
@@ -51,10 +54,14 @@ void main() {
   const consent = GrabConsentLoader(
     repository: MockSwitchSaveRepository(),
     loanRepository: MockLoanRepository(),
+    vehicleRepository: MockVehicleRepository(),
+    testDriveRepository: MockTestDriveRepository(),
   );
   const savings = MySavingsLoader(
     repository: MockSwitchSaveRepository(),
     loanRepository: MockLoanRepository(),
+    vehicleRepository: MockVehicleRepository(),
+    testDriveRepository: MockTestDriveRepository(),
   );
 
   group('SavingsEstimate', () {
@@ -141,6 +148,8 @@ void main() {
           GrabConsentLoader(
             repository: _FailsOnceRepository(),
             loanRepository: const MockLoanRepository(),
+            vehicleRepository: const MockVehicleRepository(),
+            testDriveRepository: const MockTestDriveRepository(),
           ),
         ),
       );
@@ -200,7 +209,7 @@ void main() {
       }
     });
 
-    testWidgets('See EVs opens the daily auto-loan', (tester) async {
+    testWidgets('See EVs opens the vehicle list', (tester) async {
       _setPhoneSize(tester, const Size(375, 812));
       await tester.pumpWidget(_app(savings));
       await tester.pumpAndSettle();
@@ -208,7 +217,18 @@ void main() {
       await tester.tap(find.text('See EVs for your tuk-tuk'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(DailyAutoLoanScreen), findsOneWidget);
+      expect(find.byType(VehicleListScreen), findsOneWidget);
+    });
+
+    testWidgets('the test drive link opens the events', (tester) async {
+      _setPhoneSize(tester, const Size(375, 812));
+      await tester.pumpWidget(_app(savings));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Just want a test drive? See events ›'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TestDriveEventsScreen), findsOneWidget);
     });
   });
 

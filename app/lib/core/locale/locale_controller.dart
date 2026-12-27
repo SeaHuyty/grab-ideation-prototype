@@ -21,3 +21,17 @@ class LocaleController extends ValueNotifier<Locale> {
     await prefs.setString(_key, locale.languageCode);
   }
 }
+
+class LocaleScope extends InheritedNotifier<LocaleController> {
+  const LocaleScope({
+    super.key,
+    required LocaleController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static LocaleController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<LocaleScope>();
+    assert(scope != null, 'No LocaleScope above this widget');
+    return scope!.notifier!;
+  }
+}

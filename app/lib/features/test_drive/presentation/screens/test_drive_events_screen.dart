@@ -19,13 +19,12 @@ class TestDriveEventsScreen extends StatefulWidget {
   const TestDriveEventsScreen({
     super.key,
     required this.repository,
-    this.onOpenEvsForYou,
+    required this.onOpenEvsForYou,
   });
 
   final TestDriveRepository repository;
 
-  /// Opens "EVs for you" (M.04). Shows "Coming soon" until that screen exists.
-  final VoidCallback? onOpenEvsForYou;
+  final VoidCallback onOpenEvsForYou;
 
   @override
   State<TestDriveEventsScreen> createState() => _TestDriveEventsScreenState();
@@ -101,7 +100,7 @@ class _TestDriveEventsScreenState extends State<TestDriveEventsScreen> {
               ListenButton(onTap: _comingSoon),
             ],
           ),
-          EvsForYouCard(onTap: widget.onOpenEvsForYou ?? _comingSoon),
+          EvsForYouCard(onTap: widget.onOpenEvsForYou),
           if (events.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 32),

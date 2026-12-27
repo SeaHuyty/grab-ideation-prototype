@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/features/test_drive/data/repository/test_drive_repository.dart';
+import 'package:grab_driver/features/vehicles/data/repository/vehicle_repository.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/format/money_format.dart';
 import 'package:grab_driver/shared/ui/app_colors.dart';
@@ -23,11 +25,15 @@ class GrabConsentScreen extends StatefulWidget {
     required this.account,
     required this.repository,
     required this.loanRepository,
+    required this.vehicleRepository,
+    required this.testDriveRepository,
   });
 
   final GrabAccountInfo account;
   final SwitchSaveRepository repository;
   final LoanRepository loanRepository;
+  final VehicleRepository vehicleRepository;
+  final TestDriveRepository testDriveRepository;
 
   @override
   State<GrabConsentScreen> createState() => _GrabConsentScreenState();
@@ -42,6 +48,8 @@ class _GrabConsentScreenState extends State<GrabConsentScreen> {
         builder: (_) => MySavingsLoader(
           repository: widget.repository,
           loanRepository: widget.loanRepository,
+          vehicleRepository: widget.vehicleRepository,
+          testDriveRepository: widget.testDriveRepository,
         ),
       ),
     );

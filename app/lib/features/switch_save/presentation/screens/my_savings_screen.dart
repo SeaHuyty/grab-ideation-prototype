@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
-import 'package:grab_driver/features/loans/presentation/screens/daily_auto_loan_loader.dart';
+import 'package:grab_driver/features/test_drive/data/repository/test_drive_repository.dart';
+import 'package:grab_driver/features/test_drive/presentation/screens/test_drive_events_screen.dart';
+import 'package:grab_driver/features/vehicles/data/repository/vehicle_repository.dart';
+import 'package:grab_driver/features/vehicles/presentation/screens/vehicle_list_loader.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/format/money_format.dart';
 import 'package:grab_driver/shared/ui/app_colors.dart';
@@ -19,10 +22,37 @@ class MySavingsScreen extends StatelessWidget {
     super.key,
     required this.estimate,
     required this.loanRepository,
+    required this.vehicleRepository,
+    required this.testDriveRepository,
   });
 
   final SavingsEstimate estimate;
   final LoanRepository loanRepository;
+  final VehicleRepository vehicleRepository;
+  final TestDriveRepository testDriveRepository;
+
+  void _openVehicles(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VehicleListLoader(
+          repository: vehicleRepository,
+          loanRepository: loanRepository,
+          initialType: estimate.vehicleType,
+        ),
+      ),
+    );
+  }
+
+  void _openTestDrives(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => TestDriveEventsScreen(
+          repository: testDriveRepository,
+          onOpenEvsForYou: () => _openVehicles(context),
+        ),
+      ),
+    );
+  }
 
   void _showComingSoon(BuildContext context) {
     ScaffoldMessenger.of(context)
@@ -124,7 +154,7 @@ class MySavingsScreen extends StatelessWidget {
                     const SizedBox(height: 6),
                     LinkText(
                       label: l10n.savingsTestDrive,
-                      onTap: () => _showComingSoon(context),
+                      onTap: () => _openTestDrives(context),
                     ),
                     LinkText(
                       label: l10n.savingsFuelSpend,
@@ -138,14 +168,7 @@ class MySavingsScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
               child: PrimaryButton(
                 label: l10n.savingsSeeEvs(vehicle),
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => DailyAutoLoanLoader(
-                      repository: loanRepository,
-                      vehicleId: 'wego',
-                    ),
-                  ),
-                ),
+                onPressed: () => _openVehicles(context),
               ),
             ),
           ],

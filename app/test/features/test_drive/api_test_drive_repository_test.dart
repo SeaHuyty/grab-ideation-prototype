@@ -2,12 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grab_driver/core/locale/locale_controller.dart';
-import 'package:grab_driver/dev/main_test_drive.dart';
 import 'package:grab_driver/features/test_drive/data/repository/api_test_drive_repository.dart';
+import 'package:grab_driver/features/test_drive/presentation/screens/test_drive_events_screen.dart';
+import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 const _event = {
   'id': 'e1',
@@ -77,19 +76,20 @@ void main() {
   });
 
   testWidgets('shows an event whose poster cannot load', (tester) async {
-    SharedPreferences.setMockInitialValues({});
     // The Figma frame size.
     tester.view.physicalSize = const Size(375, 812);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      TestDriveApp(
-        localeController: LocaleController(LocaleController.english),
-        repository: _repository(),
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: TestDriveEventsScreen(
+          repository: _repository(),
+          onOpenEvsForYou: () {},
+        ),
       ),
     );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
 
     // Tests have no network, so both pictures show the placeholder.

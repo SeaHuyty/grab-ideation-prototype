@@ -83,7 +83,7 @@ function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full cursor-pointer rounded-lg bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-60"
+              className="w-full cursor-pointer rounded-lg bg-brand-dark px-4 py-3 font-semibold text-white hover:bg-brand-dark/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-60"
             >
               {submitting ? 'Logging in…' : 'Log in'}
             </button>

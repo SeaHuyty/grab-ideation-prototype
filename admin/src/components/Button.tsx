@@ -4,6 +4,7 @@ const styles = {
   primary: 'bg-brand-dark text-white hover:bg-brand-dark/90',
   secondary: 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-100',
   danger: 'border border-red-300 bg-white text-red-700 hover:bg-red-50',
+  quietDanger: 'text-gray-600 hover:bg-red-50 hover:text-red-700',
 }
 
 type Props = ComponentProps<'button'> & { variant?: keyof typeof styles }

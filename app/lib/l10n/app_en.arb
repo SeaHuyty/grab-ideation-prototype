@@ -285,6 +285,28 @@
   "vehicleDetailsLoadError": "Could not load the vehicle",
   "vehicleDetailsRetry": "Try again",
   "vehicleDetailsNextPlaceholder": "Coming soon",
+  "rentHeadline": "Rent the {vehicle}",
+  "@rentHeadline": {
+    "placeholders": { "vehicle": { "type": "String" } }
+  },
+  "rentDeposit": "Deposit (refundable)",
+  "rentPayBefore": "Pay before you get it",
+  "rentThenPay": "Then pay every month",
+  "rentPerMonth": "{amount} / month",
+  "@rentPerMonth": {
+    "placeholders": { "amount": { "type": "String" } }
+  },
+  "rentNotOwned": "You don't own it · give it back when the contract ends",
+  "rentTerms": "Rent terms",
+  "rentContract": "Contract",
+  "rentContractMonths": "{months, plural, =1{1 month} other{{months} months}}",
+  "@rentContractMonths": {
+    "placeholders": { "months": { "type": "int" } }
+  },
+  "rentService": "Service",
+  "rentServiceIncluded": "Included",
+  "rentAtTheEnd": "At the end",
+  "rentGiveBack": "Give it back",
   "vehicleListTukTukTitle": "Electric tuk-tuk",
   "vehicleListScooterTitle": "Electric scooter",
   "vehicleListCarTitle": "Electric car",

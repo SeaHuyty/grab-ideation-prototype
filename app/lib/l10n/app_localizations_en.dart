@@ -512,6 +512,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehicleDetailsNextPlaceholder => 'Coming soon';
 
   @override
+  String rentHeadline(String vehicle) {
+    return 'Rent the $vehicle';
+  }
+
+  @override
+  String get rentDeposit => 'Deposit (refundable)';
+
+  @override
+  String get rentPayBefore => 'Pay before you get it';
+
+  @override
+  String get rentThenPay => 'Then pay every month';
+
+  @override
+  String rentPerMonth(String amount) {
+    return '$amount / month';
+  }
+
+  @override
+  String get rentNotOwned =>
+      'You don\'t own it · give it back when the contract ends';
+
+  @override
+  String get rentTerms => 'Rent terms';
+
+  @override
+  String get rentContract => 'Contract';
+
+  @override
+  String rentContractMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentService => 'Service';
+
+  @override
+  String get rentServiceIncluded => 'Included';
+
+  @override
+  String get rentAtTheEnd => 'At the end';
+
+  @override
+  String get rentGiveBack => 'Give it back';
+
+  @override
   String get vehicleListTukTukTitle => 'Electric tuk-tuk';
 
   @override

@@ -1,4 +1,5 @@
 import '../../../loans/data/models/vehicle.dart';
+import 'rent_offer.dart';
 
 /// How long a battery takes to charge.
 class ChargingTime {
@@ -17,6 +18,7 @@ class VehicleDetails {
     required this.rangeKm,
     this.batteryKwh,
     this.chargingTime,
+    this.rentOffer,
   });
 
   final Vehicle vehicle;
@@ -33,4 +35,7 @@ class VehicleDetails {
 
   /// Not shown if it is null.
   final ChargingTime? chargingTime;
+
+  /// Null until we know what it costs to rent.
+  final RentOffer? rentOffer;
 }

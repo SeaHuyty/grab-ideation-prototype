@@ -932,6 +932,84 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get vehicleDetailsNextPlaceholder;
 
+  /// No description provided for @rentHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent the {vehicle}'**
+  String rentHeadline(String vehicle);
+
+  /// No description provided for @rentDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit (refundable)'**
+  String get rentDeposit;
+
+  /// No description provided for @rentPayBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay before you get it'**
+  String get rentPayBefore;
+
+  /// No description provided for @rentThenPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Then pay every month'**
+  String get rentThenPay;
+
+  /// No description provided for @rentPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / month'**
+  String rentPerMonth(String amount);
+
+  /// No description provided for @rentNotOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t own it · give it back when the contract ends'**
+  String get rentNotOwned;
+
+  /// No description provided for @rentTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent terms'**
+  String get rentTerms;
+
+  /// No description provided for @rentContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get rentContract;
+
+  /// No description provided for @rentContractMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1{1 month} other{{months} months}}'**
+  String rentContractMonths(int months);
+
+  /// No description provided for @rentService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get rentService;
+
+  /// No description provided for @rentServiceIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get rentServiceIncluded;
+
+  /// No description provided for @rentAtTheEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'At the end'**
+  String get rentAtTheEnd;
+
+  /// No description provided for @rentGiveBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it back'**
+  String get rentGiveBack;
+
   /// No description provided for @vehicleListTukTukTitle.
   ///
   /// In en, this message translates to:

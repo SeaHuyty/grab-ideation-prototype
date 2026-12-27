@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:grab_driver/core/locale/locale_controller.dart';
 import 'package:grab_driver/features/home/presentation/screens/home_screen.dart';
 import 'package:grab_driver/features/switch_save/presentation/screens/grab_consent_screen.dart';
+import 'package:grab_driver/features/test_drive/data/repository/mock_test_drive_repository.dart';
 import 'package:grab_driver/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Stands in for the network map so tests run offline.
 const _map = ColoredBox(color: Colors.grey);
+
+Widget _app() => MyApp(
+  localeController: LocaleController(),
+  testDriveRepository: const MockTestDriveRepository(),
+  map: _map,
+);
 
 void _setPhoneSize(WidgetTester tester, Size size) {
   tester.view.physicalSize = size;
@@ -15,11 +24,13 @@ void _setPhoneSize(WidgetTester tester, Size size) {
 
 Future<void> _openApp(WidgetTester tester) async {
   _setPhoneSize(tester, const Size(375, 812));
-  await tester.pumpWidget(const MyApp(map: _map));
+  await tester.pumpWidget(_app());
   await tester.pumpAndSettle();
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('the app opens on the home screen in English', (tester) async {
     await _openApp(tester);
 
@@ -108,7 +119,7 @@ void main() {
       _setPhoneSize(tester, const Size(320, 568));
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await tester.pumpWidget(const MyApp(map: _map));
+      await tester.pumpWidget(_app());
       await tester.pumpAndSettle();
       await tester.tap(find.text(language));
       await tester.pumpAndSettle();

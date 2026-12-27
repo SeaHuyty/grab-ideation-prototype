@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:grab_driver/core/locale_controller.dart';
+import 'package:grab_driver/core/locale/locale_controller.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
 import 'package:grab_driver/features/switch_save/presentation/screens/grab_consent_loader.dart';
+import 'package:grab_driver/features/test_drive/data/repository/test_drive_repository.dart';
+import 'package:grab_driver/features/vehicles/data/repository/vehicle_repository.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'package:grab_driver/shared/ui/circle_icon_button.dart';
@@ -25,14 +27,18 @@ class HomeScreen extends StatefulWidget {
     required this.summary,
     required this.switchSaveRepository,
     required this.loanRepository,
+    required this.vehicleRepository,
+    required this.testDriveRepository,
     this.map = const MapBackground(),
   });
 
   final DriverHomeSummary summary;
 
-  /// Passed on to the Switch & Save and loan screens.
+  /// Passed on to the Switch & Save screens and the ones after them.
   final SwitchSaveRepository switchSaveRepository;
   final LoanRepository loanRepository;
+  final VehicleRepository vehicleRepository;
+  final TestDriveRepository testDriveRepository;
 
   /// The map behind the controls. Tests replace it so they need no network.
   final Widget map;
@@ -58,6 +64,8 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => GrabConsentLoader(
           repository: widget.switchSaveRepository,
           loanRepository: widget.loanRepository,
+          vehicleRepository: widget.vehicleRepository,
+          testDriveRepository: widget.testDriveRepository,
         ),
       ),
     );
@@ -95,8 +103,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               const SizedBox(height: 10),
                               LanguageToggle(
                                 languageCode: languageCode,
-                                onChanged: (code) =>
-                                    LocaleScope.of(context).value = Locale(code),
+                                onChanged: (code) => LocaleScope.of(
+                                  context,
+                                ).change(Locale(code)),
                               ),
                             ],
                           ),
@@ -175,7 +184,6 @@ class _BottomPanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return ConstrainedBox(
-      // Keeps some map visible on small phones; the panel scrolls instead.
       constraints: BoxConstraints(
         maxHeight: MediaQuery.sizeOf(context).height * 0.62,
       ),

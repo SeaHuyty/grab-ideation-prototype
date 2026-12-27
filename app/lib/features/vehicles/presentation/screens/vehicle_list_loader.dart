@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
+import '../../../loans/data/models/vehicle.dart';
 import '../../../loans/data/repository/loan_repository.dart';
 import '../../data/models/vehicle_details.dart';
 import '../../data/repository/vehicle_repository.dart';
@@ -13,10 +14,12 @@ class VehicleListLoader extends StatefulWidget {
     super.key,
     required this.repository,
     required this.loanRepository,
+    this.initialType = VehicleType.tukTuk,
   });
 
   final VehicleRepository repository;
   final LoanRepository loanRepository;
+  final VehicleType initialType;
 
   @override
   State<VehicleListLoader> createState() => _VehicleListLoaderState();
@@ -72,6 +75,7 @@ class _VehicleListLoaderState extends State<VehicleListLoader> {
           repository: widget.repository,
           loanRepository: widget.loanRepository,
           vehicles: vehicles,
+          initialType: widget.initialType,
         );
       },
     );

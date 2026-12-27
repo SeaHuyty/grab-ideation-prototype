@@ -5,6 +5,7 @@ import { validateEnvironment } from './core/config/configuration.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { DriversModule } from './modules/drivers/drivers.module.js';
 import { PartnerCompaniesModule } from './modules/partner-companies/partner-companies.module.js';
+import { TestDrivesModule } from './modules/test-drives/test-drives.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     DriversModule,
     PartnerCompaniesModule,
+    TestDrivesModule,
   ],
 })
 export class AppModule {}

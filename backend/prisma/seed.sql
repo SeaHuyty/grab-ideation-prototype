@@ -71,3 +71,25 @@ JOIN "partner_companies" c ON c."id" = COALESCE(
     (SELECT "id" FROM "partner_companies" WHERE "name_key" = v."company_key")
 )
 ON CONFLICT DO NOTHING;
+
+-- EV videos, the same as the Flutter app's mock data. The newest shows first.
+-- Running this again never changes a video, but adds back deleted ones.
+INSERT INTO "ev_videos" (
+    "id", "title_en", "title_km", "source_en", "source_km",
+    "duration", "thumbnail_url", "video_url", "created_at", "updated_at"
+) VALUES
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3001', E'YADEA E8: up to 200 km\non one charge', E'YADEA E8៖ សាកម្តង\nជិះបានដល់ 200 គ.ម', 'Business Cambodia · EV moto', 'Business Cambodia · ម៉ូតូ EV', '12:32', 'https://i.ytimg.com/vi/Ai7UUW4wOAw/mqdefault.jpg', 'https://youtu.be/Ai7UUW4wOAw', CURRENT_TIMESTAMP - interval '1 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3002', E'WEGO tuk-tuk: up to 213 km\non one charge', E'រ៉ឺម៉ក WEGO៖ សាកម្តង\nបើកបានដល់ 213 គ.ម', 'Bajaj · Tuk-tuk', 'Bajaj · រ៉ឺម៉ក', '0:46', 'https://i.ytimg.com/vi/OEUDc_jpWu0/mqdefault.jpg', 'https://youtu.be/OEUDc_jpWu0', CURRENT_TIMESTAMP - interval '2 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3003', E'BYD Sealion 6 EV: charge\nin about 9 minutes', E'BYD Sealion 6 EV៖\nសាកប្រហែល 9 នាទី', 'Square Car · EV car', 'Square Car · ឡាន EV', '11:51', 'https://i.ytimg.com/vi/hAoIEptf1p8/mqdefault.jpg', 'https://youtu.be/hAoIEptf1p8', CURRENT_TIMESTAMP - interval '3 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3004', E'He changed his mind about\nEV motos', E'គាត់ប្តូរគំនិត\nអំពីម៉ូតូ EV', 'ONiON · EV moto', 'ONiON · ម៉ូតូ EV', '1:31', 'https://i.ytimg.com/vi/zYlXNs5IFCw/mqdefault.jpg', 'https://youtu.be/zYlXNs5IFCw', CURRENT_TIMESTAMP - interval '4 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3005', E'A look inside\nthe YADEA showroom', E'ចូលមើលម៉ូតូ EV\nនៅហាង YADEA', 'Ptric · EV moto', 'Ptric · ម៉ូតូ EV', '3:47', 'https://i.ytimg.com/vi/SYjy8uhB60M/mqdefault.jpg', 'https://youtu.be/SYjy8uhB60M', CURRENT_TIMESTAMP - interval '5 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3006', E'Meet the NIU electric moto', E'ស្គាល់ម៉ូតូអគ្គិសនី NIU', 'Sony NIU Cambodia · EV moto', 'Sony NIU Cambodia · ម៉ូតូ EV', '0:35', 'https://i.ytimg.com/vi/Kk9wPD8Cd8E/mqdefault.jpg', 'https://youtu.be/Kk9wPD8Cd8E', CURRENT_TIMESTAMP - interval '6 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3007', E'See a NIU electric moto\nup close', E'មើលម៉ូតូអគ្គិសនី NIU\nឱ្យកាន់តែច្បាស់', 'Ptric · EV moto', 'Ptric · ម៉ូតូ EV', '3:54', 'https://i.ytimg.com/vi/rwlKOcHRGFs/mqdefault.jpg', 'https://youtu.be/rwlKOcHRGFs', CURRENT_TIMESTAMP - interval '7 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3008', E'This Grab driver saves\n$300–$500 a month', E'អ្នកបើក Grab ម្នាក់នេះ\nសន្សំបាន $300–$500/ខែ', 'AION Cambodia · EV car', 'AION Cambodia · ឡាន EV', '3:20', 'https://i.ytimg.com/vi/boPvukTcD1k/mqdefault.jpg', 'https://youtu.be/boPvukTcD1k', CURRENT_TIMESTAMP - interval '8 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3009', E'5 reasons not to use\nan EV car', E'មូលហេតុ 5 ដែល\nមិនគួរប្រើឡាន EV', 'MCAR · EV car', 'MCAR · ឡាន EV', '9:34', 'https://i.ytimg.com/vi/JeyRGrTFXuE/mqdefault.jpg', 'https://youtu.be/JeyRGrTFXuE', CURRENT_TIMESTAMP - interval '9 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3010', E'Charge at home or swap\nthe battery', E'សាកអាគុយនៅផ្ទះក៏បាន\nប្តូរអាគុយក៏បាន', 'ONiON · Tuk-tuk', 'ONiON · រ៉ឺម៉ក', '0:35', 'https://i.ytimg.com/vi/kgFmTtw7tas/mqdefault.jpg', 'https://youtu.be/kgFmTtw7tas', CURRENT_TIMESTAMP - interval '10 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3011', E'See the BYD Sealion 5 EV', E'ស្គាល់ឡាន BYD Sealion 5 EV', 'Seng Long · EV car', 'Seng Long · ឡាន EV', '12:42', 'https://i.ytimg.com/vi/wF7Dm1gzkaM/mqdefault.jpg', 'https://youtu.be/wF7Dm1gzkaM', CURRENT_TIMESTAMP - interval '11 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3012', E'Earn money as a Grab EV driver', E'រកចំណូលជាអ្នកបើកបរ Grab EV', 'TAC · EV car', 'TAC · ឡាន EV', '2:14', 'https://i.ytimg.com/vi/nBDxrBTTPSY/mqdefault.jpg', 'https://youtu.be/nBDxrBTTPSY', CURRENT_TIMESTAMP - interval '12 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3013', E'EV moto or Honda Dream:\nwhich one saves more?', E'ម៉ូតូ EV ឬ Honda Dream\nមួយណាចំណេញជាង?', 'YTDevs · EV moto', 'YTDevs · ម៉ូតូ EV', '11:35', 'https://i.ytimg.com/vi/jPNX9Jwc60M/mqdefault.jpg', 'https://youtu.be/jPNX9Jwc60M', CURRENT_TIMESTAMP - interval '13 minutes', CURRENT_TIMESTAMP),
+    ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3014', E'ONiON X3 Pro: up to 150 km\non one charge', E'ONiON X3 Pro៖ សាកម្តង\nជិះបានដល់ 150 គ.ម', 'ONiON · EV moto', 'ONiON · ម៉ូតូ EV', '0:49', 'https://i.ytimg.com/vi/d38EF1j3fCM/mqdefault.jpg', 'https://youtu.be/d38EF1j3fCM', CURRENT_TIMESTAMP - interval '14 minutes', CURRENT_TIMESTAMP)
+ON CONFLICT DO NOTHING;

@@ -12,6 +12,15 @@ const environmentSchema = z
       error: 'must be at least 32 bytes',
     }),
     FRONTEND_URL: z.url(),
+
+    // S3-compatible storage
+    AWS_ENDPOINT_URL_S3: z.url(),
+    AWS_REGION: z.string().min(1),
+    AWS_ACCESS_KEY_ID: z.string().min(1),
+    AWS_SECRET_ACCESS_KEY: z.string().min(1),
+
+    S3_PUBLIC_BUCKET: z.string().min(1).default('public-images'),
+
     PORT: z.coerce.number().int().positive().default(3000),
     
     SUPER_ADMIN_EMAIL: z.union([z.literal(''), z.email()]).default(''),

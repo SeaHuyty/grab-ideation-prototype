@@ -1,13 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsEnum,
-  IsISO8601,
   IsNotEmpty,
   IsOptional,
   IsString,
-  Matches,
   MaxLength,
 } from 'class-validator';
+import { IsDateOnly } from '../../../common/decorators/is-date-only.decorator.js';
 import { IsPositiveDecimal } from '../../../common/decorators/is-positive-decimal.decorator.js';
 import { IsPositiveInteger } from '../../../common/decorators/is-positive-integer.decorator.js';
 import { NormalizeName } from '../../../common/decorators/normalize-name.decorator.js';
@@ -86,9 +85,6 @@ export class CreateVehicleDto {
       'Last day of the discount in Phnom Penh, today or later. Needs discountUsd',
   })
   @IsOptional()
-  @Matches(/^\d{4}-\d{2}-\d{2}$/, {
-    message: '$property must be a date like 2027-12-31',
-  })
-  @IsISO8601({ strict: true }, { message: '$property must be a real date' })
+  @IsDateOnly()
   discountEndsOn?: string | null;
 }

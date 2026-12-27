@@ -23,6 +23,16 @@ export type TestDriveEvent = TestDriveEventInput & {
   status: 'OPEN' | 'ENDED' | 'CLOSED'
 }
 
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
+
+/** The days of an event, such as "Until 20 Jan 2027". */
+export function formatDates({ startsOn, endsOn }: TestDriveEvent) {
+  const end = new Date(endsOn)
+  return startsOn
+    ? dateFormat.formatRange(new Date(startsOn), end)
+    : `Until ${dateFormat.format(end)}`
+}
+
 export type EvVideoInput = {
   title: LocalizedText
   source: LocalizedText

@@ -1,11 +1,28 @@
 import { useState } from 'react'
 import Button from '../components/Button.tsx'
+import EmptyState from '../components/EmptyState.tsx'
 import { ImageField, LinkField, LocalizedField, TextField } from '../components/Fields.tsx'
 import FormDialog from '../components/FormDialog.tsx'
+import PageHeader from '../components/PageHeader.tsx'
 import { errorMessage } from '../lib/api.ts'
 import { readImage, readLocalized, readText } from '../lib/form.ts'
 import { deleteVideo, listVideos, saveVideo, type EvVideo } from '../lib/test-drives.ts'
 import { useList } from '../lib/use-list.ts'
+
+/** Words in a video's English source, such as "ONiON · EV moto", that tell its vehicle. */
+const filters = {
+  All: /(?:)/,
+  Car: /\bcars?\b/i,
+  'Tuk-tuk': /\btuk[\s-]?tuks?\b/i,
+  Moto: /\bmoto(s|rbikes?|rcycles?)?\b/i,
+}
+
+type Filter = keyof typeof filters
+
+const filterNames = Object.keys(filters) as Filter[]
+
+const filterVideos = (videos: EvVideo[], filter: Filter) =>
+  videos.filter(({ source }) => filters[filter].test(source.en))
 
 function VideoForm({ video, onSaved, onClose }: {
   video?: EvVideo
@@ -61,6 +78,8 @@ function EvVideos() {
   /** The video in the form, or 'new'. */
   const [editing, setEditing] = useState<EvVideo | 'new' | null>(null)
   const [busyId, setBusyId] = useState('')
+  const [filter, setFilter] = useState<Filter>('All')
+  const shownVideos = videos && filterVideos(videos, filter)
 
   async function remove(video: EvVideo) {
     if (!window.confirm(`Delete "${video.title.en}"? This can't be undone.`)) return
@@ -75,61 +94,103 @@ function EvVideos() {
     }
   }
 
+  const addButton = (
+    <Button variant="primary" onClick={() => setEditing('new')}>
+      Add video
+    </Button>
+  )
+
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-gray-900">EV videos</h1>
-        <Button variant="primary" onClick={() => setEditing('new')}>
-          Add video
-        </Button>
-      </div>
+    <>
+      <PageHeader
+        title="EV videos"
+        description="Videos in the driver app about electric vehicles."
+        action={videos?.length !== 0 && addButton}
+      />
 
       {error && (
-        <p role="alert" className="mt-4 text-sm font-medium text-red-700">
+        <p role="alert" className="mb-4 text-sm font-medium text-red-700">
           {error}{' '}
           <button type="button" onClick={reload} className="cursor-pointer underline">
             Reload
           </button>
         </p>
       )}
-      {!videos && !error && <p className="mt-6 text-gray-600">Loading…</p>}
-      {videos?.length === 0 && <p className="mt-6 text-gray-600">No videos yet.</p>}
+      {!videos && !error && <p className="text-gray-600">Loading…</p>}
+      {videos?.length === 0 && (
+        <EmptyState
+          title="No videos yet"
+          description="Videos help drivers see what it is like to switch to an electric vehicle. They show in the driver app."
+          action={addButton}
+        />
+      )}
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {videos?.map((video) => (
+      {!!videos?.length && (
+        <div role="group" aria-label="Filter by vehicle" className="mb-4 flex flex-wrap gap-2">
+          {filterNames.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={filter === name}
+              onClick={() => setFilter(name)}
+              className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                filter === name
+                  ? 'border-brand-dark bg-brand-dark text-white'
+                  : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
+              }`}
+            >
+              {name} ({filterVideos(videos, name).length})
+            </button>
+          ))}
+        </div>
+      )}
+      {!!videos?.length && shownVideos?.length === 0 && (
+        <p className="text-gray-600">No videos match this filter.</p>
+      )}
+
+      <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+        {shownVideos?.map((video) => (
           <li
             key={video.id}
             className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white"
           >
-            <img
-              src={video.thumbnailUrl}
-              alt=""
-              className="aspect-video w-full bg-gray-100 object-cover"
-            />
-            <div className="flex flex-1 flex-col p-4 text-sm text-gray-700">
-              <h2 className="font-semibold text-gray-900">{video.title.en}</h2>
-              <p lang="km">{video.title.km}</p>
-              <p className="mt-1">
-                {video.source.en} · {video.duration}
-              </p>
-              {video.videoUrl ? (
+            <div className="relative">
+              <img
+                src={video.thumbnailUrl}
+                alt=""
+                className="aspect-video w-full bg-gray-100 object-cover"
+              />
+              {video.videoUrl && (
                 <a
                   href={video.videoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-medium text-brand-dark underline"
+                  aria-label={`Watch ${video.title.en} (opens in a new tab)`}
+                  className="group absolute inset-0 focus-visible:inset-ring-6 focus-visible:inset-ring-white focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-brand-dark"
                 >
-                  Watch
+                  <span className="absolute right-2 bottom-2 flex size-9 items-center justify-center rounded-full bg-black/60 text-white group-hover:bg-black/80">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
                 </a>
-              ) : (
-                <p>No link: drivers see “Coming soon”</p>
               )}
+            </div>
+            <div className="flex flex-1 flex-col p-3 text-sm text-gray-700">
+              <h2 className="line-clamp-2 font-semibold text-gray-900">{video.title.en}</h2>
+              <p lang="km" className="line-clamp-2">
+                {video.title.km}
+              </p>
+              <p className="mt-1">
+                {video.source.en} · {video.duration}
+              </p>
+              {!video.videoUrl && <p>No link: drivers see “Coming soon”</p>}
               <div className="mt-auto flex gap-2 pt-3">
                 <Button onClick={() => setEditing(video)} aria-label={`Edit ${video.title.en}`}>
                   Edit
                 </Button>
                 <Button
-                  variant="danger"
+                  variant="quietDanger"
                   disabled={busyId === video.id}
                   onClick={() => remove(video)}
                   aria-label={`Delete ${video.title.en}`}
@@ -145,11 +206,15 @@ function EvVideos() {
       {editing && (
         <VideoForm
           video={editing === 'new' ? undefined : editing}
-          onSaved={reload}
+          onSaved={() => {
+            // A new video may not match the filter.
+            if (editing === 'new') setFilter('All')
+            return reload()
+          }}
           onClose={() => setEditing(null)}
         />
       )}
-    </main>
+    </>
   )
 }
 

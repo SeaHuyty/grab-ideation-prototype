@@ -1,8 +1,36 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-brand: #4fae5a;
-  --color-brand-dark: #2f7a4a;
+  --color-brand: #00b14f;
+  /* For text, and behind white text. The brand green is too light for both. */
+  --color-brand-dark: #00743a;
+
+  /* The system fonts come first, so only Khmer letters use Noto Sans Khmer. */
+  --font-sans: ui-sans-serif, system-ui, 'Noto Sans Khmer', sans-serif;
+}
+
+@layer base {
+  /* Always keeps room for the scrollbar, so pages don't move sideways. */
+  html {
+    scrollbar-gutter: stable;
+    background-color: var(--color-gray-100);
+  }
+
+  /* The empty scrollbar space matches the white login page. */
+  html:has(#password) {
+    background-color: white;
+  }
+
+  /* A form dialog's backdrop doesn't cover that space, so darken it the same. */
+  html:has(dialog[open]) {
+    background-color: color-mix(in srgb, var(--color-gray-100), black 40%);
+  }
+
+  /* Text and form fields marked as Khmer. The letters stack, so lines are taller. */
+  :lang(km) {
+    font-family: 'Noto Sans Khmer', ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.75;
+  }
 }
 
 /* Wide enough to show the login image beside the form. */

@@ -1,25 +1,24 @@
 import { useState } from 'react'
 import Button from '../components/Button.tsx'
+import EmptyState from '../components/EmptyState.tsx'
 import { ImageField, LocalizedField, TextField } from '../components/Fields.tsx'
 import FormDialog from '../components/FormDialog.tsx'
+import PageHeader from '../components/PageHeader.tsx'
 import { errorMessage } from '../lib/api.ts'
 import { readImage, readLocalized, readText } from '../lib/form.ts'
-import { listEvents, saveEvent, setEventClosed, type TestDriveEvent } from '../lib/test-drives.ts'
+import {
+  formatDates,
+  listEvents,
+  saveEvent,
+  setEventClosed,
+  type TestDriveEvent,
+} from '../lib/test-drives.ts'
 import { useList } from '../lib/use-list.ts'
 
 const statuses = {
-  OPEN: { label: 'Open', className: 'bg-green-100 text-green-800' },
+  OPEN: { label: 'Open', className: 'bg-brand/10 text-brand-dark' },
   ENDED: { label: 'Ended', className: 'bg-gray-200 text-gray-800' },
   CLOSED: { label: 'Closed', className: 'bg-red-100 text-red-800' },
-}
-
-const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
-
-function formatDates({ startsOn, endsOn }: TestDriveEvent) {
-  const end = new Date(endsOn)
-  return startsOn
-    ? dateFormat.formatRange(new Date(startsOn), end)
-    : `Until ${dateFormat.format(end)}`
 }
 
 const mapsUrl = (query: string) =>
@@ -123,27 +122,38 @@ function TestDriveEvents() {
     }
   }
 
+  const addButton = (
+    <Button variant="primary" onClick={() => setEditing('new')}>
+      Add event
+    </Button>
+  )
+
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-gray-900">Test drive events</h1>
-        <Button variant="primary" onClick={() => setEditing('new')}>
-          Add event
-        </Button>
-      </div>
+    <>
+      <PageHeader
+        title="Test drive events"
+        description="Where and when drivers can try an electric vehicle."
+        action={events?.length !== 0 && addButton}
+      />
 
       {error && (
-        <p role="alert" className="mt-4 text-sm font-medium text-red-700">
+        <p role="alert" className="mb-4 text-sm font-medium text-red-700">
           {error}{' '}
           <button type="button" onClick={reload} className="cursor-pointer underline">
             Reload
           </button>
         </p>
       )}
-      {!events && !error && <p className="mt-6 text-gray-600">Loading…</p>}
-      {events?.length === 0 && <p className="mt-6 text-gray-600">No events yet.</p>}
+      {!events && !error && <p className="text-gray-600">Loading…</p>}
+      {events?.length === 0 && (
+        <EmptyState
+          title="No events yet"
+          description="Events tell drivers where and when they can try an electric vehicle. Open events show in the driver app."
+          action={addButton}
+        />
+      )}
 
-      <ul className="mt-6 space-y-4">
+      <ul className="space-y-4">
         {events?.map((event) => (
           <li
             key={event.id}
@@ -215,7 +225,7 @@ function TestDriveEvents() {
           onClose={() => setEditing(null)}
         />
       )}
-    </main>
+    </>
   )
 }
 

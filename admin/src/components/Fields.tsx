@@ -29,6 +29,23 @@ export function TextField({ label, hint, ...props }: TextFieldProps) {
   )
 }
 
+type SelectFieldProps = ComponentProps<'select'> & { label: string }
+
+/** A choice from a list. Pass the options as children. */
+export function SelectField({ label, ...props }: SelectFieldProps) {
+  const id = useId()
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-medium text-gray-900">
+        {label}
+        {!props.required && <span className="font-normal text-gray-600"> (optional)</span>}
+      </label>
+      {/* As tall as the text fields beside it. */}
+      <select id={id} className={`${inputClass} h-10.5`} {...props} />
+    </div>
+  )
+}
+
 /** An https link. */
 export function LinkField(props: Omit<TextFieldProps, 'type' | 'pattern'>) {
   return (

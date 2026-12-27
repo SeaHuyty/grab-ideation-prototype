@@ -15,9 +15,30 @@ class TestDriveEvent {
     required this.mapsQuery,
   });
 
+  factory TestDriveEvent.fromJson(Map<String, dynamic> json) {
+    final startsOn = json['startsOn'] as String?;
+    return TestDriveEvent(
+      id: json['id'] as String,
+      poster: json['posterUrl'] as String,
+      title: LocalizedText.fromJson(json['title']),
+      place: LocalizedText.fromJson(json['place']),
+      startDate: startsOn == null ? null : DateTime.parse(startsOn),
+      endDate: DateTime.parse(json['endsOn'] as String),
+      hours: '${_shortTime(json['opensAt'])}–${_shortTime(json['closesAt'])}',
+      models: LocalizedText.fromJson(json['models']),
+      bookingNeeded: json['bookingNeeded'] as bool,
+      bring: LocalizedText.fromJson(json['bring']),
+      mapsQuery: json['mapsQuery'] as String,
+    );
+  }
+
+  /// "08:00" to "8:00".
+  static String _shortTime(dynamic time) =>
+      (time as String).replaceFirst(RegExp('^0'), '');
+
   final String id;
 
-  /// Asset path for now. Becomes an image URL once the API is ready.
+  /// Image URL, or an asset path in the sample data.
   final String poster;
 
   /// Read out by screen readers in place of the poster image.

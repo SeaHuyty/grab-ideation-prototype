@@ -10,6 +10,15 @@ class DriverStory {
     this.videoUrl,
   });
 
+  factory DriverStory.fromJson(Map<String, dynamic> json) => DriverStory(
+    id: json['id'] as String,
+    title: LocalizedText.fromJson(json['title']),
+    source: LocalizedText.fromJson(json['source']),
+    duration: json['duration'] as String,
+    thumbnail: json['thumbnailUrl'] as String,
+    videoUrl: json['videoUrl'] as String?,
+  );
+
   final String id;
   final LocalizedText title;
 
@@ -17,7 +26,6 @@ class DriverStory {
   final LocalizedText source;
   final String duration;
 
-  /// Asset path of the wide (16:9) cover picture.
   final String thumbnail;
 
   /// YouTube, Facebook or TikTok link. Null shows "Coming soon" on tap.

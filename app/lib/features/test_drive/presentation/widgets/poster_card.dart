@@ -5,6 +5,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../shared/ui/outlined_card.dart';
 import '../../data/models/test_drive_event.dart';
 import 'event_dates.dart';
+import 'event_image.dart';
 
 /// A square poster with its place and dates underneath.
 class PosterCard extends StatelessWidget {
@@ -33,11 +34,10 @@ class PosterCard extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.asset(
+              child: EventImage(
                 event.poster,
                 width: size,
                 height: size,
-                fit: BoxFit.cover,
                 semanticLabel: event.title.of(context),
               ),
             ),

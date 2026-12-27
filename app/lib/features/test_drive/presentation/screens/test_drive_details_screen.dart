@@ -9,6 +9,7 @@ import '../../../../shared/ui/screen_body.dart';
 import '../../data/models/test_drive_event.dart';
 import '../widgets/detail_row.dart';
 import '../widgets/event_dates.dart';
+import '../widgets/event_image.dart';
 
 /// Figma M.11
 class TestDriveDetailsScreen extends StatelessWidget {
@@ -30,9 +31,8 @@ class TestDriveDetailsScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 child: AspectRatio(
                   aspectRatio: 1,
-                  child: Image.asset(
+                  child: EventImage(
                     event.poster,
-                    fit: BoxFit.cover,
                     semanticLabel: event.title.of(context),
                   ),
                 ),

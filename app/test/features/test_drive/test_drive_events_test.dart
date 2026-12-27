@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/core/locale/locale_controller.dart';
 import 'package:grab_driver/dev/main_test_drive.dart';
+import 'package:grab_driver/features/test_drive/data/repository/mock_test_drive_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -14,7 +15,10 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      TestDriveApp(localeController: LocaleController(locale)),
+      TestDriveApp(
+        localeController: LocaleController(locale),
+        repository: const MockTestDriveRepository(),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byType(FilledButton));
@@ -40,7 +44,12 @@ void main() {
   });
 
   testWidgets('the EN/KH switch changes the language', (tester) async {
-    await tester.pumpWidget(TestDriveApp(localeController: LocaleController()));
+    await tester.pumpWidget(
+      TestDriveApp(
+        localeController: LocaleController(),
+        repository: const MockTestDriveRepository(),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Test drive events'), findsOneWidget);
 

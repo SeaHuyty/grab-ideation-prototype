@@ -4,6 +4,7 @@ import { getToken } from './lib/session.ts'
 import Dashboard from './pages/Dashboard.tsx'
 import EvVideos from './pages/EvVideos.tsx'
 import Login from './pages/Login.tsx'
+import PartnerCompanies from './pages/PartnerCompanies.tsx'
 import TestDriveEvents from './pages/TestDriveEvents.tsx'
 
 function RequireLogin() {
@@ -20,6 +21,7 @@ function Router() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/test-drive-events" element={<TestDriveEvents />} />
             <Route path="/ev-videos" element={<EvVideos />} />
+            <Route path="/partner-companies" element={<PartnerCompanies />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/dashboard" replace />} />

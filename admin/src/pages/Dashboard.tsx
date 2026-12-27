@@ -22,33 +22,23 @@ type CountCardProps = {
   note: string
   icon: IconName
   list: List<unknown>
-  /** The page the card opens, if it has one. */
-  to?: string
+  /** The page the card opens. */
+  to: string
 }
 
 /** How many items a list has. */
 function CountCard({ label, note, icon, list: { items, error, reload }, to }: CountCardProps) {
   return (
-    <li
-      className={`relative flex items-start gap-4 rounded-xl border border-gray-200 bg-white p-5 ${
-        to
-          ? 'hover:border-brand has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand'
-          : ''
-      }`}
-    >
+    <li className="relative flex items-start gap-4 rounded-xl border border-gray-200 bg-white p-5 hover:border-brand has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand">
       <span className="rounded-full bg-brand/10 p-2.5 text-brand-dark">
         <Icon name={icon} />
       </span>
       <div className="min-w-0">
         <h2 className="text-sm text-gray-600">
-          {to ? (
-            // The link covers the whole card.
-            <Link to={to} className="outline-none after:absolute after:inset-0 after:rounded-xl">
-              {label}
-            </Link>
-          ) : (
-            label
-          )}
+          {/* The link covers the whole card. */}
+          <Link to={to} className="outline-none after:absolute after:inset-0 after:rounded-xl">
+            {label}
+          </Link>
         </h2>
         {error ? (
           <p role="alert" className="mt-2 text-sm font-medium text-red-700">
@@ -153,7 +143,13 @@ function Dashboard() {
           list={videos}
           to="/ev-videos"
         />
-        <CountCard label="Partner companies" note="In the system" icon="company" list={companies} />
+        <CountCard
+          label="Partner companies"
+          note="In the system"
+          icon="company"
+          list={companies}
+          to="/partner-companies"
+        />
       </ul>
 
       <div className="mt-4 grid items-start gap-4 md:grid-cols-2">

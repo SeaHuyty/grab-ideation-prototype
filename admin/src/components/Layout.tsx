@@ -7,6 +7,7 @@ const links: { to: string; label: string; icon: IconName }[] = [
   { to: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
   { to: '/test-drive-events', label: 'Test drive events', icon: 'event' },
   { to: '/ev-videos', label: 'EV videos', icon: 'video' },
+  { to: '/partner-companies', label: 'Partner companies', icon: 'company' },
 ]
 
 const itemClass =
@@ -33,7 +34,7 @@ function Layout() {
           />
           <p className="mt-1 text-sm font-medium text-gray-900">EV Team Portal</p>
         </div>
-        <nav className="order-last flex w-full gap-1 overflow-x-auto md:order-none md:w-auto lg:flex-col lg:overflow-visible">
+        <nav className="order-last flex w-full flex-wrap gap-1 lg:order-none lg:flex-col">
           {links.map(({ to, label, icon }) => (
             <NavLink
               key={to}

@@ -1,4 +1,5 @@
 import { api } from './api.ts'
+import { dateFormat } from './dates.ts'
 
 export type LocalizedText = { en: string; km: string }
 
@@ -22,8 +23,6 @@ export type TestDriveEvent = TestDriveEventInput & {
   id: string
   status: 'OPEN' | 'ENDED' | 'CLOSED'
 }
-
-const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
 
 /** The days of an event, such as "Until 20 Jan 2027". */
 export function formatDates({ startsOn, endsOn }: TestDriveEvent) {

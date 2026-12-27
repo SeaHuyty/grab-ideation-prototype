@@ -98,3 +98,55 @@ model Vehicle {
   @@unique([companyId, nameKey])
   @@map("vehicles")
 }
+
+/// A test drive event. Drivers see it until its last day, or until staff
+/// close it.
+model TestDriveEvent {
+  id            String    @id @default(uuid()) @db.Uuid
+  titleEn       String    @map("title_en")
+  titleKm       String    @map("title_km")
+  /// The banner drivers see: a link to a square image.
+  posterUrl     String    @map("poster_url")
+  placeEn       String    @map("place_en")
+  placeKm       String    @map("place_km")
+  /// What to search for in Google Maps.
+  mapsQuery     String    @map("maps_query")
+  /// Null when only the last day is known.
+  startsOn      DateTime? @map("starts_on") @db.Date
+  /// The last day, in Phnom Penh.
+  endsOn        DateTime  @map("ends_on") @db.Date
+  /// Daily hours as HH:MM.
+  opensAt       String    @map("opens_at")
+  closesAt      String    @map("closes_at")
+  modelsEn      String    @map("models_en")
+  modelsKm      String    @map("models_km")
+  bookingNeeded Boolean   @map("booking_needed")
+  bringEn       String    @map("bring_en")
+  bringKm       String    @map("bring_km")
+  /// When staff closed the event. Null while it is open.
+  closedAt      DateTime? @map("closed_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("test_drive_events")
+}
+
+/// A video about EVs, shown under the test drive events.
+model EvVideo {
+  id           String   @id @default(uuid()) @db.Uuid
+  titleEn      String   @map("title_en")
+  titleKm      String   @map("title_km")
+  /// Who posted the video and the vehicle, such as "ONiON · EV moto".
+  sourceEn     String   @map("source_en")
+  sourceKm     String   @map("source_km")
+  /// Length as M:SS or H:MM:SS.
+  duration     String
+  /// A link to a wide (16:9) cover picture.
+  thumbnailUrl String   @map("thumbnail_url")
+  /// Null shows "Coming soon" in the driver app.
+  videoUrl     String?  @map("video_url")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("ev_videos")
+}

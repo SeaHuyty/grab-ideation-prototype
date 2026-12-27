@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { toDate, toDateString } from '../../common/utils/date-column.js';
 import { toNameKey } from '../../common/utils/normalize-name.js';
 import { todayInPhnomPenh } from '../../common/utils/phnom-penh-date.js';
 import {
@@ -40,19 +41,13 @@ type VehicleRow = Prisma.VehicleGetPayload<{ select: typeof vehicleFields }>;
 const toNumber = (value: Prisma.Decimal | null) =>
   value === null ? null : Number(value.toString());
 
-// Date columns are read and written as midnight UTC.
-const toDateString = (value: Date | null) =>
-  value === null ? null : value.toISOString().slice(0, 10);
-const toDate = (value: string | null | undefined) =>
-  value ? new Date(value) : value === undefined ? undefined : null;
-
 /** A vehicle as the API returns it: plain numbers, and a date without a time. */
 export const toVehicle = (row: VehicleRow) => ({
   ...row,
   priceUsd: Number(row.priceUsd.toString()),
   batteryKwh: toNumber(row.batteryKwh),
   discountUsd: toNumber(row.discountUsd),
-  discountEndsOn: toDateString(row.discountEndsOn),
+  discountEndsOn: row.discountEndsOn && toDateString(row.discountEndsOn),
 });
 
 type Pricing = {

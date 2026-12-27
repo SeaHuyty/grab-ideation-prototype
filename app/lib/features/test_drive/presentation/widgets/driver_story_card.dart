@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../data/models/driver_story.dart';
+import 'event_image.dart';
 
 /// Video cover with its length, and the title and source underneath.
 class DriverStoryCard extends StatelessWidget {
@@ -68,10 +69,7 @@ class DriverStoryCard extends StatelessWidget {
     return Stack(
       alignment: Alignment.bottomRight,
       children: [
-        AspectRatio(
-          aspectRatio: 16 / 9,
-          child: Image.asset(story.thumbnail, fit: BoxFit.cover),
-        ),
+        AspectRatio(aspectRatio: 16 / 9, child: EventImage(story.thumbnail)),
         Container(
           margin: const EdgeInsets.all(6),
           padding: const EdgeInsets.fromLTRB(3, 2, 6, 2),

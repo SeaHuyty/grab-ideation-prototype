@@ -6,6 +6,9 @@ import '../../l10n/l10n.dart';
 class LocalizedText {
   const LocalizedText({required this.en, required this.km});
 
+  factory LocalizedText.fromJson(dynamic json) =>
+      LocalizedText(en: json['en'] as String, km: json['km'] as String);
+
   final String en;
   final String km;
 

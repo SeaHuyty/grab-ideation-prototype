@@ -848,6 +848,18 @@ abstract class AppLocalizations {
   /// **'Fast {minutes} min · home {hours} h'**
   String vehicleDetailsChargingValue(int minutes, int hours);
 
+  /// No description provided for @vehicleDetailsChargingFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast {minutes} min'**
+  String vehicleDetailsChargingFast(int minutes);
+
+  /// No description provided for @vehicleDetailsChargingHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home {hours} h'**
+  String vehicleDetailsChargingHome(int hours);
+
   /// No description provided for @vehicleDetailsRange.
   ///
   /// In en, this message translates to:

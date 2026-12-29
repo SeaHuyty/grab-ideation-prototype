@@ -266,6 +266,18 @@
       "hours": { "type": "int" }
     }
   },
+  "vehicleDetailsChargingFast": "Fast {minutes} min",
+  "@vehicleDetailsChargingFast": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "vehicleDetailsChargingHome": "Home {hours} h",
+  "@vehicleDetailsChargingHome": {
+    "placeholders": {
+      "hours": { "type": "int" }
+    }
+  },
   "vehicleDetailsRange": "Range on full charge",
   "vehicleDetailsRangeValue": "{km} km",
   "@vehicleDetailsRangeValue": {

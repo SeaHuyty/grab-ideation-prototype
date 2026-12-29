@@ -24,6 +24,7 @@ class Vehicle {
   /// Price in US dollars.
   final double price;
 
-  /// Asset path of the photo. An icon for [type] shows if it is missing.
+  /// Asset path of the photo, or empty if there is none. An icon for [type]
+  /// shows if it is missing.
   final String imageAsset;
 }

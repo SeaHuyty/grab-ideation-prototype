@@ -11,6 +11,7 @@ import {
   isRecordNotFound,
   isUniqueConflict,
 } from '../../common/utils/prisma-errors.js';
+import { vehicleTypeNames } from '../../common/utils/vehicle-type-names.js';
 import { PrismaService } from '../../core/database/prisma.service.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import type { CreateVehicleDto } from './dto/create-vehicle.dto.js';
@@ -50,6 +51,35 @@ export const toVehicle = (row: VehicleRow) => ({
   discountEndsOn: row.discountEndsOn && toDateString(row.discountEndsOn),
 });
 
+const driverVehicleFields = {
+  code: true,
+  name: true,
+  company: { select: { name: true } },
+  type: true,
+  priceUsd: true,
+  rangeKm: true,
+  batteryKwh: true,
+  homeChargeHours: true,
+  fastChargeMinutes: true,
+} satisfies Prisma.VehicleSelect;
+
+type DriverVehicleRow = Prisma.VehicleGetPayload<{
+  select: typeof driverVehicleFields;
+}>;
+
+/** A vehicle as the driver app reads it. The code is its ID there. */
+const toDriverVehicle = (row: DriverVehicleRow) => ({
+  code: row.code,
+  name: row.name,
+  companyName: row.company.name,
+  type: vehicleTypeNames[row.type],
+  priceUsd: Number(row.priceUsd.toString()),
+  rangeKm: row.rangeKm,
+  batteryKwh: toNumber(row.batteryKwh),
+  homeChargeHours: row.homeChargeHours,
+  fastChargeMinutes: row.fastChargeMinutes,
+});
+
 type Pricing = {
   priceUsd: number;
   discountUsd: number | null;
@@ -81,6 +111,15 @@ const duplicateName = () =>
 @Injectable()
 export class VehiclesService {
   constructor(private readonly prisma: PrismaService) {}
+
+  /** Every vehicle a driver can choose, by name. */
+  async findForDrivers() {
+    const rows = await this.prisma.vehicle.findMany({
+      select: driverVehicleFields,
+      orderBy: [{ nameKey: 'asc' }, { code: 'asc' }],
+    });
+    return rows.map(toDriverVehicle);
+  }
 
   async create(companyId: string, dto: CreateVehicleDto) {
     const company = await this.prisma.partnerCompany.findUnique({

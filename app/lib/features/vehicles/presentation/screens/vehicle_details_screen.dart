@@ -40,35 +40,37 @@ class VehicleDetailsScreen extends StatelessWidget {
     }
 
     final options = [
-      PurchaseOptionCard(
-        title: l10n.vehicleDetailsAutoLoan,
-        subtitle: l10n.vehicleDetailsWithDeposit,
-        onTap: () => open(
-          CompareLoanOffersLoader(
-            repository: loanRepository,
-            vehicleId: vehicle.id,
+      if (!details.buyOnly) ...[
+        PurchaseOptionCard(
+          title: l10n.vehicleDetailsAutoLoan,
+          subtitle: l10n.vehicleDetailsWithDeposit,
+          onTap: () => open(
+            CompareLoanOffersLoader(
+              repository: loanRepository,
+              vehicleId: vehicle.id,
+            ),
           ),
         ),
-      ),
-      PurchaseOptionCard(
-        title: l10n.vehicleDetailsDailyLoan,
-        subtitle: l10n.vehicleDetailsWithDeposit,
-        onTap: () => open(
-          DailyAutoLoanLoader(
-            repository: loanRepository,
-            vehicleId: vehicle.id,
+        PurchaseOptionCard(
+          title: l10n.vehicleDetailsDailyLoan,
+          subtitle: l10n.vehicleDetailsWithDeposit,
+          onTap: () => open(
+            DailyAutoLoanLoader(
+              repository: loanRepository,
+              vehicleId: vehicle.id,
+            ),
           ),
         ),
-      ),
-      PurchaseOptionCard(
-        title: l10n.vehicleDetailsRent,
-        subtitle: l10n.vehicleDetailsRentDeposit,
-        onTap: () => open(
-          rentOffer == null
-              ? VehicleOptionNextScreen(title: l10n.vehicleDetailsRent)
-              : RentVehicleScreen(vehicle: vehicle, offer: rentOffer),
+        PurchaseOptionCard(
+          title: l10n.vehicleDetailsRent,
+          subtitle: l10n.vehicleDetailsRentDeposit,
+          onTap: () => open(
+            rentOffer == null
+                ? VehicleOptionNextScreen(title: l10n.vehicleDetailsRent)
+                : RentVehicleScreen(vehicle: vehicle, offer: rentOffer),
+          ),
         ),
-      ),
+      ],
       PurchaseOptionCard(
         title: l10n.vehicleDetailsBuy,
         subtitle: l10n.vehicleDetailsPayInFull,

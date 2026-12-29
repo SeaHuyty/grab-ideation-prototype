@@ -1,14 +1,6 @@
 import '../../../loans/data/models/vehicle.dart';
 import 'rent_offer.dart';
 
-/// How long a battery takes to charge.
-class ChargingTime {
-  const ChargingTime({required this.fastMinutes, required this.homeHours});
-
-  final int fastMinutes;
-  final int homeHours;
-}
-
 /// A vehicle together with what a driver wants to know before choosing it.
 class VehicleDetails {
   const VehicleDetails({
@@ -17,8 +9,10 @@ class VehicleDetails {
     required this.khmerDescription,
     required this.rangeKm,
     this.batteryKwh,
-    this.chargingTime,
+    this.homeChargeHours,
+    this.fastChargeMinutes,
     this.rentOffer,
+    this.buyOnly = false,
   });
 
   final Vehicle vehicle;
@@ -34,8 +28,15 @@ class VehicleDetails {
   final double? batteryKwh;
 
   /// Not shown if it is null.
-  final ChargingTime? chargingTime;
+  final int? homeChargeHours;
+
+  /// Not shown if it is null.
+  final int? fastChargeMinutes;
 
   /// Null until we know what it costs to rent.
   final RentOffer? rentOffer;
+
+  /// Whether the app has no loans or rent for this vehicle, because staff
+  /// added it later. The driver can then only buy it.
+  final bool buyOnly;
 }

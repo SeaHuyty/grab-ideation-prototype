@@ -455,6 +455,16 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
+  String vehicleDetailsChargingFast(int minutes) {
+    return 'លឿន $minutes នាទី';
+  }
+
+  @override
+  String vehicleDetailsChargingHome(int hours) {
+    return 'នៅផ្ទះ $hours ម៉ោង';
+  }
+
+  @override
   String get vehicleDetailsRange => 'ចម្ងាយពេលសាកពេញ';
 
   @override

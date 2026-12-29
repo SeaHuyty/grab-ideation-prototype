@@ -28,6 +28,7 @@ class MySavingsScreen extends StatefulWidget {
     required this.loanRepository,
     required this.vehicleRepository,
     required this.testDriveRepository,
+    this.onSeeEvs,
   });
 
   final SavingsEstimate estimate;
@@ -38,6 +39,10 @@ class MySavingsScreen extends StatefulWidget {
   final VehicleRepository vehicleRepository;
   final TestDriveRepository testDriveRepository;
 
+  /// What "See EVs" does. When this screen was opened from the vehicle list,
+  /// pass a callback that goes back to it. Null opens a new vehicle list.
+  final VoidCallback? onSeeEvs;
+
   @override
   State<MySavingsScreen> createState() => _MySavingsScreenState();
 }
@@ -46,7 +51,11 @@ class _MySavingsScreenState extends State<MySavingsScreen> {
   /// Replaced when the driver corrects their fuel spend.
   late SavingsEstimate _estimate = widget.estimate;
 
-  void _openVehicles() {
+  void _seeEvs() {
+    if (widget.onSeeEvs case final onSeeEvs?) {
+      onSeeEvs();
+      return;
+    }
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => VehicleListLoader(
@@ -61,9 +70,13 @@ class _MySavingsScreenState extends State<MySavingsScreen> {
   void _openTestDrives() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TestDriveEventsScreen(
+        builder: (eventsContext) => TestDriveEventsScreen(
           repository: widget.testDriveRepository,
-          onOpenEvsForYou: _openVehicles,
+          onOpenEvsForYou: () {
+            // Closes the events first, so the EVs don't open on top of them.
+            Navigator.of(eventsContext).pop();
+            _seeEvs();
+          },
         ),
       ),
     );
@@ -191,7 +204,7 @@ class _MySavingsScreenState extends State<MySavingsScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
               child: PrimaryButton(
                 label: l10n.savingsSeeEvs(vehicle),
-                onPressed: _openVehicles,
+                onPressed: _seeEvs,
               ),
             ),
           ],

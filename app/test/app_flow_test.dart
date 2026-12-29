@@ -79,9 +79,7 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
   });
 
-  testWidgets('comparing loans, renting, and back to home', (
-    tester,
-  ) async {
+  testWidgets('comparing loans, renting, and back to home', (tester) async {
     await openWego(tester);
     await tap(tester, find.text('Auto-loan'));
     expect(find.byType(CompareLoanOffersScreen), findsOneWidget);
@@ -124,12 +122,30 @@ void main() {
     expect(find.byType(TestDriveDetailsScreen), findsOneWidget);
     await goBack(tester);
 
+    // Back on the same vehicle list, not a new one on top.
     await tap(tester, find.text('EVs for you'));
     expect(find.byType(VehicleListScreen), findsOneWidget);
+    expect(find.byType(TestDriveEventsScreen), findsNothing);
+    expect(find.byType(MySavingsScreen), findsNothing);
     await goBack(tester);
-    expect(find.byType(TestDriveEventsScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('See EVs goes back to the vehicle list it came from', (
+    tester,
+  ) async {
+    await openVehicles(tester);
+    await tap(tester, find.text('TVS'));
+    await tap(tester, find.text('See your savings'));
+    await tap(tester, find.text('See EVs for your tuk-tuk'));
+
+    expect(find.byType(MySavingsScreen), findsNothing);
+    expect(find.byType(VehicleListScreen), findsOneWidget);
+    // The brand chosen before is still chosen.
+    expect(find.text('TVS King EV MAX'), findsOneWidget);
+    expect(find.text('Mahindra Treo'), findsNothing);
     await goBack(tester);
-    expect(find.byType(MySavingsScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
   });
 
   testWidgets('a chosen language is remembered after a restart', (

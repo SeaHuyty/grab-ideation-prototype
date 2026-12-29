@@ -45,8 +45,10 @@ class _SwitchSaveHeaderState extends State<SwitchSaveHeader> {
   Future<void> _openSavings(SavingsEstimate estimate) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => MySavingsScreen(
+        builder: (savingsContext) => MySavingsScreen(
           estimate: estimate,
+          // The vehicles are the screen this card is on.
+          onSeeEvs: () => Navigator.of(savingsContext).pop(),
           repository: widget.repository,
           loanRepository: widget.loanRepository,
           vehicleRepository: widget.vehicleRepository,

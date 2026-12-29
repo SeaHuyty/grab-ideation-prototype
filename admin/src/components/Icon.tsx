@@ -4,6 +4,10 @@ const paths = {
   event: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4',
   video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
   company: 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3',
+  loan: 'M3 6h18v12H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 12h.01M18 12h.01',
+  close: 'M6 6l12 12M18 6L6 18',
+  previous: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
   logOut: 'M10 4H5v16h5M9 12h11M16 8l4 4-4 4',
 }
 

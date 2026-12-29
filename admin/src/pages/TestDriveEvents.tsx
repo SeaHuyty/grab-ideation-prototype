@@ -4,6 +4,7 @@ import EmptyState from '../components/EmptyState.tsx'
 import { ImageField, LocalizedField, TextField } from '../components/Fields.tsx'
 import FormDialog from '../components/FormDialog.tsx'
 import PageHeader from '../components/PageHeader.tsx'
+import EventPreview from '../components/previews/EventPreview.tsx'
 import { errorMessage } from '../lib/api.ts'
 import { readImage, readLocalized, readText } from '../lib/form.ts'
 import {
@@ -50,7 +51,14 @@ function EventForm({ event, onSaved, onClose }: {
   }
 
   return (
-    <FormDialog title={event ? 'Edit event' : 'Add event'} onSave={save} onClose={onClose}>
+    <FormDialog
+      title={event ? 'Edit event' : 'Add event'}
+      onSave={save}
+      onClose={onClose}
+      preview={(form, language) => (
+        <EventPreview form={form} language={language} posterUrl={event?.posterUrl} />
+      )}
+    >
       <LocalizedField label="Title" name="title" defaultValue={event?.title} />
       <ImageField
         label="Banner image"

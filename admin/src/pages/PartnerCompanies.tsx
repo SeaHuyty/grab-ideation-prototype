@@ -4,6 +4,7 @@ import EmptyState from '../components/EmptyState.tsx'
 import { SelectField, TextField } from '../components/Fields.tsx'
 import FormDialog from '../components/FormDialog.tsx'
 import PageHeader from '../components/PageHeader.tsx'
+import VehiclePreview from '../components/previews/VehiclePreview.tsx'
 import { dateFormat, todayInPhnomPenh } from '../lib/dates.ts'
 import { readNumber, readText } from '../lib/form.ts'
 import {
@@ -11,6 +12,7 @@ import {
   editVehicle,
   listPartnerCompanies,
   saveCompany,
+  usdFormat,
   type PartnerCompany,
   type Vehicle,
   type VehicleInput,
@@ -24,11 +26,6 @@ const typeLabels: Record<VehicleType, string> = {
   MOTORBIKE: 'Moto',
 }
 
-const usdFormat = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  trailingZeroDisplay: 'stripIfInteger',
-})
 const numberFormat = new Intl.NumberFormat('en-US')
 
 // The largest values the API accepts.
@@ -117,7 +114,12 @@ function VehicleForm({ companyId, vehicle, onSaved, reload, onClose }: {
   }
 
   return (
-    <FormDialog title={vehicle ? 'Edit vehicle' : 'Add vehicle'} onSave={save} onClose={onClose}>
+    <FormDialog
+      title={vehicle ? 'Edit vehicle' : 'Add vehicle'}
+      onSave={save}
+      onClose={onClose}
+      preview={(form, language) => <VehiclePreview form={form} language={language} />}
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField
           label="Vehicle name"

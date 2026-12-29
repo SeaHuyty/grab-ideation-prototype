@@ -1,3 +1,5 @@
+/* The font of the driver app's test drive screens, for the preview. */
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400..700&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -7,6 +9,7 @@
 
   /* The system fonts come first, so only Khmer letters use Noto Sans Khmer. */
   --font-sans: ui-sans-serif, system-ui, 'Noto Sans Khmer', sans-serif;
+  --font-app: 'Kantumruy Pro', var(--font-sans);
 }
 
 @layer base {

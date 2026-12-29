@@ -4,6 +4,7 @@ import EmptyState from '../components/EmptyState.tsx'
 import { ImageField, LinkField, LocalizedField, TextField } from '../components/Fields.tsx'
 import FormDialog from '../components/FormDialog.tsx'
 import PageHeader from '../components/PageHeader.tsx'
+import VideoPreview from '../components/previews/VideoPreview.tsx'
 import { errorMessage } from '../lib/api.ts'
 import { readImage, readLocalized, readText } from '../lib/form.ts'
 import { deleteVideo, listVideos, saveVideo, type EvVideo } from '../lib/test-drives.ts'
@@ -44,7 +45,14 @@ function VideoForm({ video, onSaved, onClose }: {
   }
 
   return (
-    <FormDialog title={video ? 'Edit video' : 'Add video'} onSave={save} onClose={onClose}>
+    <FormDialog
+      title={video ? 'Edit video' : 'Add video'}
+      onSave={save}
+      onClose={onClose}
+      preview={(form, language) => (
+        <VideoPreview form={form} language={language} thumbnailUrl={video?.thumbnailUrl} />
+      )}
+    >
       <LocalizedField label="Title" name="title" defaultValue={video?.title} multiline />
       <LocalizedField label="Source and vehicle" name="source" defaultValue={video?.source} />
       <LinkField

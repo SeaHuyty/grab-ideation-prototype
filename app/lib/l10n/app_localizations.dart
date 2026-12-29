@@ -1295,7 +1295,7 @@ abstract class AppLocalizations {
   /// No description provided for @savingsFuelSpend.
   ///
   /// In en, this message translates to:
-  /// **'Not right? Enter your weekly fuel spend ›'**
+  /// **'Not right? Enter your daily fuel spend ›'**
   String get savingsFuelSpend;
 
   /// No description provided for @savingsSeeEvs.
@@ -1357,6 +1357,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See test drives'**
   String get switchSaveSeeTestDrives;
+
+  /// No description provided for @savingsHowLink.
+  ///
+  /// In en, this message translates to:
+  /// **'How we calculated this ›'**
+  String get savingsHowLink;
+
+  /// No description provided for @savingsHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How we calculated this'**
+  String get savingsHowTitle;
+
+  /// No description provided for @savingsHowDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'You drive about {km} km a day on Grab'**
+  String savingsHowDistance(int km);
+
+  /// No description provided for @savingsHowRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km × about {rate}'**
+  String savingsHowRate(int km, String rate);
+
+  /// No description provided for @savingsHowSaveEachDay.
+  ///
+  /// In en, this message translates to:
+  /// **'You save each day'**
+  String get savingsHowSaveEachDay;
+
+  /// No description provided for @savingsHowMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a month ({days} working days)'**
+  String savingsHowMonthly(String amount, int days);
+
+  /// No description provided for @savingsHowDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates. Your real costs may differ.'**
+  String get savingsHowDisclaimer;
+
+  /// No description provided for @savingsHowGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get savingsHowGotIt;
+
+  /// No description provided for @fuelSpendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily fuel spend'**
+  String get fuelSpendTitle;
+
+  /// No description provided for @fuelSpendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'How much do you spend on {fuel} on a usual working day?'**
+  String fuelSpendBody(String fuel);
+
+  /// No description provided for @fuelSpendLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'US dollars a day'**
+  String get fuelSpendLabel;
+
+  /// No description provided for @fuelSpendInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount from \$0.01 to \$1,000'**
+  String get fuelSpendInvalid;
+
+  /// No description provided for @fuelSpendSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get fuelSpendSave;
+
+  /// No description provided for @fuelSpendSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Try again.'**
+  String get fuelSpendSaveError;
 }
 
 class _AppLocalizationsDelegate

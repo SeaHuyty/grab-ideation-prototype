@@ -73,6 +73,21 @@ export class DriversService {
     };
   }
 
+  /**
+   * Saves what the driver says they spend on fuel a day, and returns the
+   * savings estimate worked out with it.
+   */
+  async setFuelSpend(driver: Driver, fuelSpendPerDay: number) {
+    if (driver.fuelType === FuelType.ELECTRIC) {
+      throw new ConflictException('You already drive an EV');
+    }
+    const updated = await this.prisma.driver.update({
+      where: { id: driver.id },
+      data: { fuelSpendPerDay },
+    });
+    return this.savingsEstimate(updated);
+  }
+
   async setOnline(driver: Driver, isOnline: boolean) {
     const updated = await this.prisma.driver.update({
       where: { id: driver.id },

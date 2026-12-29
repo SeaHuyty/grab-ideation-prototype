@@ -84,7 +84,6 @@ void main() {
       expect(estimate.dailySaving, 4.5);
     });
 
-
     test('fails on an error status, such as an EV driver', () async {
       final backend = _backend({'GET /drivers/me/savings-estimate': (403, {})});
       final repository = ApiSwitchSaveRepository(api: _api(backend.client));
@@ -93,6 +92,33 @@ void main() {
         repository.fetchSavingsEstimate(),
         throwsA(isA<http.ClientException>()),
       );
+    });
+  });
+
+  group('ApiSwitchSaveRepository.updateFuelSpend', () {
+    test('sends the daily amount and reads the new estimate', () async {
+      final backend = _backend({
+        'PATCH /drivers/me/fuel-spend': (
+          200,
+          {
+            'vehicleType': 'tukTuk',
+            'fuelType': 'petrol',
+            'kmPerDay': 90,
+            'earnedPerDay': 22,
+            'fuelPerDay': 7.5,
+            'chargingPerDay': 1.5,
+          },
+        ),
+      });
+      final repository = ApiSwitchSaveRepository(api: _api(backend.client));
+
+      final estimate = await repository.updateFuelSpend(7.5);
+
+      final request = backend.requests.single;
+      expect(jsonDecode(request.body), {'fuelSpendPerDay': 7.5});
+      expect(request.headers['X-Driver-Id'], _driverId);
+      expect(estimate.fuelPerDay, 7.5);
+      expect(estimate.dailySaving, 6);
     });
   });
 

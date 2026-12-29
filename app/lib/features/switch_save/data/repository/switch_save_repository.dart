@@ -7,6 +7,10 @@ abstract interface class SwitchSaveRepository {
   Future<GrabAccountInfo> fetchGrabAccountInfo();
 
   Future<SavingsEstimate> fetchSavingsEstimate();
+
+  /// Saves what the driver spends on fuel a day, in US dollars, and returns
+  /// the estimate worked out with it.
+  Future<SavingsEstimate> updateFuelSpend(double fuelSpendPerDay);
 }
 
 class MockSwitchSaveRepository implements SwitchSaveRepository {
@@ -36,5 +40,12 @@ class MockSwitchSaveRepository implements SwitchSaveRepository {
       fuelPerDay: _account.fuelSpendPerDay,
       chargingPerDay: 1.5,
     );
+  }
+
+  /// Sample data isn't saved, so the next load shows the default again.
+  @override
+  Future<SavingsEstimate> updateFuelSpend(double fuelSpendPerDay) async {
+    final estimate = await fetchSavingsEstimate();
+    return estimate.copyWith(fuelPerDay: fuelSpendPerDay);
   }
 }

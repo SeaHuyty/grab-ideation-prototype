@@ -134,6 +134,43 @@ describe('Drivers (e2e)', () => {
     });
   });
 
+  describe('PATCH fuel-spend', () => {
+    const setFuelSpend = (body: object) =>
+      request(app.getHttpServer())
+        .patch('/drivers/me/fuel-spend')
+        .set('X-Driver-Id', driverId)
+        .send(body);
+
+    it('saves the amount and returns the new estimate', async () => {
+      const { body } = await setFuelSpend({ fuelSpendPerDay: 7.5 }).expect(200);
+
+      expect(body.data).toEqual({
+        vehicleType: 'tukTuk',
+        fuelType: 'petrol',
+        kmPerDay: 90,
+        earnedPerDay: 22,
+        fuelPerDay: 7.5,
+        chargingPerDay: 1.5,
+      });
+      expect(rows[0].fuelSpendPerDay).toBe(7.5);
+      const estimate = await get('savings-estimate').expect(200);
+      expect(estimate.body.data.fuelPerDay).toBe(7.5);
+    });
+
+    it('rejects an amount that is not a positive number of dollars', async () => {
+      for (const fuelSpendPerDay of [0, -3, 1001, 6.555, '6']) {
+        await setFuelSpend({ fuelSpendPerDay }).expect(400);
+      }
+      await setFuelSpend({}).expect(400);
+      expect(rows[0].fuelSpendPerDay.toString()).toBe('6.00');
+    });
+
+    it('is a conflict for a driver who already has an EV', async () => {
+      rows[0].fuelType = FuelType.ELECTRIC;
+      await setFuelSpend({ fuelSpendPerDay: 5 }).expect(409);
+    });
+  });
+
   describe('PATCH status', () => {
     const setStatus = (body: object) =>
       request(app.getHttpServer())

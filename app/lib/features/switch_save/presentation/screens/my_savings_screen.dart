@@ -15,56 +15,73 @@ import 'package:grab_driver/shared/ui/primary_button.dart';
 import 'package:grab_driver/shared/ui/simple_app_bar.dart';
 
 import '../../data/models/savings_estimate.dart';
+import '../../data/repository/switch_save_repository.dart';
+import '../widgets/fuel_spend_sheet.dart';
+import '../widgets/savings_calculation_sheet.dart';
 
 /// Shows how much more the driver keeps each day with an EV.
-class MySavingsScreen extends StatelessWidget {
+class MySavingsScreen extends StatefulWidget {
   const MySavingsScreen({
     super.key,
     required this.estimate,
+    required this.repository,
     required this.loanRepository,
     required this.vehicleRepository,
     required this.testDriveRepository,
   });
 
   final SavingsEstimate estimate;
+
+  /// Saves the driver's corrected fuel spend.
+  final SwitchSaveRepository repository;
   final LoanRepository loanRepository;
   final VehicleRepository vehicleRepository;
   final TestDriveRepository testDriveRepository;
 
-  void _openVehicles(BuildContext context) {
+  @override
+  State<MySavingsScreen> createState() => _MySavingsScreenState();
+}
+
+class _MySavingsScreenState extends State<MySavingsScreen> {
+  /// Replaced when the driver corrects their fuel spend.
+  late SavingsEstimate _estimate = widget.estimate;
+
+  void _openVehicles() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => VehicleListLoader(
-          repository: vehicleRepository,
-          loanRepository: loanRepository,
-          initialType: estimate.vehicleType,
+          repository: widget.vehicleRepository,
+          loanRepository: widget.loanRepository,
+          initialType: _estimate.vehicleType,
         ),
       ),
     );
   }
 
-  void _openTestDrives(BuildContext context) {
+  void _openTestDrives() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (context) => TestDriveEventsScreen(
-          repository: testDriveRepository,
-          onOpenEvsForYou: () => _openVehicles(context),
+        builder: (_) => TestDriveEventsScreen(
+          repository: widget.testDriveRepository,
+          onOpenEvsForYou: _openVehicles,
         ),
       ),
     );
   }
 
-  void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonComingSoon)),
-      );
+  Future<void> _editFuelSpend() async {
+    final estimate = await showFuelSpendSheet(
+      context,
+      estimate: _estimate,
+      repository: widget.repository,
+    );
+    if (estimate != null && mounted) setState(() => _estimate = estimate);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final estimate = _estimate;
     final vehicle = l10n.vehicleTypeName(estimate.vehicleType.name);
     String cost(double amount) => l10n.savingsCost(formatUsd(amount));
 
@@ -108,7 +125,10 @@ class MySavingsScreen extends StatelessWidget {
                         formatUsd(estimate.monthlySaving.roundToDouble()),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    LinkText(
+                      label: l10n.savingsHowLink,
+                      onTap: () => showSavingsCalculation(context, estimate),
+                    ),
                     InfoRowsCard(
                       title: l10n.savingsNowPetrol(
                         l10n.fuelTypeName(estimate.fuelType.name),
@@ -157,11 +177,11 @@ class MySavingsScreen extends StatelessWidget {
                     const SizedBox(height: 6),
                     LinkText(
                       label: l10n.savingsTestDrive,
-                      onTap: () => _openTestDrives(context),
+                      onTap: _openTestDrives,
                     ),
                     LinkText(
                       label: l10n.savingsFuelSpend,
-                      onTap: () => _showComingSoon(context),
+                      onTap: _editFuelSpend,
                     ),
                   ],
                 ),
@@ -171,7 +191,7 @@ class MySavingsScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
               child: PrimaryButton(
                 label: l10n.savingsSeeEvs(vehicle),
-                onPressed: () => _openVehicles(context),
+                onPressed: _openVehicles,
               ),
             ),
           ],

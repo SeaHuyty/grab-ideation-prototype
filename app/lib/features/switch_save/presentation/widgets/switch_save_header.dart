@@ -39,20 +39,27 @@ class SwitchSaveHeader extends StatefulWidget {
 }
 
 class _SwitchSaveHeaderState extends State<SwitchSaveHeader> {
-  late final Future<SavingsEstimate> _estimate = widget.repository
+  late Future<SavingsEstimate> _estimate = widget.repository
       .fetchSavingsEstimate();
 
-  void _openSavings(SavingsEstimate estimate) {
-    Navigator.of(context).push(
+  Future<void> _openSavings(SavingsEstimate estimate) async {
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => MySavingsScreen(
           estimate: estimate,
+          repository: widget.repository,
           loanRepository: widget.loanRepository,
           vehicleRepository: widget.vehicleRepository,
           testDriveRepository: widget.testDriveRepository,
         ),
       ),
     );
+    // The driver may have corrected their fuel spend there.
+    if (mounted) {
+      setState(() {
+        _estimate = widget.repository.fetchSavingsEstimate();
+      });
+    }
   }
 
   void _openTestDrives() {

@@ -37,6 +37,7 @@ class HomeLoader extends StatelessWidget {
       errorText: (l10n) => l10n.homeLoadError,
       builder: (context, summary) => HomeScreen(
         summary: summary,
+        homeRepository: repository,
         switchSaveRepository: switchSaveRepository,
         loanRepository: loanRepository,
         vehicleRepository: vehicleRepository,

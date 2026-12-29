@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:grab_driver/core/locale/locale_controller.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
-import 'package:grab_driver/features/switch_save/presentation/screens/grab_consent_loader.dart';
+import 'package:grab_driver/features/switch_save/presentation/widgets/switch_save_header.dart';
 import 'package:grab_driver/features/test_drive/data/repository/test_drive_repository.dart';
 import 'package:grab_driver/features/vehicles/data/repository/vehicle_repository.dart';
+import 'package:grab_driver/features/vehicles/presentation/screens/vehicle_list_loader.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/ui/app_colors.dart';
 import 'package:grab_driver/shared/ui/circle_icon_button.dart';
@@ -16,6 +17,7 @@ import 'package:grab_driver/shared/ui/rating_badge.dart';
 import 'package:grab_driver/shared/ui/status_banner.dart';
 
 import '../../data/models/driver_home_summary.dart';
+import '../../data/repository/home_repository.dart';
 import '../widgets/map_background.dart';
 import '../widgets/switch_and_save_card.dart';
 
@@ -25,6 +27,7 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.summary,
+    required this.homeRepository,
     required this.switchSaveRepository,
     required this.loanRepository,
     required this.vehicleRepository,
@@ -33,6 +36,9 @@ class HomeScreen extends StatefulWidget {
   });
 
   final DriverHomeSummary summary;
+
+  /// Saves the online status.
+  final HomeRepository homeRepository;
 
   /// Passed on to the Switch & Save screens and the ones after them.
   final SwitchSaveRepository switchSaveRepository;
@@ -50,6 +56,24 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late bool _isOnline = widget.summary.isOnline;
 
+  /// Shows the new status at once, and goes back to the old one if the
+  /// backend can't save it.
+  Future<void> _toggleOnline() async {
+    final isOnline = !_isOnline;
+    setState(() => _isOnline = isOnline);
+    try {
+      await widget.homeRepository.setOnline(isOnline);
+    } on Exception {
+      if (!mounted) return;
+      setState(() => _isOnline = !isOnline);
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).homeStatusError)),
+        );
+    }
+  }
+
   void _showComingSoon() {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -61,11 +85,18 @@ class _HomeScreenState extends State<HomeScreen> {
   void _openSwitchAndSave() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => GrabConsentLoader(
-          repository: widget.switchSaveRepository,
+        // Opens on EVs of the type the driver uses now.
+        builder: (_) => VehicleListLoader(
+          repository: widget.vehicleRepository,
           loanRepository: widget.loanRepository,
-          vehicleRepository: widget.vehicleRepository,
-          testDriveRepository: widget.testDriveRepository,
+          initialType: widget.summary.vehicleType,
+          header: SwitchSaveHeader(
+            vehicleType: widget.summary.vehicleType,
+            repository: widget.switchSaveRepository,
+            loanRepository: widget.loanRepository,
+            vehicleRepository: widget.vehicleRepository,
+            testDriveRepository: widget.testDriveRepository,
+          ),
         ),
       ),
     );
@@ -135,8 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             label: _isOnline
                                 ? l10n.homeGoOffline
                                 : l10n.homeGoOnline,
-                            onPressed: () =>
-                                setState(() => _isOnline = !_isOnline),
+                            onPressed: _toggleOnline,
                           ),
                         ),
                         Align(
@@ -160,7 +190,8 @@ class _HomeScreenState extends State<HomeScreen> {
           _BottomPanel(
             isOnline: _isOnline,
             onAction: _showComingSoon,
-            onGetStarted: _openSwitchAndSave,
+            // A driver who already has an EV has nothing to switch.
+            onGetStarted: widget.summary.drivesEv ? null : _openSwitchAndSave,
           ),
         ],
       ),
@@ -177,7 +208,8 @@ class _BottomPanel extends StatelessWidget {
 
   final bool isOnline;
   final VoidCallback onAction;
-  final VoidCallback onGetStarted;
+  /// Null hides the Switch & Save card.
+  final VoidCallback? onGetStarted;
 
   @override
   Widget build(BuildContext context) {
@@ -238,7 +270,8 @@ class _BottomPanel extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            SwitchAndSaveCard(onGetStarted: onGetStarted),
+            if (onGetStarted case final onGetStarted?)
+              SwitchAndSaveCard(onGetStarted: onGetStarted),
           ],
         ),
       ),

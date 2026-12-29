@@ -20,6 +20,7 @@ class VehicleListScreen extends StatefulWidget {
     required this.loanRepository,
     required this.vehicles,
     this.initialType = VehicleType.tukTuk,
+    this.header,
   });
 
   /// Passed on to the vehicle details.
@@ -30,6 +31,9 @@ class VehicleListScreen extends StatefulWidget {
   final List<VehicleDetails> vehicles;
 
   final VehicleType initialType;
+
+  /// Shown above "Choose a vehicle", such as the Switch & Save cards.
+  final Widget? header;
 
   @override
   State<VehicleListScreen> createState() => _VehicleListScreenState();
@@ -92,6 +96,10 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (widget.header case final header?) ...[
+                header,
+                const SizedBox(height: 24),
+              ],
               Text(
                 l10n.vehicleListHeadline,
                 style: const TextStyle(

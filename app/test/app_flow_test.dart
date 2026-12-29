@@ -34,7 +34,7 @@ void main() {
   Future<void> goBack(WidgetTester tester) =>
       tap(tester, find.byTooltip('Back').last);
 
-  Future<void> openSavings(WidgetTester tester) async {
+  Future<void> openVehicles(WidgetTester tester) async {
     tester.view.physicalSize = const Size(375, 812);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -47,15 +47,17 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, find.text('Get started'));
-    await tap(tester, find.text('I allow Switch & Save to use my Grab info'));
-    await tap(tester, find.text('Allow'));
+    expect(find.byType(VehicleListScreen), findsOneWidget);
+  }
+
+  Future<void> openSavings(WidgetTester tester) async {
+    await openVehicles(tester);
+    await tap(tester, find.text('See your savings'));
     expect(find.byType(MySavingsScreen), findsOneWidget);
   }
 
   Future<void> openWego(WidgetTester tester) async {
-    await openSavings(tester);
-    await tap(tester, find.text('See EVs for your tuk-tuk'));
-    expect(find.byType(VehicleListScreen), findsOneWidget);
+    await openVehicles(tester);
     await tap(tester, find.text('WEGO').last);
     expect(find.byType(VehicleDetailsScreen), findsOneWidget);
   }
@@ -77,7 +79,7 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
   });
 
-  testWidgets('comparing loans, renting, and back to the savings', (
+  testWidgets('comparing loans, renting, and back to home', (
     tester,
   ) async {
     await openWego(tester);
@@ -93,7 +95,24 @@ void main() {
     await goBack(tester);
     expect(find.byType(VehicleListScreen), findsOneWidget);
     await goBack(tester);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('the vehicle list cards open the savings and test drives', (
+    tester,
+  ) async {
+    await openVehicles(tester);
+    expect(find.text(r'$4.50'), findsOneWidget);
+
+    await tap(tester, find.text('See test drives'));
+    expect(find.byType(TestDriveEventsScreen), findsOneWidget);
+    await tap(tester, find.text('EVs for you'));
+    expect(find.byType(VehicleListScreen), findsOneWidget);
+
+    await tap(tester, find.text('See your savings'));
     expect(find.byType(MySavingsScreen), findsOneWidget);
+    await goBack(tester);
+    expect(find.byType(VehicleListScreen), findsOneWidget);
   });
 
   testWidgets('test drives lead to the EVs and back', (tester) async {

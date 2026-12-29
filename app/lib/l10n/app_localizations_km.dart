@@ -653,73 +653,6 @@ class AppLocalizationsKm extends AppLocalizations {
   String get homeLoadError => 'មិនអាចផ្ទុកទំព័រដើមបានទេ';
 
   @override
-  String get consentTitle => 'ប្តូរ & សន្សំ';
-
-  @override
-  String get consentHeadline => 'ចូលជាមួយ Grab';
-
-  @override
-  String get consentSubtitle =>
-      'អនុញ្ញាតឲ្យ ប្តូរ & សន្សំ ប្រើព័ត៌មាន Grab របស់អ្នក';
-
-  @override
-  String get consentFromAccount => 'ពីគណនី Grab របស់អ្នក';
-
-  @override
-  String get consentFromGrab => 'ពី Grab';
-
-  @override
-  String get consentName => 'ឈ្មោះ';
-
-  @override
-  String get consentVehicle => 'យានយន្ត';
-
-  @override
-  String consentVehicleValue(String model, String vehicle) {
-    return '$model · $vehicleសាំង';
-  }
-
-  @override
-  String get consentDistance => 'ចម្ងាយធ្វើដំណើរ';
-
-  @override
-  String consentKmPerDay(int km) {
-    return '$km គ.ម / ថ្ងៃ';
-  }
-
-  @override
-  String get consentFuelSpend => 'ចំណាយសាំង (ប៉ាន់ស្មាន)';
-
-  @override
-  String get consentAvgEarnings => 'ចំណូលជាមធ្យម';
-
-  @override
-  String consentPerDay(String amount) {
-    return '$amount / ថ្ងៃ';
-  }
-
-  @override
-  String get consentNoticeEyebrow => 'យើងប្រើព័ត៌មាននេះដើម្បី';
-
-  @override
-  String get consentNoticeTitle => 'គណនាប្រាក់សន្សំរបស់អ្នក';
-
-  @override
-  String consentNoticeBody(String vehicle) {
-    return 'បង្ហាញ EV និងកម្ចីសម្រាប់$vehicleរបស់អ្នក';
-  }
-
-  @override
-  String get consentCheckbox =>
-      'ខ្ញុំអនុញ្ញាតឲ្យ ប្តូរ & សន្សំ ប្រើព័ត៌មាន Grab របស់ខ្ញុំ';
-
-  @override
-  String get consentAllow => 'អនុញ្ញាត';
-
-  @override
-  String get consentLoadError => 'មិនអាចផ្ទុកព័ត៌មាន Grab របស់អ្នកបានទេ';
-
-  @override
   String get savingsTitle => 'ប្រាក់សន្សំរបស់ខ្ញុំ';
 
   @override
@@ -744,8 +677,8 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
-  String savingsNowPetrol(String vehicle) {
-    return 'ឥឡូវ · $vehicleសាំង';
+  String savingsNowPetrol(String fuel, String vehicle) {
+    return 'ឥឡូវ · $vehicle$fuel';
   }
 
   @override
@@ -757,7 +690,16 @@ class AppLocalizationsKm extends AppLocalizations {
   String get savingsEarned => 'ចំណូល';
 
   @override
-  String get savingsPetrol => 'សាំង';
+  String savingsPetrol(String fuel) {
+    String _temp0 = intl.Intl.selectLogic(fuel, {
+      'petrol': 'សាំង',
+      'diesel': 'ម៉ាស៊ូត',
+      'lpg': 'ហ្គាស',
+      'electric': 'សាកថ្ម',
+      'other': 'ប្រេង',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get savingsCharging => 'សាកថ្ម';
@@ -784,4 +726,38 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get savingsLoadError => 'មិនអាចផ្ទុកប្រាក់សន្សំរបស់អ្នកបានទេ';
+
+  @override
+  String fuelTypeName(String fuel) {
+    String _temp0 = intl.Intl.selectLogic(fuel, {
+      'petrol': 'សាំង',
+      'diesel': 'ម៉ាស៊ូត',
+      'lpg': 'ហ្គាស',
+      'electric': 'អគ្គិសនី',
+      'other': 'សាំង',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get homeStatusError =>
+      'មិនអាចប្តូរស្ថានភាពរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get switchSaveYouCouldSave => 'អ្នកអាចសន្សំបាន';
+
+  @override
+  String get switchSaveEveryDay => 'រាល់ថ្ងៃ';
+
+  @override
+  String get switchSaveSeeSavings => 'មើលប្រាក់សន្សំ';
+
+  @override
+  String get switchSaveNotSure => 'មិនទាន់ប្រាកដ?';
+
+  @override
+  String get switchSaveTryOne => 'សាកបើកសិន';
+
+  @override
+  String get switchSaveSeeTestDrives => 'មើលការសាកបើក';
 }

@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/core/locale/locale_controller.dart';
 import 'package:grab_driver/features/home/presentation/screens/home_screen.dart';
-import 'package:grab_driver/features/switch_save/presentation/screens/grab_consent_screen.dart';
+import 'package:grab_driver/features/home/data/models/driver_home_summary.dart';
+import 'package:grab_driver/features/home/data/repository/home_repository.dart';
+import 'package:grab_driver/features/loans/data/models/vehicle.dart';
+import 'package:grab_driver/features/switch_save/data/models/fuel_type.dart';
+import 'package:grab_driver/features/switch_save/presentation/widgets/switch_save_header.dart';
+import 'package:grab_driver/features/vehicles/presentation/screens/vehicle_list_screen.dart';
 import 'package:grab_driver/features/test_drive/data/repository/mock_test_drive_repository.dart';
 import 'package:grab_driver/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,11 +15,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 // Stands in for the network map so tests run offline.
 const _map = ColoredBox(color: Colors.grey);
 
-Widget _app() => MyApp(
-  localeController: LocaleController(),
-  testDriveRepository: const MockTestDriveRepository(),
-  map: _map,
-);
+Widget _app({HomeRepository homeRepository = const MockHomeRepository()}) =>
+    MyApp(
+      localeController: LocaleController(),
+      testDriveRepository: const MockTestDriveRepository(),
+      homeRepository: homeRepository,
+      map: _map,
+    );
+
+/// A driver with the given vehicle, to check what home opens.
+class _DriverRepository extends MockHomeRepository {
+  const _DriverRepository(this.vehicleType, this.fuelType);
+
+  final VehicleType vehicleType;
+  final FuelType fuelType;
+
+  @override
+  Future<DriverHomeSummary> fetchHomeSummary() async => DriverHomeSummary(
+    rating: 4.85,
+    vehicleType: vehicleType,
+    fuelType: fuelType,
+  );
+}
 
 void _setPhoneSize(WidgetTester tester, Size size) {
   tester.view.physicalSize = size;
@@ -94,13 +116,56 @@ void main() {
     expect(find.text('Go Offline'), findsOneWidget);
   });
 
-  testWidgets('Get started opens Switch & Save', (tester) async {
+  testWidgets('Get started opens the EVs with the savings cards', (
+    tester,
+  ) async {
     await _openApp(tester);
 
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(GrabConsentScreen), findsOneWidget);
+    expect(find.byType(VehicleListScreen), findsOneWidget);
+    expect(find.byType(SwitchSaveHeader), findsOneWidget);
+    expect(find.text('Electric tuk-tuk'), findsOneWidget);
+  });
+
+  testWidgets('opens on the type of vehicle the driver has', (tester) async {
+    _setPhoneSize(tester, const Size(375, 812));
+    await tester.pumpWidget(
+      _app(
+        homeRepository: const _DriverRepository(
+          VehicleType.car,
+          FuelType.petrol,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+
+    final list = tester.widget<VehicleListScreen>(
+      find.byType(VehicleListScreen),
+    );
+    expect(list.initialType, VehicleType.car);
+  });
+
+  testWidgets('hides Switch & Save from a driver who has an EV', (
+    tester,
+  ) async {
+    _setPhoneSize(tester, const Size(375, 812));
+    await tester.pumpWidget(
+      _app(
+        homeRepository: const _DriverRepository(
+          VehicleType.tukTuk,
+          FuelType.electric,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Get started'), findsNothing);
+    expect(find.text('Go Online'), findsOneWidget);
   });
 
   testWidgets('quick actions say they are coming soon', (tester) async {

@@ -1208,120 +1208,6 @@ abstract class AppLocalizations {
   /// **'Could not load your home screen'**
   String get homeLoadError;
 
-  /// No description provided for @consentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch & Save'**
-  String get consentTitle;
-
-  /// No description provided for @consentHeadline.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with Grab'**
-  String get consentHeadline;
-
-  /// No description provided for @consentSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow Switch & Save to use your Grab info'**
-  String get consentSubtitle;
-
-  /// No description provided for @consentFromAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'From your Grab account'**
-  String get consentFromAccount;
-
-  /// No description provided for @consentFromGrab.
-  ///
-  /// In en, this message translates to:
-  /// **'From Grab'**
-  String get consentFromGrab;
-
-  /// No description provided for @consentName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get consentName;
-
-  /// No description provided for @consentVehicle.
-  ///
-  /// In en, this message translates to:
-  /// **'Vehicle'**
-  String get consentVehicle;
-
-  /// No description provided for @consentVehicleValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{model} · petrol {vehicle}'**
-  String consentVehicleValue(String model, String vehicle);
-
-  /// No description provided for @consentDistance.
-  ///
-  /// In en, this message translates to:
-  /// **'Distance on trips'**
-  String get consentDistance;
-
-  /// No description provided for @consentKmPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'{km} km / day'**
-  String consentKmPerDay(int km);
-
-  /// No description provided for @consentFuelSpend.
-  ///
-  /// In en, this message translates to:
-  /// **'Fuel spend (estimate)'**
-  String get consentFuelSpend;
-
-  /// No description provided for @consentAvgEarnings.
-  ///
-  /// In en, this message translates to:
-  /// **'Avg. earnings'**
-  String get consentAvgEarnings;
-
-  /// No description provided for @consentPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} / day'**
-  String consentPerDay(String amount);
-
-  /// No description provided for @consentNoticeEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'We use this to'**
-  String get consentNoticeEyebrow;
-
-  /// No description provided for @consentNoticeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Work out your savings'**
-  String get consentNoticeTitle;
-
-  /// No description provided for @consentNoticeBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Show EVs and loans for your {vehicle}'**
-  String consentNoticeBody(String vehicle);
-
-  /// No description provided for @consentCheckbox.
-  ///
-  /// In en, this message translates to:
-  /// **'I allow Switch & Save to use my Grab info'**
-  String get consentCheckbox;
-
-  /// No description provided for @consentAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow'**
-  String get consentAllow;
-
-  /// No description provided for @consentLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load your Grab info'**
-  String get consentLoadError;
-
   /// No description provided for @savingsTitle.
   ///
   /// In en, this message translates to:
@@ -1361,8 +1247,8 @@ abstract class AppLocalizations {
   /// No description provided for @savingsNowPetrol.
   ///
   /// In en, this message translates to:
-  /// **'Now · petrol {vehicle}'**
-  String savingsNowPetrol(String vehicle);
+  /// **'Now · {fuel} {vehicle}'**
+  String savingsNowPetrol(String fuel, String vehicle);
 
   /// No description provided for @savingsWithEv.
   ///
@@ -1379,8 +1265,8 @@ abstract class AppLocalizations {
   /// No description provided for @savingsPetrol.
   ///
   /// In en, this message translates to:
-  /// **'Petrol'**
-  String get savingsPetrol;
+  /// **'{fuel, select, petrol{Petrol} diesel{Diesel} lpg{LPG} electric{Charging} other{Fuel}}'**
+  String savingsPetrol(String fuel);
 
   /// No description provided for @savingsCharging.
   ///
@@ -1423,6 +1309,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load your savings'**
   String get savingsLoadError;
+
+  /// No description provided for @fuelTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{fuel, select, petrol{petrol} diesel{diesel} lpg{LPG} electric{electric} other{petrol}}'**
+  String fuelTypeName(String fuel);
+
+  /// No description provided for @homeStatusError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change your status. Try again.'**
+  String get homeStatusError;
+
+  /// No description provided for @switchSaveYouCouldSave.
+  ///
+  /// In en, this message translates to:
+  /// **'You could save'**
+  String get switchSaveYouCouldSave;
+
+  /// No description provided for @switchSaveEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get switchSaveEveryDay;
+
+  /// No description provided for @switchSaveSeeSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'See your savings'**
+  String get switchSaveSeeSavings;
+
+  /// No description provided for @switchSaveNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure yet?'**
+  String get switchSaveNotSure;
+
+  /// No description provided for @switchSaveTryOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Try one first'**
+  String get switchSaveTryOne;
+
+  /// No description provided for @switchSaveSeeTestDrives.
+  ///
+  /// In en, this message translates to:
+  /// **'See test drives'**
+  String get switchSaveSeeTestDrives;
 }
 
 class _AppLocalizationsDelegate

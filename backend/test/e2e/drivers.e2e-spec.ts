@@ -31,7 +31,6 @@ const seededDriver = (): Driver =>
     kmPerDay: 90,
     fuelSpendPerDay: decimal('6.00'),
     earningsPerDay: decimal('22.00'),
-    switchSaveConsentAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),
   }) as unknown as Driver;
@@ -58,10 +57,6 @@ describe('Drivers (e2e)', () => {
     const req = request(app.getHttpServer()).get(`/drivers/me/${path}`);
     return id === null ? req : req.set('X-Driver-Id', id);
   };
-  const consent = () =>
-    request(app.getHttpServer())
-      .post('/drivers/me/consents/switch-save')
-      .set('X-Driver-Id', driverId);
 
   beforeEach(async () => {
     rows = [seededDriver()];
@@ -81,7 +76,12 @@ describe('Drivers (e2e)', () => {
     expect(body).toEqual({
       success: true,
       message: 'Home retrieved successfully',
-      data: { rating: 4.85, isOnline: false },
+      data: {
+        rating: 4.85,
+        isOnline: false,
+        vehicleType: 'tukTuk',
+        fuelType: 'petrol',
+      },
     });
   });
 
@@ -114,16 +114,7 @@ describe('Drivers (e2e)', () => {
   });
 
   describe('savings estimate', () => {
-    it('is refused until the driver consents', async () => {
-      const { body } = await get('savings-estimate').expect(403);
-      expect(body.message).toBe(
-        'Allow Switch & Save to use your Grab info first',
-      );
-    });
-
-    it('is returned after consent', async () => {
-      await consent().expect(200);
-
+    it('is returned without a separate consent', async () => {
       const { body } = await get('savings-estimate').expect(200);
       expect(body.data).toEqual({
         vehicleType: 'tukTuk',
@@ -137,19 +128,10 @@ describe('Drivers (e2e)', () => {
 
     it('is a conflict for a driver who already has an EV', async () => {
       rows[0].fuelType = FuelType.ELECTRIC;
-      await consent().expect(200);
 
       const { body } = await get('savings-estimate').expect(409);
       expect(body.message).toBe('You already drive an EV');
     });
-  });
-
-  it('keeps the first consent time when consenting again', async () => {
-    const first = await consent().expect(200);
-    const second = await consent().expect(200);
-
-    expect(first.body.data.consentedAt).toEqual(expect.any(String));
-    expect(second.body.data.consentedAt).toBe(first.body.data.consentedAt);
   });
 
   describe('PATCH status', () => {

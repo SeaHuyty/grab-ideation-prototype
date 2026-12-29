@@ -1,8 +1,4 @@
-import {
-  ConflictException,
-  ForbiddenException,
-  Injectable,
-} from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/database/prisma.service.js';
 import {
   type Driver,
@@ -41,6 +37,8 @@ export class DriversService {
     return {
       rating: Number(driver.rating.toString()),
       isOnline: driver.isOnline,
+      vehicleType: vehicleTypeNames[driver.vehicleType],
+      fuelType: fuelTypeNames[driver.fuelType],
     };
   }
 
@@ -57,25 +55,9 @@ export class DriversService {
     };
   }
 
-  /** Records consent once; asking again keeps the first time. */
-  async consentToSwitchSave(driver: Driver) {
-    if (driver.switchSaveConsentAt) {
-      return { consentedAt: driver.switchSaveConsentAt };
-    }
-    const updated = await this.prisma.driver.update({
-      where: { id: driver.id },
-      data: { switchSaveConsentAt: new Date() },
-      select: { switchSaveConsentAt: true },
-    });
-    return { consentedAt: updated.switchSaveConsentAt };
-  }
-
+  // The driver's Grab data is used without a separate consent: Grab's own
+  // terms cover sharing it with Switch & Save.
   savingsEstimate(driver: Driver) {
-    if (!driver.switchSaveConsentAt) {
-      throw new ForbiddenException(
-        'Allow Switch & Save to use your Grab info first',
-      );
-    }
     if (driver.fuelType === FuelType.ELECTRIC) {
       throw new ConflictException('You already drive an EV');
     }

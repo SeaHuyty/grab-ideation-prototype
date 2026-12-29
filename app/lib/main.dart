@@ -3,10 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'core/locale/locale_controller.dart';
+import 'features/home/data/repository/api_home_repository.dart';
 import 'features/home/data/repository/home_repository.dart';
 import 'features/home/presentation/screens/home_loader.dart';
 import 'features/home/presentation/widgets/map_background.dart';
 import 'features/loans/data/repository/mock_loan_repository.dart';
+import 'features/switch_save/data/repository/api_switch_save_repository.dart';
 import 'features/switch_save/data/repository/switch_save_repository.dart';
 import 'features/test_drive/data/repository/api_test_drive_repository.dart';
 import 'features/test_drive/data/repository/test_drive_repository.dart';
@@ -18,12 +20,16 @@ Future<void> main() async {
   final localeController = LocaleController();
   await localeController.load();
   final testDriveRepository = ApiTestDriveRepository();
+  final homeRepository = ApiHomeRepository();
+  final switchSaveRepository = ApiSwitchSaveRepository();
   runApp(
     DevicePreview(
       enabled: kIsWeb && !kReleaseMode,
       builder: (context) => MyApp(
         localeController: localeController,
         testDriveRepository: testDriveRepository,
+        homeRepository: homeRepository,
+        switchSaveRepository: switchSaveRepository,
       ),
     ),
   );
@@ -34,11 +40,17 @@ class MyApp extends StatelessWidget {
     super.key,
     required this.localeController,
     required this.testDriveRepository,
+    this.homeRepository = const MockHomeRepository(),
+    this.switchSaveRepository = const MockSwitchSaveRepository(),
     this.map = const MapBackground(),
   });
 
   final LocaleController localeController;
   final TestDriveRepository testDriveRepository;
+
+  /// The app passes the backend versions; tests keep the sample data.
+  final HomeRepository homeRepository;
+  final SwitchSaveRepository switchSaveRepository;
 
   /// The home screen's map. Tests replace it so they need no network.
   final Widget map;
@@ -66,8 +78,8 @@ class MyApp extends StatelessWidget {
             colorScheme: .fromSeed(seedColor: Colors.deepPurple),
           ),
           home: HomeLoader(
-            repository: const MockHomeRepository(),
-            switchSaveRepository: const MockSwitchSaveRepository(),
+            repository: homeRepository,
+            switchSaveRepository: switchSaveRepository,
             loanRepository: const MockLoanRepository(),
             vehicleRepository: const MockVehicleRepository(),
             testDriveRepository: testDriveRepository,

@@ -15,11 +15,15 @@ class VehicleListLoader extends StatefulWidget {
     required this.repository,
     required this.loanRepository,
     this.initialType = VehicleType.tukTuk,
+    this.header,
   });
 
   final VehicleRepository repository;
   final LoanRepository loanRepository;
   final VehicleType initialType;
+
+  /// Passed on to [VehicleListScreen.header].
+  final Widget? header;
 
   @override
   State<VehicleListLoader> createState() => _VehicleListLoaderState();
@@ -76,6 +80,7 @@ class _VehicleListLoaderState extends State<VehicleListLoader> {
           loanRepository: widget.loanRepository,
           vehicles: vehicles,
           initialType: widget.initialType,
+          header: widget.header,
         );
       },
     );

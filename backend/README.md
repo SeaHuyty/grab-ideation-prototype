@@ -596,10 +596,9 @@ The Grab Driver app already signs drivers in, so these routes have no login of t
 
 | Method | Path | Returns |
 | --- | --- | --- |
-| GET | `/drivers/me/home` | `rating`, `isOnline` |
+| GET | `/drivers/me/home` | `rating`, `isOnline`, `vehicleType`, `fuelType` |
 | GET | `/drivers/me/grab-info` | `name`, `khmerName`, `vehicleModel`, `vehicleType`, `fuelType`, `kmPerDay`, `fuelSpendPerDay`, `earningsPerDay` |
-| POST | `/drivers/me/consents/switch-save` | `consentedAt` (the first consent is kept) |
-| GET | `/drivers/me/savings-estimate` | `vehicleType`, `fuelType`, `kmPerDay`, `earnedPerDay`, `fuelPerDay`, `chargingPerDay`. 403 before consent, 409 for a driver who already has an EV |
+| GET | `/drivers/me/savings-estimate` | `vehicleType`, `fuelType`, `kmPerDay`, `earnedPerDay`, `fuelPerDay`, `chargingPerDay`. 409 for a driver who already has an EV |
 | PATCH | `/drivers/me/status` | Body `{ "isOnline": true }` |
 
 Errors: no header is 401, a header that isn't a UUID is 400, an unknown driver is 404.

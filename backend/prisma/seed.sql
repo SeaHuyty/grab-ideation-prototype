@@ -1,15 +1,19 @@
--- Prototype data: one fake driver, the same as the Flutter app's mock data.
--- Run with `npm run db:seed`. Running it again resets the driver.
+-- Prototype data: fake drivers. Sok Dara is the same as the Flutter app's
+-- mock data; pick another with `--dart-define=DRIVER_ID=<id>`.
+-- Run with `npm run db:seed`. Running it again resets the drivers.
 INSERT INTO "drivers" (
     "id", "phone", "name", "khmer_name", "rating", "is_online",
     "vehicle_model", "vehicle_type", "fuel_type", "km_per_day",
-    "fuel_spend_per_day", "earnings_per_day",
-    "switch_save_consent_at", "updated_at"
+    "fuel_spend_per_day", "earnings_per_day", "updated_at"
 ) VALUES (
     '0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60', '012345678', 'Sok Dara', 'សុខ ដារ៉ា', 4.85, false,
     'TVS', 'TUK_TUK', 'PETROL', 90,
-    6.00, 22.00,
-    NULL, CURRENT_TIMESTAMP
+    6.00, 22.00, CURRENT_TIMESTAMP
+), (
+    -- A petrol car driver.
+    '3c8d2a71-5e4f-4b9a-8c6d-1f2e3a4b5c62', '012876543', 'Chan Vanna', 'ចាន់ វណ្ណា', 4.92, false,
+    'Toyota Camry', 'CAR', 'PETROL', 150,
+    13.00, 45.00, CURRENT_TIMESTAMP
 )
 ON CONFLICT ("id") DO UPDATE SET
     "phone" = EXCLUDED."phone",
@@ -23,7 +27,6 @@ ON CONFLICT ("id") DO UPDATE SET
     "km_per_day" = EXCLUDED."km_per_day",
     "fuel_spend_per_day" = EXCLUDED."fuel_spend_per_day",
     "earnings_per_day" = EXCLUDED."earnings_per_day",
-    "switch_save_consent_at" = EXCLUDED."switch_save_consent_at",
     "updated_at" = CURRENT_TIMESTAMP;
 
 -- Partner companies and their vehicles. Running this again adds only what is

@@ -1,12 +1,4 @@
-import {
-  Body,
-  Controller,
-  Get,
-  HttpCode,
-  Patch,
-  Post,
-  UseGuards,
-} from '@nestjs/common';
+import { Body, Controller, Get, Patch, UseGuards } from '@nestjs/common';
 import { Public } from '@nestjs/authentication';
 import { ApiHeader, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Driver } from '../../generated/prisma/client.js';
@@ -38,7 +30,7 @@ export class DriversController {
   }
 
   @Get('grab-info')
-  @ApiOperation({ summary: 'Grab account info shown before consent' })
+  @ApiOperation({ summary: "The driver's Grab account info" })
   grabInfo(@CurrentDriver() driver: Driver) {
     return {
       success: true,
@@ -47,21 +39,10 @@ export class DriversController {
     };
   }
 
-  @Post('consents/switch-save')
-  @HttpCode(200)
-  @ApiOperation({ summary: 'Allow Switch & Save to use the Grab info' })
-  async consent(@CurrentDriver() driver: Driver) {
-    return {
-      success: true,
-      message: 'Consent recorded',
-      data: await this.drivers.consentToSwitchSave(driver),
-    };
-  }
-
   @Get('savings-estimate')
   @ApiOperation({
     summary: 'Daily figures with the current vehicle and with an EV',
-    description: '403 before consent; 409 when the driver already has an EV.',
+    description: '409 when the driver already has an EV.',
   })
   savingsEstimate(@CurrentDriver() driver: Driver) {
     return {

@@ -110,7 +110,10 @@ class MySavingsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     InfoRowsCard(
-                      title: l10n.savingsNowPetrol(vehicle),
+                      title: l10n.savingsNowPetrol(
+                        l10n.fuelTypeName(estimate.fuelType.name),
+                        vehicle,
+                      ),
                       titleIsSmall: true,
                       rows: [
                         InfoRow(
@@ -118,14 +121,14 @@ class MySavingsScreen extends StatelessWidget {
                           value: formatUsd(estimate.earnedPerDay),
                         ),
                         InfoRow(
-                          label: l10n.savingsPetrol,
-                          value: cost(estimate.petrolPerDay),
+                          label: l10n.savingsPetrol(estimate.fuelType.name),
+                          value: cost(estimate.fuelPerDay),
                           valueColor: AppColors.red,
                         ),
                       ],
                       totalRow: InfoRow(
                         label: l10n.savingsYouKeep,
-                        value: formatUsd(estimate.keepWithPetrol),
+                        value: formatUsd(estimate.keepNow),
                         emphasized: true,
                       ),
                     ),

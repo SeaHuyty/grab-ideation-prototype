@@ -53,8 +53,6 @@ model Driver {
   fuelSpendPerDay Decimal     @map("fuel_spend_per_day") @db.Decimal(8, 2)
   /// Average US dollars a day from Grab trips.
   earningsPerDay  Decimal     @map("earnings_per_day") @db.Decimal(8, 2)
-  /// When the driver let Switch & Save use their Grab info. Null until then.
-  switchSaveConsentAt DateTime? @map("switch_save_consent_at") @db.Timestamptz(3)
   createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt       DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
 

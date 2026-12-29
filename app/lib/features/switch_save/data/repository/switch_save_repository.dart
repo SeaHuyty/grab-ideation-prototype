@@ -1,4 +1,5 @@
 import '../../../loans/data/models/vehicle.dart';
+import '../models/fuel_type.dart';
 import '../models/grab_account_info.dart';
 import '../models/savings_estimate.dart';
 
@@ -16,6 +17,7 @@ class MockSwitchSaveRepository implements SwitchSaveRepository {
     khmerName: 'សុខ ដារ៉ា',
     vehicleModel: 'Bajaj RE',
     vehicleType: VehicleType.tukTuk,
+    fuelType: FuelType.petrol,
     kmPerDay: 90,
     fuelSpendPerDay: 6,
     earningsPerDay: 22,
@@ -28,9 +30,10 @@ class MockSwitchSaveRepository implements SwitchSaveRepository {
   Future<SavingsEstimate> fetchSavingsEstimate() async {
     return SavingsEstimate(
       vehicleType: _account.vehicleType,
+      fuelType: _account.fuelType,
       kmPerDay: _account.kmPerDay,
       earnedPerDay: _account.earningsPerDay,
-      petrolPerDay: _account.fuelSpendPerDay,
+      fuelPerDay: _account.fuelSpendPerDay,
       chargingPerDay: 1.5,
     );
   }

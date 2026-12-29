@@ -673,71 +673,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeLoadError => 'Could not load your home screen';
 
   @override
-  String get consentTitle => 'Switch & Save';
-
-  @override
-  String get consentHeadline => 'Sign in with Grab';
-
-  @override
-  String get consentSubtitle => 'Allow Switch & Save to use your Grab info';
-
-  @override
-  String get consentFromAccount => 'From your Grab account';
-
-  @override
-  String get consentFromGrab => 'From Grab';
-
-  @override
-  String get consentName => 'Name';
-
-  @override
-  String get consentVehicle => 'Vehicle';
-
-  @override
-  String consentVehicleValue(String model, String vehicle) {
-    return '$model · petrol $vehicle';
-  }
-
-  @override
-  String get consentDistance => 'Distance on trips';
-
-  @override
-  String consentKmPerDay(int km) {
-    return '$km km / day';
-  }
-
-  @override
-  String get consentFuelSpend => 'Fuel spend (estimate)';
-
-  @override
-  String get consentAvgEarnings => 'Avg. earnings';
-
-  @override
-  String consentPerDay(String amount) {
-    return '$amount / day';
-  }
-
-  @override
-  String get consentNoticeEyebrow => 'We use this to';
-
-  @override
-  String get consentNoticeTitle => 'Work out your savings';
-
-  @override
-  String consentNoticeBody(String vehicle) {
-    return 'Show EVs and loans for your $vehicle';
-  }
-
-  @override
-  String get consentCheckbox => 'I allow Switch & Save to use my Grab info';
-
-  @override
-  String get consentAllow => 'Allow';
-
-  @override
-  String get consentLoadError => 'Could not load your Grab info';
-
-  @override
   String get savingsTitle => 'My savings';
 
   @override
@@ -762,8 +697,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String savingsNowPetrol(String vehicle) {
-    return 'Now · petrol $vehicle';
+  String savingsNowPetrol(String fuel, String vehicle) {
+    return 'Now · $fuel $vehicle';
   }
 
   @override
@@ -775,7 +710,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingsEarned => 'Earned';
 
   @override
-  String get savingsPetrol => 'Petrol';
+  String savingsPetrol(String fuel) {
+    String _temp0 = intl.Intl.selectLogic(fuel, {
+      'petrol': 'Petrol',
+      'diesel': 'Diesel',
+      'lpg': 'LPG',
+      'electric': 'Charging',
+      'other': 'Fuel',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get savingsCharging => 'Charging';
@@ -801,4 +745,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savingsLoadError => 'Could not load your savings';
+
+  @override
+  String fuelTypeName(String fuel) {
+    String _temp0 = intl.Intl.selectLogic(fuel, {
+      'petrol': 'petrol',
+      'diesel': 'diesel',
+      'lpg': 'LPG',
+      'electric': 'electric',
+      'other': 'petrol',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get homeStatusError => 'Could not change your status. Try again.';
+
+  @override
+  String get switchSaveYouCouldSave => 'You could save';
+
+  @override
+  String get switchSaveEveryDay => 'every day';
+
+  @override
+  String get switchSaveSeeSavings => 'See your savings';
+
+  @override
+  String get switchSaveNotSure => 'Not sure yet?';
+
+  @override
+  String get switchSaveTryOne => 'Try one first';
+
+  @override
+  String get switchSaveSeeTestDrives => 'See test drives';
 }

@@ -449,6 +449,182 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatToBringRetry => 'Try again';
 
   @override
+  String myLoanVehicle(String vehicle, String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'tuk-tuk',
+      'motorbike': 'motorbike',
+      'car': 'car',
+      'other': 'vehicle',
+    });
+    return '$vehicle $_temp0';
+  }
+
+  @override
+  String myLoanDaysMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days missed',
+      one: '1 day missed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String myLoanCardTitle(String vehicle) {
+    return 'My loan · $vehicle';
+  }
+
+  @override
+  String myLoanCardCatchUp(String amount) {
+    return '$amount to catch up · no fine';
+  }
+
+  @override
+  String get myLoanCardNoMissedDays => 'No missed days';
+
+  @override
+  String myLoanCardDetails(String paid, String left, String daily) {
+    return 'Paid $paid · $left left · $daily a day from earnings';
+  }
+
+  @override
+  String get myLoanCardSeeDays => 'See payment days';
+
+  @override
+  String get myLoanTitle => 'My loan';
+
+  @override
+  String myLoanPerDay(String vehicle, String amount) {
+    return '$vehicle · $amount a day';
+  }
+
+  @override
+  String myLoanPaid(String amount) {
+    return 'Paid $amount';
+  }
+
+  @override
+  String myLoanProgress(int days, String left, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months months',
+      one: '1 month',
+    );
+    return '$_temp0 paid · $left left · about $_temp1';
+  }
+
+  @override
+  String get myLoanWeekdays => 'S,M,T,W,T,F,S';
+
+  @override
+  String get myLoanLegendPaid => 'Paid';
+
+  @override
+  String get myLoanLegendMissed => 'Missed';
+
+  @override
+  String get myLoanLegendToday => 'Today';
+
+  @override
+  String myLoanYouMissed(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return 'You missed $_temp0 ($dates)';
+  }
+
+  @override
+  String myLoanSeeCatchUp(String amount) {
+    return '$amount to catch up. No fine. See how it works ›';
+  }
+
+  @override
+  String get myLoanHowTitle => 'How daily payments work';
+
+  @override
+  String myLoanHowDaily(String amount) {
+    return '$amount is taken from your Grab earnings each day.';
+  }
+
+  @override
+  String get myLoanHowGrey => 'Grey days are still to come.';
+
+  @override
+  String myLoanHowMissed(String amount) {
+    return 'If you earn less than $amount, the day shows as missed and carries over.';
+  }
+
+  @override
+  String get myLoanDone => 'Done';
+
+  @override
+  String get missedPaymentsTitle => 'Missed payments';
+
+  @override
+  String missedPaymentsSummary(String amount, String dates) {
+    return '$amount to catch up · $dates';
+  }
+
+  @override
+  String missedPaymentsDays(String others, String last) {
+    return '$others and $last';
+  }
+
+  @override
+  String get missedPaymentsHowTitle => 'How you catch up';
+
+  @override
+  String missedPaymentsToday(String date) {
+    return 'Today · $date';
+  }
+
+  @override
+  String missedPaymentsCatchUpDay(String daily, String total) {
+    return '$daily + $daily catch-up = $total';
+  }
+
+  @override
+  String missedPaymentsBackOnTrack(String daily) {
+    return '$daily · back on track';
+  }
+
+  @override
+  String missedPaymentsNoFine(String amount) {
+    return 'No fine. We never take more than $amount a day.';
+  }
+
+  @override
+  String get missedPaymentsThreeDaysTitle => 'If you miss 3 days in a row';
+
+  @override
+  String missedPaymentsThreeDaysBody(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'tuk-tuk',
+      'motorbike': 'motorbike',
+      'car': 'car',
+      'other': 'vehicle',
+    });
+    return 'Grab will call you. Together you can agree a catch-up plan or a short pause, for example if you are sick or the $_temp0 is in repair.';
+  }
+
+  @override
+  String get missedPaymentsChat => 'Need a pause? Chat with Grab ›';
+
+  @override
+  String get missedPaymentsCall => 'Call Grab support';
+
+  @override
   String get vehicleDetailsFullPrice => 'Full price';
 
   @override

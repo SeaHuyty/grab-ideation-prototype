@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:grab_driver/core/locale/locale_controller.dart';
+import 'package:grab_driver/features/loans/data/models/my_loan.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/features/loans/presentation/screens/my_loan_screen.dart';
+import 'package:grab_driver/features/loans/presentation/widgets/my_loan_card.dart';
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
 import 'package:grab_driver/features/switch_save/presentation/widgets/switch_save_header.dart';
 import 'package:grab_driver/features/test_drive/data/repository/test_drive_repository.dart';
@@ -22,7 +25,7 @@ import '../widgets/map_background.dart';
 import '../widgets/switch_and_save_card.dart';
 
 /// The driver's home: a map, the online switch, quick actions and the
-/// Switch & Save invitation.
+/// Switch & Save invitation, or the driver's loan once it has started.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
@@ -32,6 +35,7 @@ class HomeScreen extends StatefulWidget {
     required this.loanRepository,
     required this.vehicleRepository,
     required this.testDriveRepository,
+    this.loan,
     this.map = const MapBackground(),
   });
 
@@ -45,6 +49,9 @@ class HomeScreen extends StatefulWidget {
   final LoanRepository loanRepository;
   final VehicleRepository vehicleRepository;
   final TestDriveRepository testDriveRepository;
+
+  /// The loan the driver is paying now, if any.
+  final MyLoan? loan;
 
   /// The map behind the controls. Tests replace it so they need no network.
   final Widget map;
@@ -100,6 +107,12 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  void _openMyLoan(MyLoan loan) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => MyLoanScreen(loan: loan)));
   }
 
   @override
@@ -188,6 +201,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           _BottomPanel(
+            loan: widget.loan,
+            onSeeLoan: _openMyLoan,
             isOnline: _isOnline,
             onAction: _showComingSoon,
             // A driver who already has an EV has nothing to switch.
@@ -201,13 +216,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
 class _BottomPanel extends StatelessWidget {
   const _BottomPanel({
+    required this.loan,
+    required this.onSeeLoan,
     required this.isOnline,
     required this.onAction,
     required this.onGetStarted,
   });
 
+  final MyLoan? loan;
+  final ValueChanged<MyLoan> onSeeLoan;
   final bool isOnline;
   final VoidCallback onAction;
+
   /// Null hides the Switch & Save card.
   final VoidCallback? onGetStarted;
 
@@ -270,7 +290,9 @@ class _BottomPanel extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            if (onGetStarted case final onGetStarted?)
+            if (loan case final loan?)
+              MyLoanCard(loan: loan, onSeeDays: () => onSeeLoan(loan))
+            else if (onGetStarted case final onGetStarted?)
               SwitchAndSaveCard(onGetStarted: onGetStarted),
           ],
         ),

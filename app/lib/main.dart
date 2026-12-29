@@ -12,7 +12,9 @@ import 'features/switch_save/data/repository/api_switch_save_repository.dart';
 import 'features/switch_save/data/repository/switch_save_repository.dart';
 import 'features/test_drive/data/repository/api_test_drive_repository.dart';
 import 'features/test_drive/data/repository/test_drive_repository.dart';
+import 'features/vehicles/data/repository/api_vehicle_repository.dart';
 import 'features/vehicles/data/repository/mock_vehicle_repository.dart';
+import 'features/vehicles/data/repository/vehicle_repository.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -22,6 +24,7 @@ Future<void> main() async {
   final testDriveRepository = ApiTestDriveRepository();
   final homeRepository = ApiHomeRepository();
   final switchSaveRepository = ApiSwitchSaveRepository();
+  final vehicleRepository = ApiVehicleRepository();
   runApp(
     DevicePreview(
       enabled: kIsWeb && !kReleaseMode,
@@ -30,6 +33,7 @@ Future<void> main() async {
         testDriveRepository: testDriveRepository,
         homeRepository: homeRepository,
         switchSaveRepository: switchSaveRepository,
+        vehicleRepository: vehicleRepository,
       ),
     ),
   );
@@ -42,6 +46,7 @@ class MyApp extends StatelessWidget {
     required this.testDriveRepository,
     this.homeRepository = const MockHomeRepository(),
     this.switchSaveRepository = const MockSwitchSaveRepository(),
+    this.vehicleRepository = const MockVehicleRepository(),
     this.map = const MapBackground(),
   });
 
@@ -51,6 +56,7 @@ class MyApp extends StatelessWidget {
   /// The app passes the backend versions; tests keep the sample data.
   final HomeRepository homeRepository;
   final SwitchSaveRepository switchSaveRepository;
+  final VehicleRepository vehicleRepository;
 
   /// The home screen's map. Tests replace it so they need no network.
   final Widget map;
@@ -81,7 +87,7 @@ class MyApp extends StatelessWidget {
             repository: homeRepository,
             switchSaveRepository: switchSaveRepository,
             loanRepository: const MockLoanRepository(),
-            vehicleRepository: const MockVehicleRepository(),
+            vehicleRepository: vehicleRepository,
             testDriveRepository: testDriveRepository,
             map: map,
           ),

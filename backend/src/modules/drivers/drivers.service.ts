@@ -1,19 +1,10 @@
 import { ConflictException, Injectable } from '@nestjs/common';
+import { vehicleTypeNames } from '../../common/utils/vehicle-type-names.js';
 import { PrismaService } from '../../core/database/prisma.service.js';
-import {
-  type Driver,
-  FuelType,
-  VehicleType,
-} from '../../generated/prisma/client.js';
+import { type Driver, FuelType } from '../../generated/prisma/client.js';
 import { CHARGING_COST_PER_KM } from './charging-costs.js';
 
 // The names the Flutter app uses.
-const vehicleTypeNames = {
-  [VehicleType.TUK_TUK]: 'tukTuk',
-  [VehicleType.MOTORBIKE]: 'motorbike',
-  [VehicleType.CAR]: 'car',
-} as const;
-
 const fuelTypeNames = {
   [FuelType.PETROL]: 'petrol',
   [FuelType.DIESEL]: 'diesel',

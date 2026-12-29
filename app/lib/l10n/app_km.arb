@@ -125,6 +125,8 @@
   "vehicleDetailsBatteryValue": "{amount} kWh",
   "vehicleDetailsCharging": "រយៈពេលសាកថ្ម",
   "vehicleDetailsChargingValue": "លឿន {minutes} នាទី · នៅផ្ទះ {hours} ម៉ោង",
+  "vehicleDetailsChargingFast": "លឿន {minutes} នាទី",
+  "vehicleDetailsChargingHome": "នៅផ្ទះ {hours} ម៉ោង",
   "vehicleDetailsRange": "ចម្ងាយពេលសាកពេញ",
   "vehicleDetailsRangeValue": "{km} គ.ម.",
   "vehicleDetailsHowToGet": "តើអ្នកចង់បានវាតាមវិធីណា?",

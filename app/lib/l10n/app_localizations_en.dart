@@ -468,6 +468,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String vehicleDetailsChargingFast(int minutes) {
+    return 'Fast $minutes min';
+  }
+
+  @override
+  String vehicleDetailsChargingHome(int hours) {
+    return 'Home $hours h';
+  }
+
+  @override
   String get vehicleDetailsRange => 'Range on full charge';
 
   @override

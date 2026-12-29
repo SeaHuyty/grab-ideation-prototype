@@ -18,26 +18,29 @@ class VehiclePhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final placeholder = SizedBox(
+      width: width,
+      height: height,
+      child: Icon(
+        switch (vehicle.type) {
+          VehicleType.tukTuk => Icons.electric_rickshaw,
+          VehicleType.motorbike => Icons.two_wheeler,
+          VehicleType.car => Icons.directions_car,
+        },
+        size: height * 0.65,
+        color: AppColors.darkGreen,
+        semanticLabel: vehicle.name,
+      ),
+    );
+    if (vehicle.imageAsset.isEmpty) return placeholder;
+
     return Image.asset(
       vehicle.imageAsset,
       width: width,
       height: height,
       fit: BoxFit.contain,
       semanticLabel: vehicle.name,
-      errorBuilder: (_, _, _) => SizedBox(
-        width: width,
-        height: height,
-        child: Icon(
-          switch (vehicle.type) {
-            VehicleType.tukTuk => Icons.electric_rickshaw,
-            VehicleType.motorbike => Icons.two_wheeler,
-            VehicleType.car => Icons.directions_car,
-          },
-          size: height * 0.65,
-          color: AppColors.darkGreen,
-          semanticLabel: vehicle.name,
-        ),
-      ),
+      errorBuilder: (_, _, _) => placeholder,
     );
   }
 }

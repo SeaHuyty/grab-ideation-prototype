@@ -16,7 +16,18 @@ class VehicleSpecs extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final battery = details.batteryKwh;
-    final charging = details.chargingTime;
+    final charging = switch ((
+      details.fastChargeMinutes,
+      details.homeChargeHours,
+    )) {
+      (final minutes?, final hours?) => l10n.vehicleDetailsChargingValue(
+        minutes,
+        hours,
+      ),
+      (final minutes?, null) => l10n.vehicleDetailsChargingFast(minutes),
+      (null, final hours?) => l10n.vehicleDetailsChargingHome(hours),
+      (null, null) => null,
+    };
 
     final specs = [
       _Spec(
@@ -31,13 +42,7 @@ class VehicleSpecs extends StatelessWidget {
           ),
         ),
       if (charging != null)
-        _Spec(
-          label: l10n.vehicleDetailsCharging,
-          value: l10n.vehicleDetailsChargingValue(
-            charging.fastMinutes,
-            charging.homeHours,
-          ),
-        ),
+        _Spec(label: l10n.vehicleDetailsCharging, value: charging),
       _Spec(
         label: l10n.vehicleDetailsRange,
         value: l10n.vehicleDetailsRangeValue(details.rangeKm),

@@ -111,8 +111,15 @@ describe('Partner companies (e2e)', () => {
       findMany: async ({
         where,
       }: {
-        where: { code: { startsWith: string } };
-      }) => vehicles.filter((v) => v.code.startsWith(where.code.startsWith)),
+        where?: { code: { startsWith: string } };
+      }) =>
+        vehicles
+          .filter((v) => v.code.startsWith(where?.code.startsWith ?? ''))
+          .sort(byNameKey)
+          .map((v) => ({
+            ...v,
+            company: companies.find((c) => c.id === v.companyId),
+          })),
       findUnique: async ({
         where,
       }: {
@@ -239,6 +246,112 @@ describe('Partner companies (e2e)', () => {
         await send('patch', `/vehicles/${id}`, { rangeKm: 500 }).expect(200);
       },
     );
+  });
+
+  describe('for drivers', () => {
+    const getVehicles = () =>
+      request(app.getHttpServer()).get('/drivers/vehicles');
+
+    it('lists every vehicle by name, without a token', async () => {
+      const wego = await addCompany('WEGO');
+      const byd = await addCompany('BYD');
+      await addVehicle(wego, {
+        name: 'WEGO',
+        type: 'TUK_TUK',
+        priceUsd: 3900.5,
+        rangeKm: 120,
+        homeChargeHours: 5,
+      });
+      await addVehicle(byd, {
+        ...discount,
+        batteryKwh: 71.8,
+        homeChargeHours: 10,
+        fastChargeMinutes: 35,
+      });
+      await addVehicle(wego, { name: 'Moto', type: 'MOTORBIKE' });
+
+      const { body } = await getVehicles().expect(200);
+      expect(body).toEqual({
+        success: true,
+        message: 'Vehicles retrieved successfully',
+        data: [
+          {
+            code: 'byd_m6',
+            name: 'BYD M6',
+            companyName: 'BYD',
+            type: 'car',
+            priceUsd: 32900,
+            rangeKm: 530,
+            batteryKwh: 71.8,
+            homeChargeHours: 10,
+            fastChargeMinutes: 35,
+          },
+          {
+            code: 'moto',
+            name: 'Moto',
+            companyName: 'WEGO',
+            type: 'motorbike',
+            priceUsd: 32900,
+            rangeKm: 530,
+            batteryKwh: null,
+            homeChargeHours: null,
+            fastChargeMinutes: null,
+          },
+          {
+            code: 'wego',
+            name: 'WEGO',
+            companyName: 'WEGO',
+            type: 'tukTuk',
+            priceUsd: 3900.5,
+            rangeKm: 120,
+            batteryKwh: null,
+            homeChargeHours: 5,
+            fastChargeMinutes: null,
+          },
+        ],
+      });
+    });
+
+    it('shows edits by staff and keeps the code', async () => {
+      const companyId = await addCompany('BYD');
+      const { id } = await addVehicle(companyId);
+      await send('patch', `/vehicles/${id}`, {
+        name: 'BYD M6 Pro',
+        priceUsd: 30000,
+      }).expect(200);
+      await send('patch', `/partner-companies/${companyId}`, {
+        name: 'BYD Auto',
+      }).expect(200);
+
+      const { body } = await getVehicles().expect(200);
+      expect(body.data).toMatchObject([
+        {
+          code: 'byd_m6',
+          name: 'BYD M6 Pro',
+          companyName: 'BYD Auto',
+          priceUsd: 30000,
+        },
+      ]);
+    });
+
+    it('returns an empty list when there are no vehicles', async () => {
+      const { body } = await getVehicles().expect(200);
+      expect(body.data).toEqual([]);
+    });
+
+    it('can be read from any website', async () => {
+      await getVehicles()
+        .set('Origin', 'http://localhost:51234')
+        .expect(200)
+        .expect('Access-Control-Allow-Origin', '*');
+    });
+
+    it('is read-only', async () => {
+      const server = app.getHttpServer();
+      await request(server).post('/drivers/vehicles').expect(404);
+      await request(server).patch('/drivers/vehicles').expect(404);
+      await request(server).delete('/drivers/vehicles').expect(404);
+    });
   });
 
   describe('companies', () => {

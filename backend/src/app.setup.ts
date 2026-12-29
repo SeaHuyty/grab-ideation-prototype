@@ -9,6 +9,7 @@ export function configureApp(app: INestApplication) {
 
   app.use(helmet());
   app.enableCors({
+    // A list, so the admin portal and the Flutter web app can both call it.
     origin: config.get('FRONTEND_URL', { infer: true }),
     credentials: true,
   });

@@ -11,7 +11,16 @@ const environmentSchema = z
     JWT_SECRET: z.string().refine((value) => Buffer.byteLength(value) >= 32, {
       error: 'must be at least 32 bytes',
     }),
-    FRONTEND_URL: z.url(),
+    // One or more browser origins allowed by CORS, separated by commas.
+    FRONTEND_URL: z
+      .string()
+      .transform((value) =>
+        value
+          .split(',')
+          .map((url) => url.trim())
+          .filter(Boolean),
+      )
+      .pipe(z.array(z.url()).min(1)),
 
     // S3-compatible storage
     AWS_ENDPOINT_URL_S3: z.url(),

@@ -19,6 +19,13 @@ export type Vehicle = VehicleInput & { id: string }
 
 export type PartnerCompany = { id: string; name: string; vehicles: Vehicle[] }
 
+/** Formats dollars as $3,900, or $2.50 when there are cents. */
+export const usdFormat = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  trailingZeroDisplay: 'stripIfInteger',
+})
+
 export const listPartnerCompanies = () => api<PartnerCompany[]>('GET', '/partner-companies')
 
 /** Adds a company, or renames the one with this ID. */

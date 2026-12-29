@@ -7,6 +7,7 @@ import 'package:grab_driver/features/switch_save/data/models/savings_estimate.da
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
 import 'package:grab_driver/features/switch_save/presentation/screens/my_savings_loader.dart';
 import 'package:grab_driver/features/switch_save/presentation/screens/my_savings_screen.dart';
+import 'package:grab_driver/features/switch_save/presentation/widgets/savings_calculation_sheet.dart';
 import 'package:grab_driver/features/switch_save/presentation/widgets/switch_save_header.dart';
 import 'package:grab_driver/features/test_drive/data/repository/mock_test_drive_repository.dart';
 import 'package:grab_driver/features/test_drive/presentation/screens/test_drive_events_screen.dart';
@@ -69,6 +70,21 @@ class _DieselRepository extends MockSwitchSaveRepository {
     fuelPerDay: 5,
     chargingPerDay: 1.5,
   );
+}
+
+/// Records the fuel spend the driver saves, and can fail it.
+class _FuelSpendRepository extends MockSwitchSaveRepository {
+  _FuelSpendRepository({this.fails = false});
+
+  final bool fails;
+  final saved = <double>[];
+
+  @override
+  Future<SavingsEstimate> updateFuelSpend(double fuelSpendPerDay) async {
+    if (fails) throw Exception('offline');
+    saved.add(fuelSpendPerDay);
+    return super.updateFuelSpend(fuelSpendPerDay);
+  }
 }
 
 MySavingsLoader _savingsWith(SwitchSaveRepository repository) =>
@@ -180,13 +196,133 @@ void main() {
       tester,
     ) async {
       _setPhoneSize(tester, const Size(375, 812));
-      await tester.pumpWidget(
-        _app(_headerWith(const _NoEstimateRepository())),
-      );
+      await tester.pumpWidget(_app(_headerWith(const _NoEstimateRepository())));
       await tester.pumpAndSettle();
 
       expect(find.text('You could save'), findsNothing);
       expect(find.text('See test drives'), findsOneWidget);
+    });
+  });
+
+  group('How we calculated this', () {
+    testWidgets('shows the sums behind the saving', (tester) async {
+      _setPhoneSize(tester, const Size(375, 812));
+      await tester.pumpWidget(_app(savings));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('How we calculated this ›'));
+      await tester.pumpAndSettle();
+
+      for (final text in [
+        'How we calculated this',
+        'You drive about 90 km a day on Grab',
+        r'90 km × about $0.067',
+        r'$6.00',
+        r'90 km × about $0.017',
+        r'− $1.50',
+        'You save each day',
+        r'$4.50',
+        'About \$117 a month (26 working days)\n'
+            'Estimates. Your real costs may differ.',
+      ]) {
+        // The screen behind shows some of the same amounts.
+        expect(
+          find.descendant(
+            of: find.byType(SavingsCalculationSheet),
+            matching: find.text(text),
+          ),
+          findsOneWidget,
+          reason: text,
+        );
+      }
+
+      await tester.tap(find.text('Got it'));
+      await tester.pumpAndSettle();
+      expect(find.text('You save each day'), findsNothing);
+    });
+
+    testWidgets('shows the same in Khmer', (tester) async {
+      _setPhoneSize(tester, const Size(375, 812));
+      await tester.pumpWidget(_app(savings, language: 'km'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('របៀបដែលយើងគណនា ›'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('អ្នកបើកប្រហែល 90 គ.ម ក្នុងមួយថ្ងៃ លើ Grab'),
+        findsOneWidget,
+      );
+      expect(find.text(r'90 គ.ម × ប្រហែល $0.067'), findsOneWidget);
+      expect(find.text('យល់ហើយ'), findsOneWidget);
+    });
+  });
+
+  group('Daily fuel spend', () {
+    Future<void> openSheet(
+      WidgetTester tester,
+      SwitchSaveRepository repository,
+    ) async {
+      _setPhoneSize(tester, const Size(375, 812));
+      await tester.pumpWidget(_app(_savingsWith(repository)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Not right? Enter your daily fuel spend ›'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('saves the amount and updates every figure', (tester) async {
+      final repository = _FuelSpendRepository();
+      await openSheet(tester, repository);
+      expect(find.text('Your daily fuel spend'), findsOneWidget);
+      expect(
+        find.text('How much do you spend on petrol on a usual working day?'),
+        findsOneWidget,
+      );
+
+      await tester.enterText(find.byType(TextField), '8');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+
+      expect(repository.saved, [8.0]);
+      expect(find.text('Your daily fuel spend'), findsNothing);
+      // 8 − 1.50 a day, and 26 working days a month.
+      expect(find.text(r'$6.50 / day'), findsOneWidget);
+      expect(find.text(r'About $169 a month'), findsOneWidget);
+      expect(find.text(r'− $8'), findsOneWidget);
+      expect(find.text(r'$14'), findsOneWidget);
+
+      await tester.tap(find.text('How we calculated this ›'));
+      await tester.pumpAndSettle();
+      expect(find.text(r'90 km × about $0.089'), findsOneWidget);
+      expect(find.text(r'$8.00'), findsOneWidget);
+    });
+
+    testWidgets('refuses an amount out of range', (tester) async {
+      final repository = _FuelSpendRepository();
+      await openSheet(tester, repository);
+
+      for (final text in ['0', '1500', '.']) {
+        await tester.enterText(find.byType(TextField), text);
+        await tester.tap(find.text('Save'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(r'Enter an amount from $0.01 to $1,000'),
+          findsOneWidget,
+          reason: text,
+        );
+      }
+      expect(repository.saved, isEmpty);
+    });
+
+    testWidgets('stays open and says so when saving fails', (tester) async {
+      await openSheet(tester, _FuelSpendRepository(fails: true));
+
+      await tester.enterText(find.byType(TextField), '7');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Could not save. Try again.'), findsOneWidget);
+      expect(find.text('Your daily fuel spend'), findsOneWidget);
     });
   });
 
@@ -211,7 +347,8 @@ void main() {
         r'− $1.50',
         r'$20.50',
         'Just want a test drive? See events ›',
-        'Not right? Enter your weekly fuel spend ›',
+        'Not right? Enter your daily fuel spend ›',
+        'How we calculated this ›',
         'See EVs for your tuk-tuk',
       ]) {
         expect(find.text(text), findsOneWidget, reason: text);

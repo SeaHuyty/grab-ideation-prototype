@@ -16,4 +16,10 @@ class ApiSwitchSaveRepository implements SwitchSaveRepository {
   @override
   Future<SavingsEstimate> fetchSavingsEstimate() async =>
       SavingsEstimate.fromJson(await _api.get('/savings-estimate'));
+
+  @override
+  Future<SavingsEstimate> updateFuelSpend(double fuelSpendPerDay) async =>
+      SavingsEstimate.fromJson(
+        await _api.patch('/fuel-spend', {'fuelSpendPerDay': fuelSpendPerDay}),
+      );
 }

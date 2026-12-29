@@ -36,6 +36,19 @@ class SavingsEstimate {
   final double fuelPerDay;
   final double chargingPerDay;
 
+  /// What the current vehicle costs per km, and what an EV would.
+  double get fuelPerKm => fuelPerDay / kmPerDay;
+  double get chargingPerKm => chargingPerDay / kmPerDay;
+
+  SavingsEstimate copyWith({double? fuelPerDay}) => SavingsEstimate(
+    vehicleType: vehicleType,
+    fuelType: fuelType,
+    kmPerDay: kmPerDay,
+    earnedPerDay: earnedPerDay,
+    fuelPerDay: fuelPerDay ?? this.fuelPerDay,
+    chargingPerDay: chargingPerDay,
+  );
+
   double get keepNow => earnedPerDay - fuelPerDay;
   double get keepWithEv => earnedPerDay - chargingPerDay;
   double get dailySaving => keepWithEv - keepNow;

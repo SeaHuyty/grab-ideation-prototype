@@ -716,8 +716,7 @@ class AppLocalizationsKm extends AppLocalizations {
   String get savingsTestDrive => 'ចង់សាកបើកតែប៉ុណ្ណោះ? មើលព្រឹត្តិការណ៍ ›';
 
   @override
-  String get savingsFuelSpend =>
-      'មិនត្រឹមត្រូវ? បញ្ចូលចំណាយសាំងប្រចាំសប្តាហ៍ ›';
+  String get savingsFuelSpend => 'មិនត្រឹមត្រូវ? បញ្ចូលចំណាយប្រេងប្រចាំថ្ងៃ ›';
 
   @override
   String savingsSeeEvs(String vehicle) {
@@ -760,4 +759,55 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get switchSaveSeeTestDrives => 'មើលការសាកបើក';
+
+  @override
+  String get savingsHowLink => 'របៀបដែលយើងគណនា ›';
+
+  @override
+  String get savingsHowTitle => 'របៀបដែលយើងគណនា';
+
+  @override
+  String savingsHowDistance(int km) {
+    return 'អ្នកបើកប្រហែល $km គ.ម ក្នុងមួយថ្ងៃ លើ Grab';
+  }
+
+  @override
+  String savingsHowRate(int km, String rate) {
+    return '$km គ.ម × ប្រហែល $rate';
+  }
+
+  @override
+  String get savingsHowSaveEachDay => 'អ្នកសន្សំបានរាល់ថ្ងៃ';
+
+  @override
+  String savingsHowMonthly(String amount, int days) {
+    return 'ប្រហែល $amount ក្នុងមួយខែ ($days ថ្ងៃធ្វើការ)';
+  }
+
+  @override
+  String get savingsHowDisclaimer =>
+      'ជាការប៉ាន់ស្មាន។ ចំណាយពិតរបស់អ្នកអាចខុសគ្នា។';
+
+  @override
+  String get savingsHowGotIt => 'យល់ហើយ';
+
+  @override
+  String get fuelSpendTitle => 'ចំណាយប្រេងប្រចាំថ្ងៃរបស់អ្នក';
+
+  @override
+  String fuelSpendBody(String fuel) {
+    return 'តើអ្នកចំណាយលើ$fuelប៉ុន្មាន ក្នុងមួយថ្ងៃធ្វើការធម្មតា?';
+  }
+
+  @override
+  String get fuelSpendLabel => 'ដុល្លារ ក្នុងមួយថ្ងៃ';
+
+  @override
+  String get fuelSpendInvalid => 'បញ្ចូលចំនួនពី \$0.01 ដល់ \$1,000';
+
+  @override
+  String get fuelSpendSave => 'រក្សាទុក';
+
+  @override
+  String get fuelSpendSaveError => 'មិនអាចរក្សាទុកបានទេ។ សូមព្យាយាមម្តងទៀត។';
 }

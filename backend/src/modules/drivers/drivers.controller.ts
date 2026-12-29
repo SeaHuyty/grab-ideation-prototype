@@ -4,6 +4,7 @@ import { ApiHeader, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Driver } from '../../generated/prisma/client.js';
 import { CurrentDriver, DriverGuard } from './driver.guard.js';
 import { DriversService } from './drivers.service.js';
+import { UpdateFuelSpendDto } from './dto/update-fuel-spend.dto.js';
 import { UpdateStatusDto } from './dto/update-status.dto.js';
 
 // Drivers don't use admin sign-in: the Grab Driver app names the driver.
@@ -49,6 +50,22 @@ export class DriversController {
       success: true,
       message: 'Savings estimate retrieved successfully',
       data: this.drivers.savingsEstimate(driver),
+    };
+  }
+
+  @Patch('fuel-spend')
+  @ApiOperation({
+    summary: "Correct the driver's daily fuel spend",
+    description: 'Returns the new savings estimate. 409 for an EV driver.',
+  })
+  async setFuelSpend(
+    @CurrentDriver() driver: Driver,
+    @Body() dto: UpdateFuelSpendDto,
+  ) {
+    return {
+      success: true,
+      message: 'Fuel spend updated',
+      data: await this.drivers.setFuelSpend(driver, dto.fuelSpendPerDay),
     };
   }
 

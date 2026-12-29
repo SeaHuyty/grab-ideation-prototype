@@ -736,7 +736,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingsTestDrive => 'Just want a test drive? See events ›';
 
   @override
-  String get savingsFuelSpend => 'Not right? Enter your weekly fuel spend ›';
+  String get savingsFuelSpend => 'Not right? Enter your daily fuel spend ›';
 
   @override
   String savingsSeeEvs(String vehicle) {
@@ -778,4 +778,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get switchSaveSeeTestDrives => 'See test drives';
+
+  @override
+  String get savingsHowLink => 'How we calculated this ›';
+
+  @override
+  String get savingsHowTitle => 'How we calculated this';
+
+  @override
+  String savingsHowDistance(int km) {
+    return 'You drive about $km km a day on Grab';
+  }
+
+  @override
+  String savingsHowRate(int km, String rate) {
+    return '$km km × about $rate';
+  }
+
+  @override
+  String get savingsHowSaveEachDay => 'You save each day';
+
+  @override
+  String savingsHowMonthly(String amount, int days) {
+    return 'About $amount a month ($days working days)';
+  }
+
+  @override
+  String get savingsHowDisclaimer => 'Estimates. Your real costs may differ.';
+
+  @override
+  String get savingsHowGotIt => 'Got it';
+
+  @override
+  String get fuelSpendTitle => 'Your daily fuel spend';
+
+  @override
+  String fuelSpendBody(String fuel) {
+    return 'How much do you spend on $fuel on a usual working day?';
+  }
+
+  @override
+  String get fuelSpendLabel => 'US dollars a day';
+
+  @override
+  String get fuelSpendInvalid => 'Enter an amount from \$0.01 to \$1,000';
+
+  @override
+  String get fuelSpendSave => 'Save';
+
+  @override
+  String get fuelSpendSaveError => 'Could not save. Try again.';
 }

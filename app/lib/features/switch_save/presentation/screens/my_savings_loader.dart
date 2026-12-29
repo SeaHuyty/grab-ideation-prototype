@@ -31,6 +31,7 @@ class MySavingsLoader extends StatelessWidget {
       errorText: (l10n) => l10n.savingsLoadError,
       builder: (context, estimate) => MySavingsScreen(
         estimate: estimate,
+        repository: repository,
         loanRepository: loanRepository,
         vehicleRepository: vehicleRepository,
         testDriveRepository: testDriveRepository,

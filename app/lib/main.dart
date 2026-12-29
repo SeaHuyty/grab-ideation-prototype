@@ -8,6 +8,7 @@ import 'features/home/data/repository/home_repository.dart';
 import 'features/home/presentation/screens/home_loader.dart';
 import 'features/home/presentation/widgets/map_background.dart';
 import 'features/loans/data/repository/mock_loan_repository.dart';
+import 'features/loans/data/repository/mock_my_loan_repository.dart';
 import 'features/switch_save/data/repository/api_switch_save_repository.dart';
 import 'features/switch_save/data/repository/switch_save_repository.dart';
 import 'features/test_drive/data/repository/api_test_drive_repository.dart';
@@ -89,6 +90,7 @@ class MyApp extends StatelessWidget {
             loanRepository: const MockLoanRepository(),
             vehicleRepository: vehicleRepository,
             testDriveRepository: testDriveRepository,
+            myLoanRepository: const MockMyLoanRepository(),
             map: map,
           ),
         ),

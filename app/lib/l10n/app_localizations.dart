@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -817,6 +814,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get whatToBringRetry;
+
+  /// No description provided for @myLoanVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} {type, select, tukTuk{tuk-tuk} motorbike{motorbike} car{car} other{vehicle}}'**
+  String myLoanVehicle(String vehicle, String type);
+
+  /// No description provided for @myLoanDaysMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day missed} other{{count} days missed}}'**
+  String myLoanDaysMissed(int count);
+
+  /// No description provided for @myLoanCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My loan · {vehicle}'**
+  String myLoanCardTitle(String vehicle);
+
+  /// No description provided for @myLoanCardCatchUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to catch up · no fine'**
+  String myLoanCardCatchUp(String amount);
+
+  /// No description provided for @myLoanCardNoMissedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No missed days'**
+  String get myLoanCardNoMissedDays;
+
+  /// No description provided for @myLoanCardDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {paid} · {left} left · {daily} a day from earnings'**
+  String myLoanCardDetails(String paid, String left, String daily);
+
+  /// No description provided for @myLoanCardSeeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'See payment days'**
+  String get myLoanCardSeeDays;
+
+  /// No description provided for @myLoanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My loan'**
+  String get myLoanTitle;
+
+  /// No description provided for @myLoanPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} · {amount} a day'**
+  String myLoanPerDay(String vehicle, String amount);
+
+  /// No description provided for @myLoanPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount}'**
+  String myLoanPaid(String amount);
+
+  /// No description provided for @myLoanProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}} paid · {left} left · about {months, plural, =1{1 month} other{{months} months}}'**
+  String myLoanProgress(int days, String left, int months);
+
+  /// No description provided for @myLoanWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'S,M,T,W,T,F,S'**
+  String get myLoanWeekdays;
+
+  /// No description provided for @myLoanLegendPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get myLoanLegendPaid;
+
+  /// No description provided for @myLoanLegendMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get myLoanLegendMissed;
+
+  /// No description provided for @myLoanLegendToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get myLoanLegendToday;
+
+  /// No description provided for @myLoanYouMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed {count, plural, =1{1 day} other{{count} days}} ({dates})'**
+  String myLoanYouMissed(int count, String dates);
+
+  /// No description provided for @myLoanSeeCatchUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to catch up. No fine. See how it works ›'**
+  String myLoanSeeCatchUp(String amount);
+
+  /// No description provided for @myLoanHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How daily payments work'**
+  String get myLoanHowTitle;
+
+  /// No description provided for @myLoanHowDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is taken from your Grab earnings each day.'**
+  String myLoanHowDaily(String amount);
+
+  /// No description provided for @myLoanHowGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey days are still to come.'**
+  String get myLoanHowGrey;
+
+  /// No description provided for @myLoanHowMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'If you earn less than {amount}, the day shows as missed and carries over.'**
+  String myLoanHowMissed(String amount);
+
+  /// No description provided for @myLoanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get myLoanDone;
+
+  /// No description provided for @missedPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed payments'**
+  String get missedPaymentsTitle;
+
+  /// No description provided for @missedPaymentsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to catch up · {dates}'**
+  String missedPaymentsSummary(String amount, String dates);
+
+  /// No description provided for @missedPaymentsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{others} and {last}'**
+  String missedPaymentsDays(String others, String last);
+
+  /// No description provided for @missedPaymentsHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How you catch up'**
+  String get missedPaymentsHowTitle;
+
+  /// No description provided for @missedPaymentsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {date}'**
+  String missedPaymentsToday(String date);
+
+  /// No description provided for @missedPaymentsCatchUpDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{daily} + {daily} catch-up = {total}'**
+  String missedPaymentsCatchUpDay(String daily, String total);
+
+  /// No description provided for @missedPaymentsBackOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'{daily} · back on track'**
+  String missedPaymentsBackOnTrack(String daily);
+
+  /// No description provided for @missedPaymentsNoFine.
+  ///
+  /// In en, this message translates to:
+  /// **'No fine. We never take more than {amount} a day.'**
+  String missedPaymentsNoFine(String amount);
+
+  /// No description provided for @missedPaymentsThreeDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If you miss 3 days in a row'**
+  String get missedPaymentsThreeDaysTitle;
+
+  /// No description provided for @missedPaymentsThreeDaysBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab will call you. Together you can agree a catch-up plan or a short pause, for example if you are sick or the {type, select, tukTuk{tuk-tuk} motorbike{motorbike} car{car} other{vehicle}} is in repair.'**
+  String missedPaymentsThreeDaysBody(String type);
+
+  /// No description provided for @missedPaymentsChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Need a pause? Chat with Grab ›'**
+  String get missedPaymentsChat;
+
+  /// No description provided for @missedPaymentsCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Grab support'**
+  String get missedPaymentsCall;
 
   /// No description provided for @vehicleDetailsFullPrice.
   ///

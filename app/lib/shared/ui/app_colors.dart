@@ -18,4 +18,9 @@ abstract final class AppColors {
   static const inactiveText = Color(0xFF9E9E9E);
   static const inactiveBorder = Color(0xFFBDBDBD);
   static const surfaceGrey = Color(0xFFF2F3F5);
+  static const loanCard = Color(0xFF0D5433);
+  static const calendarDay = Color(0xFFB3B3B3);
+  static const paidText = Color(0xFF008038);
+  static const missedText = Color(0xFFD13333);
+  static const missedBackground = Color(0xFFFCE8E8);
 }

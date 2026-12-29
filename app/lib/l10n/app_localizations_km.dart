@@ -436,6 +436,158 @@ class AppLocalizationsKm extends AppLocalizations {
   String get whatToBringRetry => 'ព្យាយាមម្តងទៀត';
 
   @override
+  String myLoanVehicle(String vehicle, String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'រ៉ឺម៉ក',
+      'motorbike': 'ម៉ូតូ',
+      'car': 'រថយន្ត',
+      'other': 'យានយន្ត',
+    });
+    return '$_temp0 $vehicle';
+  }
+
+  @override
+  String myLoanDaysMissed(int count) {
+    return 'ខកខាន $count ថ្ងៃ';
+  }
+
+  @override
+  String myLoanCardTitle(String vehicle) {
+    return 'កម្ចីរបស់ខ្ញុំ · $vehicle';
+  }
+
+  @override
+  String myLoanCardCatchUp(String amount) {
+    return 'ត្រូវបង់ $amount · គ្មានពិន័យ';
+  }
+
+  @override
+  String get myLoanCardNoMissedDays => 'គ្មានថ្ងៃខកខាន';
+
+  @override
+  String myLoanCardDetails(String paid, String left, String daily) {
+    return 'បានបង់ $paid · នៅសល់ $left · $daily ក្នុងមួយថ្ងៃ';
+  }
+
+  @override
+  String get myLoanCardSeeDays => 'មើលថ្ងៃបង់';
+
+  @override
+  String get myLoanTitle => 'កម្ចីរបស់ខ្ញុំ';
+
+  @override
+  String myLoanPerDay(String vehicle, String amount) {
+    return '$vehicle · $amount ក្នុងមួយថ្ងៃ';
+  }
+
+  @override
+  String myLoanPaid(String amount) {
+    return 'បានបង់ $amount';
+  }
+
+  @override
+  String myLoanProgress(int days, String left, int months) {
+    return 'បានបង់ $days ថ្ងៃ · នៅសល់ $left · ប្រហែល $months ខែ';
+  }
+
+  @override
+  String get myLoanWeekdays => 'អា,ច,អ,ព,ព្រ,សុ,ស';
+
+  @override
+  String get myLoanLegendPaid => 'បានបង់';
+
+  @override
+  String get myLoanLegendMissed => 'ខកខាន';
+
+  @override
+  String get myLoanLegendToday => 'ថ្ងៃនេះ';
+
+  @override
+  String myLoanYouMissed(int count, String dates) {
+    return 'អ្នកខកខាន $count ថ្ងៃ ($dates)';
+  }
+
+  @override
+  String myLoanSeeCatchUp(String amount) {
+    return 'ត្រូវបង់ $amount ដើម្បីគ្រប់។ គ្មានការពិន័យ។ មើលរបៀប ›';
+  }
+
+  @override
+  String get myLoanHowTitle => 'របៀបបង់ប្រចាំថ្ងៃ';
+
+  @override
+  String myLoanHowDaily(String amount) {
+    return '$amount ត្រូវកាត់ពីចំណូល Grab របស់អ្នករៀងរាល់ថ្ងៃ។';
+  }
+
+  @override
+  String get myLoanHowGrey => 'ថ្ងៃពណ៌ប្រផេះ ជាថ្ងៃខាងមុខ។';
+
+  @override
+  String myLoanHowMissed(String amount) {
+    return 'បើចំណូលតិចជាង $amount ថ្ងៃនោះបង្ហាញថាខកខាន ហើយរំកិលទៅថ្ងៃបន្ទាប់។';
+  }
+
+  @override
+  String get myLoanDone => 'រួចរាល់';
+
+  @override
+  String get missedPaymentsTitle => 'ការបង់ដែលខកខាន';
+
+  @override
+  String missedPaymentsSummary(String amount, String dates) {
+    return 'ត្រូវបង់ $amount · ថ្ងៃ $dates';
+  }
+
+  @override
+  String missedPaymentsDays(String others, String last) {
+    return '$others និង $last';
+  }
+
+  @override
+  String get missedPaymentsHowTitle => 'របៀបបង់ឱ្យគ្រប់';
+
+  @override
+  String missedPaymentsToday(String date) {
+    return 'ថ្ងៃនេះ · $date';
+  }
+
+  @override
+  String missedPaymentsCatchUpDay(String daily, String total) {
+    return '$daily + $daily បង់បន្ថែម = $total';
+  }
+
+  @override
+  String missedPaymentsBackOnTrack(String daily) {
+    return '$daily · ត្រឡប់មកធម្មតាវិញ';
+  }
+
+  @override
+  String missedPaymentsNoFine(String amount) {
+    return 'គ្មានការពិន័យ។ យើងមិនកាត់លើស $amount ក្នុងមួយថ្ងៃទេ។';
+  }
+
+  @override
+  String get missedPaymentsThreeDaysTitle => 'បើខកខាន 3 ថ្ងៃជាប់គ្នា';
+
+  @override
+  String missedPaymentsThreeDaysBody(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'រ៉ឺម៉ក',
+      'motorbike': 'ម៉ូតូ',
+      'car': 'រថយន្ត',
+      'other': 'យានយន្ត',
+    });
+    return 'Grab នឹងទូរស័ព្ទមកអ្នក។ អ្នកអាចព្រមព្រៀងផែនការបង់បន្ថែម ឬផ្អាកមួយរយៈ ឧ. ពេលឈឺ ឬ$_temp0កំពុងជួសជុល។';
+  }
+
+  @override
+  String get missedPaymentsChat => 'ត្រូវការផ្អាក? ជជែកជាមួយ Grab ›';
+
+  @override
+  String get missedPaymentsCall => 'ទូរស័ព្ទទៅ Grab';
+
+  @override
   String get vehicleDetailsFullPrice => 'តម្លៃពេញ';
 
   @override

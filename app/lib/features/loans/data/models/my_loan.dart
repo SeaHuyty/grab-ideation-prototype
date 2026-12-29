@@ -1,0 +1,51 @@
+import 'vehicle.dart';
+
+/// How a day looks in the payment calendar.
+enum PaymentDayStatus { paid, missed, today, none }
+
+/// A loan the driver is paying back a little every day.
+/// Amounts are in US dollars. Days have no time, such as DateTime(2026, 12, 29).
+class MyLoan {
+  const MyLoan({
+    required this.vehicle,
+    required this.dailyPayment,
+    required this.totalAmount,
+    required this.today,
+    required this.paidDays,
+    required this.missedDays,
+  });
+
+  final Vehicle vehicle;
+  final double dailyPayment;
+
+  /// Everything the driver pays back, from the first day to the last.
+  final double totalAmount;
+
+  final DateTime today;
+  final List<DateTime> paidDays;
+
+  /// The days still to catch up, oldest first.
+  final List<DateTime> missedDays;
+
+  bool get hasMissedDays => missedDays.isNotEmpty;
+
+  double get amountPaid => paidDays.length * dailyPayment;
+  double get amountLeft => totalAmount - amountPaid;
+  double get amountToCatchUp => missedDays.length * dailyPayment;
+
+  /// The full months left, when the driver pays every day.
+  int get monthsLeft {
+    final daysLeft = amountLeft / dailyPayment;
+    return daysLeft * 12 ~/ 365;
+  }
+
+  /// Today's payment and one missed payment. Grab never takes more in a day.
+  double get maxDailyPayment => dailyPayment * 2;
+
+  PaymentDayStatus statusOf(DateTime day) {
+    if (paidDays.contains(day)) return PaymentDayStatus.paid;
+    if (missedDays.contains(day)) return PaymentDayStatus.missed;
+    if (day == today) return PaymentDayStatus.today;
+    return PaymentDayStatus.none;
+  }
+}

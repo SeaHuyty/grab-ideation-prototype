@@ -18,7 +18,7 @@ class CheckAndApplyLoader extends StatefulWidget {
 
   final LoanRepository repository;
   final Vehicle vehicle;
-  final LoanPlan plan;
+  final PaymentPlan plan;
 
   @override
   State<CheckAndApplyLoader> createState() => _CheckAndApplyLoaderState();
@@ -56,7 +56,10 @@ class _CheckAndApplyLoaderState extends State<CheckAndApplyLoader> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(l10n.checkApplyLoadError),
+                  Text(switch (widget.plan) {
+                    LoanPlan() => l10n.checkApplyLoadError,
+                    RentOffer() => l10n.whatToBringLoadError,
+                  }),
                   TextButton(
                     onPressed: _retry,
                     child: Text(l10n.checkApplyRetry),

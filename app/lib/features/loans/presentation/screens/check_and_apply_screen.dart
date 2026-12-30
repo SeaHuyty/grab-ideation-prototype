@@ -28,7 +28,7 @@ class CheckAndApplyScreen extends StatefulWidget {
 
   final DriverProfile profile;
   final Vehicle vehicle;
-  final LoanPlan plan;
+  final PaymentPlan plan;
 
   @override
   State<CheckAndApplyScreen> createState() => _CheckAndApplyScreenState();
@@ -92,10 +92,10 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
-        title: Text(
-          l10n.checkApplyTitle,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        title: Text(switch (widget.plan) {
+          LoanPlan() => l10n.checkApplyTitle,
+          RentOffer() => l10n.vehicleDetailsRent,
+        }, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
       ),
       body: SafeArea(
         child: Column(

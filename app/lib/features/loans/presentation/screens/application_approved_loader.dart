@@ -18,7 +18,7 @@ class ApplicationApprovedLoader extends StatefulWidget {
 
   final LoanRepository repository;
   final Vehicle vehicle;
-  final LoanPlan plan;
+  final PaymentPlan plan;
 
   @override
   State<ApplicationApprovedLoader> createState() =>
@@ -60,7 +60,10 @@ class _ApplicationApprovedLoaderState extends State<ApplicationApprovedLoader> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(l10n.applicationApprovedLoadError),
+                  Text(switch (widget.plan) {
+                    LoanPlan() => l10n.applicationApprovedLoadError,
+                    RentOffer() => l10n.whatToBringLoadError,
+                  }),
                   TextButton(
                     onPressed: _retry,
                     child: Text(l10n.applicationApprovedRetry),

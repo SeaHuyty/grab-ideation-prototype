@@ -538,7 +538,7 @@ class MockLoanRepository implements LoanRepository {
   @override
   Future<LoanApplication> sendApplication({
     required Vehicle vehicle,
-    required LoanPlan plan,
+    required PaymentPlan plan,
   }) async {
     return LoanApplication(
       appliedAt: now(),

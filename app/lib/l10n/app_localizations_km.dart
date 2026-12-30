@@ -706,6 +706,25 @@ class AppLocalizationsKm extends AppLocalizations {
   String get rentGiveBack => 'ប្រគល់វិញ';
 
   @override
+  String rentPlanName(String vehicle) {
+    return '$vehicle · ជួល';
+  }
+
+  @override
+  String rentApprovedSubtitle(String vehicle, String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'រ៉ឺម៉កអគ្គិសនី',
+      'motorbike': 'ម៉ូតូអគ្គិសនី',
+      'car': 'រថយន្តអគ្គិសនី',
+      'other': 'យានយន្តអគ្គិសនី',
+    });
+    return '$vehicle $_temp0 · ជួល';
+  }
+
+  @override
+  String get rentPayMonthly => 'បង់រាល់ខែ';
+
+  @override
   String get vehicleListTukTukTitle => 'រ៉ឺម៉កអគ្គិសនី';
 
   @override

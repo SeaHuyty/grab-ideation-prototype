@@ -1,6 +1,6 @@
 import '../../../../core/locale/localized_text.dart';
+import '../../../loans/data/models/loan_plan.dart';
 import '../../../loans/data/models/vehicle.dart';
-import '../models/rent_offer.dart';
 
 typedef VehicleContent = ({
   String imageAsset,

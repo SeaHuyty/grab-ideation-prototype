@@ -14,11 +14,22 @@ class ChosenPlanCard extends StatelessWidget {
   });
 
   final String vehicleName;
-  final LoanPlan plan;
+  final PaymentPlan plan;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final (name, terms) = switch (plan) {
+      LoanPlan(:final dailyPayment, :final termMonths) => (
+        l10n.checkApplyPlanName(vehicleName),
+        l10n.checkApplyPlanTerms(formatUsd(dailyPayment), termMonths),
+      ),
+      RentOffer(:final monthlyPayment, :final contractMonths) => (
+        l10n.rentPlanName(vehicleName),
+        '${l10n.rentPerMonth(formatUsd(monthlyPayment))} · '
+            '${l10n.rentContractMonths(contractMonths)}',
+      ),
+    };
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -35,7 +46,7 @@ class ChosenPlanCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            l10n.checkApplyPlanName(vehicleName),
+            name,
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -44,10 +55,7 @@ class ChosenPlanCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            l10n.checkApplyPlanTerms(
-              formatUsd(plan.dailyPayment),
-              plan.termMonths,
-            ),
+            terms,
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,

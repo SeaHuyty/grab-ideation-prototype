@@ -28,7 +28,7 @@ class ApplicationSentScreen extends StatelessWidget {
 
   /// What the driver applied for. Passed on to M.09.
   final Vehicle vehicle;
-  final LoanPlan plan;
+  final PaymentPlan plan;
 
   @override
   Widget build(BuildContext context) {
@@ -44,10 +44,10 @@ class ApplicationSentScreen extends StatelessWidget {
         centerTitle: true,
         toolbarHeight: 44,
         leading: canGoBack ? const AppBackButton() : null,
-        title: Text(
-          l10n.applicationSentTitle,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        title: Text(switch (plan) {
+          LoanPlan() => l10n.applicationSentTitle,
+          RentOffer() => l10n.vehicleDetailsRent,
+        }, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
       ),
       body: SafeArea(
         child: Column(

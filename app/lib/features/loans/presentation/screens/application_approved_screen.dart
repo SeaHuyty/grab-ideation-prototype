@@ -12,7 +12,7 @@ import 'package:grab_driver/shared/format/money_format.dart';
 import '../widgets/pickup_card.dart';
 import 'what_to_bring_loader.dart';
 
-/// M.09: tells the driver that the loan for [vehicle] is approved.
+/// M.09: tells the driver that the loan or rent for [vehicle] is approved.
 class ApplicationApprovedScreen extends StatelessWidget {
   const ApplicationApprovedScreen({
     super.key,
@@ -27,7 +27,7 @@ class ApplicationApprovedScreen extends StatelessWidget {
 
   final LoanApproval approval;
   final Vehicle vehicle;
-  final LoanPlan plan;
+  final PaymentPlan plan;
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +42,10 @@ class ApplicationApprovedScreen extends StatelessWidget {
         centerTitle: true,
         toolbarHeight: 44,
         leading: const AppBackButton(),
-        title: Text(
-          l10n.applicationApprovedTitle,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        title: Text(switch (plan) {
+          LoanPlan() => l10n.applicationApprovedTitle,
+          RentOffer() => l10n.vehicleDetailsRent,
+        }, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
       ),
       body: SafeArea(
         child: Column(
@@ -80,10 +80,16 @@ class ApplicationApprovedScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 9),
                       Text(
-                        l10n.applicationApprovedSubtitle(
-                          vehicle.name,
-                          vehicle.type.name,
-                        ),
+                        switch (plan) {
+                          LoanPlan() => l10n.applicationApprovedSubtitle(
+                            vehicle.name,
+                            vehicle.type.name,
+                          ),
+                          RentOffer() => l10n.rentApprovedSubtitle(
+                            vehicle.name,
+                            vehicle.type.name,
+                          ),
+                        },
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 14,
@@ -91,11 +97,18 @@ class ApplicationApprovedScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      HighlightCard(
-                        label: l10n.applicationApprovedPayDaily,
-                        value: formatUsd(plan.dailyPayment),
-                        note: l10n.applicationApprovedFromEarnings,
-                      ),
+                      switch (plan) {
+                        LoanPlan(:final dailyPayment) => HighlightCard(
+                          label: l10n.applicationApprovedPayDaily,
+                          value: formatUsd(dailyPayment),
+                          note: l10n.applicationApprovedFromEarnings,
+                        ),
+                        RentOffer(:final monthlyPayment) => HighlightCard(
+                          label: l10n.rentPayMonthly,
+                          value: formatUsd(monthlyPayment),
+                          note: l10n.rentNotOwned,
+                        ),
+                      },
                       const SizedBox(height: 10),
                       PickupCard(vehicleType: vehicle.type, approval: approval),
                     ],
@@ -111,7 +124,7 @@ class ApplicationApprovedScreen extends StatelessWidget {
                     builder: (_) => WhatToBringLoader(
                       repository: repository,
                       partnerName: vehicle.brand,
-                      upfrontPayment: plan.depositFor(vehicle.price),
+                      upfrontPayment: plan.upfrontPaymentFor(vehicle.price),
                     ),
                   ),
                 ),

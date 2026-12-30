@@ -372,6 +372,18 @@
   "rentServiceIncluded": "Included",
   "rentAtTheEnd": "At the end",
   "rentGiveBack": "Give it back",
+  "rentPlanName": "{vehicle} · rent",
+  "@rentPlanName": {
+    "placeholders": { "vehicle": { "type": "String" } }
+  },
+  "rentApprovedSubtitle": "{vehicle} {type, select, tukTuk{electric tuk-tuk} motorbike{electric motorbike} car{electric car} other{electric vehicle}} · rent",
+  "@rentApprovedSubtitle": {
+    "placeholders": {
+      "vehicle": { "type": "String" },
+      "type": { "type": "String" }
+    }
+  },
+  "rentPayMonthly": "You pay every month",
   "vehicleListTukTukTitle": "Electric tuk-tuk",
   "vehicleListScooterTitle": "Electric scooter",
   "vehicleListCarTitle": "Electric car",

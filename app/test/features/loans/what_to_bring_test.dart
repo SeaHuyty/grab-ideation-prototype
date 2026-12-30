@@ -329,7 +329,7 @@ class _FailsOnceRepository implements LoanRepository {
   @override
   Future<LoanApplication> sendApplication({
     required Vehicle vehicle,
-    required LoanPlan plan,
+    required PaymentPlan plan,
   }) => throw UnimplementedError();
 
   @override

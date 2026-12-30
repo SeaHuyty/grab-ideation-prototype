@@ -1223,6 +1223,24 @@ abstract class AppLocalizations {
   /// **'Give it back'**
   String get rentGiveBack;
 
+  /// No description provided for @rentPlanName.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} · rent'**
+  String rentPlanName(String vehicle);
+
+  /// No description provided for @rentApprovedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} {type, select, tukTuk{electric tuk-tuk} motorbike{electric motorbike} car{electric car} other{electric vehicle}} · rent'**
+  String rentApprovedSubtitle(String vehicle, String type);
+
+  /// No description provided for @rentPayMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay every month'**
+  String get rentPayMonthly;
+
   /// No description provided for @vehicleListTukTukTitle.
   ///
   /// In en, this message translates to:

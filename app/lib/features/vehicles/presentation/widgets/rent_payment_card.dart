@@ -4,7 +4,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/format/money_format.dart';
 import '../../../../shared/ui/app_card.dart';
 import '../../../../shared/ui/app_colors.dart';
-import '../../data/models/rent_offer.dart';
+import '../../../loans/data/models/loan_plan.dart';
 
 /// The monthly rent, next to what the driver earns a day.
 class RentPaymentCard extends StatelessWidget {

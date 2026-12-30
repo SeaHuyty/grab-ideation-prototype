@@ -750,6 +750,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rentGiveBack => 'Give it back';
 
   @override
+  String rentPlanName(String vehicle) {
+    return '$vehicle · rent';
+  }
+
+  @override
+  String rentApprovedSubtitle(String vehicle, String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'tukTuk': 'electric tuk-tuk',
+      'motorbike': 'electric motorbike',
+      'car': 'electric car',
+      'other': 'electric vehicle',
+    });
+    return '$vehicle $_temp0 · rent';
+  }
+
+  @override
+  String get rentPayMonthly => 'You pay every month';
+
+  @override
   String get vehicleListTukTukTitle => 'Electric tuk-tuk';
 
   @override

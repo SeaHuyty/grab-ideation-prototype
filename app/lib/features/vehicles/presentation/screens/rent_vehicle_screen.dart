@@ -6,20 +6,25 @@ import '../../../../shared/ui/info_rows_card.dart';
 import '../../../../shared/ui/listen_button.dart';
 import '../../../../shared/ui/primary_button.dart';
 import '../../../../shared/ui/simple_app_bar.dart';
+import '../../../loans/data/models/loan_plan.dart';
 import '../../../loans/data/models/vehicle.dart';
+import '../../../loans/data/repository/loan_repository.dart';
+import '../../../loans/presentation/screens/check_and_apply_loader.dart';
 import '../../../loans/presentation/widgets/vehicle_summary.dart';
-import '../../data/models/rent_offer.dart';
 import '../widgets/rent_deposit_card.dart';
 import '../widgets/rent_payment_card.dart';
-import 'vehicle_option_next_screen.dart';
 
 /// O.04R: shows what a driver pays to rent [vehicle], and the terms.
 class RentVehicleScreen extends StatelessWidget {
   const RentVehicleScreen({
     super.key,
+    required this.loanRepository,
     required this.vehicle,
     required this.offer,
   });
+
+  /// Sends the application in the next steps.
+  final LoanRepository loanRepository;
 
   final Vehicle vehicle;
   final RentOffer offer;
@@ -92,11 +97,13 @@ class RentVehicleScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
               child: PrimaryButton(
                 label: l10n.dailyLoanContinue,
-                // The next step is not designed yet.
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        VehicleOptionNextScreen(title: l10n.vehicleDetailsRent),
+                    builder: (_) => CheckAndApplyLoader(
+                      repository: loanRepository,
+                      vehicle: vehicle,
+                      plan: offer,
+                    ),
                   ),
                 ),
               ),

@@ -36,10 +36,10 @@ abstract interface class LoanRepository {
 
   Future<DriverProfile> fetchDriverProfile();
 
-  /// Applies for [plan] to buy [vehicle].
+  /// Applies to get [vehicle] with [plan], a loan or a rent.
   Future<LoanApplication> sendApplication({
     required Vehicle vehicle,
-    required LoanPlan plan,
+    required PaymentPlan plan,
   });
 
   /// The approval of the application for [vehicle].

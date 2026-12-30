@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 
-/// Placeholder for O.04R (rent) and O.04B (buy in full).
+/// Placeholder for O.04B (buy in full), and for vehicles without a rent offer.
 class VehicleOptionNextScreen extends StatelessWidget {
   const VehicleOptionNextScreen({super.key, required this.title});
 

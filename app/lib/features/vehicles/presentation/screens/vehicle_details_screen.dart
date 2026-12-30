@@ -67,7 +67,11 @@ class VehicleDetailsScreen extends StatelessWidget {
           onTap: () => open(
             rentOffer == null
                 ? VehicleOptionNextScreen(title: l10n.vehicleDetailsRent)
-                : RentVehicleScreen(vehicle: vehicle, offer: rentOffer),
+                : RentVehicleScreen(
+                    loanRepository: loanRepository,
+                    vehicle: vehicle,
+                    offer: rentOffer,
+                  ),
           ),
         ),
       ],

@@ -102,7 +102,7 @@ class _ManualRepository implements LoanRepository {
   @override
   Future<LoanApplication> sendApplication({
     required Vehicle vehicle,
-    required LoanPlan plan,
+    required PaymentPlan plan,
   }) {
     final send = Completer<LoanApplication>();
     sends.add(send);

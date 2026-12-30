@@ -1,5 +1,5 @@
+import '../../../loans/data/models/loan_plan.dart';
 import '../../../loans/data/models/vehicle.dart';
-import 'rent_offer.dart';
 
 /// A vehicle together with what a driver wants to know before choosing it.
 class VehicleDetails {

@@ -350,6 +350,22 @@
   "vehicleDetailsLoadError": "Could not load the vehicle",
   "vehicleDetailsRetry": "Try again",
   "vehicleDetailsNextPlaceholder": "Coming soon",
+  "buyHeadline": "Buy the {vehicle}",
+  "@buyHeadline": {
+    "placeholders": { "vehicle": { "type": "String" } }
+  },
+  "buyDiscount": "Pay-in-full discount",
+  "buyYouPay": "You pay",
+  "buyGift": "Your gift",
+  "buyGiftCollect": "Collect it when you pick up",
+  "buyWhere": "Where to buy",
+  "buyOfferEnds": "Offer ends {date} · discount and gift set by {brand}",
+  "@buyOfferEnds": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "brand": { "type": "String" }
+    }
+  },
   "rentHeadline": "Rent the {vehicle}",
   "@rentHeadline": {
     "placeholders": { "vehicle": { "type": "String" } }

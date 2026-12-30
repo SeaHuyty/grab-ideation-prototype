@@ -1145,6 +1145,48 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get vehicleDetailsNextPlaceholder;
 
+  /// No description provided for @buyHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy the {vehicle}'**
+  String buyHeadline(String vehicle);
+
+  /// No description provided for @buyDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay-in-full discount'**
+  String get buyDiscount;
+
+  /// No description provided for @buyYouPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay'**
+  String get buyYouPay;
+
+  /// No description provided for @buyGift.
+  ///
+  /// In en, this message translates to:
+  /// **'Your gift'**
+  String get buyGift;
+
+  /// No description provided for @buyGiftCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect it when you pick up'**
+  String get buyGiftCollect;
+
+  /// No description provided for @buyWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to buy'**
+  String get buyWhere;
+
+  /// No description provided for @buyOfferEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer ends {date} · discount and gift set by {brand}'**
+  String buyOfferEnds(String date, String brand);
+
   /// No description provided for @rentHeadline.
   ///
   /// In en, this message translates to:

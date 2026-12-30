@@ -698,6 +698,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehicleDetailsNextPlaceholder => 'Coming soon';
 
   @override
+  String buyHeadline(String vehicle) {
+    return 'Buy the $vehicle';
+  }
+
+  @override
+  String get buyDiscount => 'Pay-in-full discount';
+
+  @override
+  String get buyYouPay => 'You pay';
+
+  @override
+  String get buyGift => 'Your gift';
+
+  @override
+  String get buyGiftCollect => 'Collect it when you pick up';
+
+  @override
+  String get buyWhere => 'Where to buy';
+
+  @override
+  String buyOfferEnds(String date, String brand) {
+    return 'Offer ends $date · discount and gift set by $brand';
+  }
+
+  @override
   String rentHeadline(String vehicle) {
     return 'Rent the $vehicle';
   }

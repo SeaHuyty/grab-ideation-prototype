@@ -6,6 +6,7 @@ abstract final class AppColors {
   static const border = Color(0xFFE3E5E8);
   static const darkGreen = Color(0xFF00662F);
   static const button = Color(0xFF4FAF5B);
+  static const offerNotice = Color(0xFFFFF1D6);
   static const mint = Color(0xFFC9F0DC);
   static const card = Color(0xFF214835);
   static const cardAccent = Color(0xFF8DE8B4);

@@ -7,9 +7,11 @@ import '../../../loans/presentation/screens/compare_loan_offers_loader.dart';
 import '../../../loans/presentation/screens/daily_auto_loan_loader.dart';
 import 'package:grab_driver/shared/ui/app_colors.dart';
 import '../../data/models/vehicle_details.dart';
+import '../../data/repository/buy_offers.dart';
 import '../widgets/purchase_option_card.dart';
 import '../widgets/vehicle_photo.dart';
 import '../widgets/vehicle_specs.dart';
+import 'buy_vehicle_screen.dart';
 import 'rent_vehicle_screen.dart';
 import 'vehicle_option_next_screen.dart';
 
@@ -31,6 +33,7 @@ class VehicleDetailsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final vehicle = details.vehicle;
     final rentOffer = details.rentOffer;
+    final buyOffer = buyOfferFor(vehicle.id);
     final isKhmer = Localizations.localeOf(context).languageCode == 'km';
 
     void open(Widget screen) {
@@ -72,8 +75,11 @@ class VehicleDetailsScreen extends StatelessWidget {
       PurchaseOptionCard(
         title: l10n.vehicleDetailsBuy,
         subtitle: l10n.vehicleDetailsPayInFull,
-        onTap: () =>
-            open(VehicleOptionNextScreen(title: l10n.vehicleDetailsBuy)),
+        onTap: () => open(
+          buyOffer == null
+              ? VehicleOptionNextScreen(title: l10n.vehicleDetailsBuy)
+              : BuyVehicleScreen(vehicle: vehicle, offer: buyOffer),
+        ),
       ),
     ];
 

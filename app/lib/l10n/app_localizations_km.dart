@@ -499,6 +499,31 @@ class AppLocalizationsKm extends AppLocalizations {
   String get vehicleDetailsNextPlaceholder => 'នឹងមកដល់ឆាប់ៗ';
 
   @override
+  String buyHeadline(String vehicle) {
+    return 'ទិញ $vehicle';
+  }
+
+  @override
+  String get buyDiscount => 'បញ្ចុះតម្លៃពេលបង់ពេញ';
+
+  @override
+  String get buyYouPay => 'អ្នកបង់';
+
+  @override
+  String get buyGift => 'កាដូរបស់អ្នក';
+
+  @override
+  String get buyGiftCollect => 'ទទួលវានៅពេលមកយកយាន';
+
+  @override
+  String get buyWhere => 'កន្លែងទិញ';
+
+  @override
+  String buyOfferEnds(String date, String brand) {
+    return 'ការផ្តល់ជូនផុតកំណត់ $date · ការបញ្ចុះតម្លៃ និងកាដូកំណត់ដោយ $brand';
+  }
+
+  @override
   String rentHeadline(String vehicle) {
     return 'ជួល $vehicle';
   }

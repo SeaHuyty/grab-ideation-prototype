@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:grab_driver/core/locale/locale_controller.dart';
+import 'package:grab_driver/features/loans/data/models/loan_application.dart';
 import 'package:grab_driver/features/loans/data/models/my_loan.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/features/loans/presentation/screens/application_approved_loader.dart';
+import 'package:grab_driver/features/loans/presentation/screens/application_sent_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/my_loan_screen.dart';
 import 'package:grab_driver/features/loans/presentation/widgets/my_loan_card.dart';
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
@@ -38,6 +41,7 @@ class HomeScreen extends StatefulWidget {
     required this.testDriveRepository,
     this.paymentOptionsRepository,
     this.loan,
+    this.applicationSource,
     this.map = const MapBackground(),
   });
 
@@ -51,11 +55,16 @@ class HomeScreen extends StatefulWidget {
   final LoanRepository loanRepository;
   final VehicleRepository vehicleRepository;
   final TestDriveRepository testDriveRepository;
+
   /// Suggests a way to pay on vehicle details. Null suggests nothing.
   final PaymentOptionsRepository? paymentOptionsRepository;
 
   /// The loan the driver is paying now, if any.
   final MyLoan? loan;
+
+  /// Where the driver's daily auto-loan application stands, for the
+  /// Switch & Save card. Null shows no application.
+  final LatestApplicationSource? applicationSource;
 
   /// The map behind the controls. Tests replace it so they need no network.
   final Widget map;
@@ -66,6 +75,77 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late bool _isOnline = widget.summary.isOnline;
+
+  /// The driver's newest application, once loaded.
+  LoanApplicationSummary? _application;
+  bool _wasCurrent = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadApplication();
+  }
+
+  // Loads the application again each time the driver comes back to home,
+  // so a decision made meanwhile shows up.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+    if (isCurrent && !_wasCurrent) _loadApplication();
+    _wasCurrent = isCurrent;
+  }
+
+  Future<void> _loadApplication() async {
+    final source = widget.applicationSource;
+    if (source == null) return;
+    try {
+      final application = await source.fetchLatestApplication();
+      if (mounted) setState(() => _application = application);
+    } on Exception {
+      // The card keeps what it showed; home still works without it.
+    }
+  }
+
+  /// Opens the application at the screen for where it stands.
+  Future<void> _openApplication(LoanApplicationSummary application) async {
+    try {
+      final offer = await widget.loanRepository.fetchDailyLoanOffer(
+        vehicleId: application.vehicleId,
+      );
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => application.status == LoanApplicationStatus.pending
+              ? ApplicationSentScreen(
+                  repository: widget.loanRepository,
+                  application: LoanApplication(
+                    appliedAt: application.appliedAt,
+                    currentStep: LoanApplicationStep.grabCheck,
+                  ),
+                  vehicle: offer.vehicle,
+                  plan: offer.plan,
+                )
+              : ApplicationApprovedLoader(
+                  repository: widget.loanRepository,
+                  vehicle: offer.vehicle,
+                  plan: offer.plan,
+                ),
+        ),
+      );
+    } on Exception {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).homeApplicationOpenError,
+            ),
+          ),
+        );
+    }
+  }
 
   /// Shows the new status at once, and goes back to the old one if the
   /// backend can't save it.
@@ -207,6 +287,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           _BottomPanel(
             loan: widget.loan,
+            application: _application,
+            onViewApplication: _openApplication,
             onSeeLoan: _openMyLoan,
             isOnline: _isOnline,
             onAction: _showComingSoon,
@@ -222,6 +304,8 @@ class _HomeScreenState extends State<HomeScreen> {
 class _BottomPanel extends StatelessWidget {
   const _BottomPanel({
     required this.loan,
+    required this.application,
+    required this.onViewApplication,
     required this.onSeeLoan,
     required this.isOnline,
     required this.onAction,
@@ -229,6 +313,8 @@ class _BottomPanel extends StatelessWidget {
   });
 
   final MyLoan? loan;
+  final LoanApplicationSummary? application;
+  final ValueChanged<LoanApplicationSummary> onViewApplication;
   final ValueChanged<MyLoan> onSeeLoan;
   final bool isOnline;
   final VoidCallback onAction;
@@ -298,7 +384,14 @@ class _BottomPanel extends StatelessWidget {
             if (loan case final loan?)
               MyLoanCard(loan: loan, onSeeDays: () => onSeeLoan(loan))
             else if (onGetStarted case final onGetStarted?)
-              SwitchAndSaveCard(onGetStarted: onGetStarted),
+              SwitchAndSaveCard(
+                onGetStarted: onGetStarted,
+                application: application,
+                onViewApplication: switch (application) {
+                  final application? => () => onViewApplication(application),
+                  null => null,
+                },
+              ),
           ],
         ),
       ),

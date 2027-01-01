@@ -53,6 +53,12 @@ void _expectInCard(int card, List<String> texts) {
 }
 
 class _FailsOnceRepository implements LoanRepository {
+  @override
+  Future<LoanApplicationResult> fetchApplicationResult({
+    required Vehicle vehicle,
+    required PaymentPlan plan,
+  }) async => ApplicationApproved(await fetchLoanApproval(vehicle: vehicle));
+
   int calls = 0;
 
   @override

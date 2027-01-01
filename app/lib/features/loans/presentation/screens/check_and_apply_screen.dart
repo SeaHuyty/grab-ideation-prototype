@@ -39,12 +39,16 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
   bool _sending = false;
   bool _sendFailed = false;
 
+  /// The driver already has an application waiting, or an approved loan.
+  bool _alreadyApplied = false;
+
   Future<void> _apply() async {
     // A second tap can arrive before the button is redrawn as disabled.
     if (_sending) return;
     setState(() {
       _sending = true;
       _sendFailed = false;
+      _alreadyApplied = false;
     });
 
     final LoanApplication application;
@@ -53,6 +57,13 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
         vehicle: widget.vehicle,
         plan: widget.plan,
       );
+    } on ApplicationConflictException {
+      if (!mounted) return;
+      setState(() {
+        _sending = false;
+        _alreadyApplied = true;
+      });
+      return;
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -140,13 +151,15 @@ class _CheckAndApplyScreenState extends State<CheckAndApplyScreen> {
                 ),
               ),
             ),
-            if (_sendFailed)
+            if (_sendFailed || _alreadyApplied)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Semantics(
                   liveRegion: true,
                   child: Text(
-                    l10n.applicationSentSendError,
+                    _alreadyApplied
+                        ? l10n.checkApplyAlreadyApplied
+                        : l10n.applicationSentSendError,
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 14, color: AppColors.red),
                   ),

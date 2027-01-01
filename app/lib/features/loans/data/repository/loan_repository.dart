@@ -27,6 +27,13 @@ class UnknownPartnerException implements Exception {
   String toString() => 'UnknownPartnerException: $name';
 }
 
+/// Reads the driver's newest daily auto-loan application, so home can show
+/// where it stands.
+abstract interface class LatestApplicationSource {
+  /// Null when the driver hasn't applied yet.
+  Future<LoanApplicationSummary?> fetchLatestApplication();
+}
+
 abstract interface class LoanRepository {
   /// Fails with an [UnknownVehicleException] if the vehicle is not known.
   Future<DailyLoanOffer> fetchDailyLoanOffer({required String vehicleId});
@@ -37,6 +44,9 @@ abstract interface class LoanRepository {
   Future<DriverProfile> fetchDriverProfile();
 
   /// Applies to get [vehicle] with [plan], a loan or a rent.
+  ///
+  /// Fails with an [ApplicationConflictException] if the driver can't apply
+  /// now.
   Future<LoanApplication> sendApplication({
     required Vehicle vehicle,
     required PaymentPlan plan,
@@ -44,6 +54,13 @@ abstract interface class LoanRepository {
 
   /// The approval of the application for [vehicle].
   Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle});
+
+  /// Where the application for [vehicle] with [plan] stands: waiting,
+  /// approved (with the approval), or rejected (with why).
+  Future<LoanApplicationResult> fetchApplicationResult({
+    required Vehicle vehicle,
+    required PaymentPlan plan,
+  });
 
   /// The brand or bank called [name], which is the brand of a vehicle or the
   /// name of a loan offer.

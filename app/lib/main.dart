@@ -7,6 +7,8 @@ import 'features/home/data/repository/api_home_repository.dart';
 import 'features/home/data/repository/home_repository.dart';
 import 'features/home/presentation/screens/home_loader.dart';
 import 'features/home/presentation/widgets/map_background.dart';
+import 'features/loans/data/repository/api_loan_repository.dart';
+import 'features/loans/data/repository/loan_repository.dart';
 import 'features/loans/data/repository/mock_loan_repository.dart';
 import 'features/loans/data/repository/mock_my_loan_repository.dart';
 import 'features/switch_save/data/repository/api_switch_save_repository.dart';
@@ -29,6 +31,7 @@ Future<void> main() async {
   final switchSaveRepository = ApiSwitchSaveRepository();
   final vehicleRepository = ApiVehicleRepository();
   final paymentOptionsRepository = ApiPaymentOptionsRepository();
+  final loanRepository = ApiLoanRepository();
   runApp(
     DevicePreview(
       enabled: kIsWeb && !kReleaseMode,
@@ -37,6 +40,8 @@ Future<void> main() async {
         testDriveRepository: testDriveRepository,
         homeRepository: homeRepository,
         switchSaveRepository: switchSaveRepository,
+        loanRepository: loanRepository,
+        applicationSource: loanRepository,
         vehicleRepository: vehicleRepository,
         paymentOptionsRepository: paymentOptionsRepository,
       ),
@@ -51,6 +56,8 @@ class MyApp extends StatelessWidget {
     required this.testDriveRepository,
     this.homeRepository = const MockHomeRepository(),
     this.switchSaveRepository = const MockSwitchSaveRepository(),
+    this.loanRepository = const MockLoanRepository(),
+    this.applicationSource,
     this.vehicleRepository = const MockVehicleRepository(),
     this.paymentOptionsRepository = const MockPaymentOptionsRepository(),
     this.map = const MapBackground(),
@@ -62,6 +69,10 @@ class MyApp extends StatelessWidget {
   /// The app passes the backend versions; tests keep the sample data.
   final HomeRepository homeRepository;
   final SwitchSaveRepository switchSaveRepository;
+  final LoanRepository loanRepository;
+
+  /// Where the driver's application stands. Null in tests: no application.
+  final LatestApplicationSource? applicationSource;
   final VehicleRepository vehicleRepository;
   final PaymentOptionsRepository paymentOptionsRepository;
 
@@ -93,7 +104,8 @@ class MyApp extends StatelessWidget {
           home: HomeLoader(
             repository: homeRepository,
             switchSaveRepository: switchSaveRepository,
-            loanRepository: const MockLoanRepository(),
+            loanRepository: loanRepository,
+            applicationSource: applicationSource,
             vehicleRepository: vehicleRepository,
             testDriveRepository: testDriveRepository,
             myLoanRepository: const MockMyLoanRepository(),

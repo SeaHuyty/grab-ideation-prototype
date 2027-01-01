@@ -1771,6 +1771,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About {amount} a day'**
   String suggestedAboutDaily(String amount);
+
+  /// No description provided for @checkApplyAlreadyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'You already applied for a daily auto-loan, so you can\'t apply again for now.'**
+  String get checkApplyAlreadyApplied;
+
+  /// No description provided for @applicationPendingHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab is still checking'**
+  String get applicationPendingHeadline;
+
+  /// No description provided for @applicationPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send you a message when there\'s an answer.'**
+  String get applicationPendingBody;
+
+  /// No description provided for @applicationPendingCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get applicationPendingCheckAgain;
+
+  /// No description provided for @applicationRejectedHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application wasn\'t approved'**
+  String get applicationRejectedHeadline;
+
+  /// No description provided for @applicationRejectedHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get applicationRejectedHome;
+
+  /// No description provided for @rejectionDocumentExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {document} has expired. Renew it in the Grab app, then apply again.'**
+  String rejectionDocumentExpired(String document);
+
+  /// No description provided for @rejectionDocumentNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab couldn\'t check your {document}. Update it in the Grab app, then apply again.'**
+  String rejectionDocumentNotVerified(String document);
+
+  /// No description provided for @rejectionPaymentTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily payment is too high for your earnings. Try a cheaper vehicle, or renting.'**
+  String get rejectionPaymentTooHigh;
+
+  /// No description provided for @rejectionNotEnoughHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'You need more time driving with Grab first. Try again later.'**
+  String get rejectionNotEnoughHistory;
+
+  /// No description provided for @documentName.
+  ///
+  /// In en, this message translates to:
+  /// **'{document, select, nationalId{national ID} drivingLicence{driving licence} vehicleRegistration{vehicle registration} other{document}}'**
+  String documentName(String document);
+
+  /// No description provided for @homeApplicationWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent · {vehicle}'**
+  String homeApplicationWaitingTitle(String vehicle);
+
+  /// No description provided for @homeApplicationWaitingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab is checking your daily auto-loan application.'**
+  String get homeApplicationWaitingBody;
+
+  /// No description provided for @homeApplicationApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved · {vehicle}'**
+  String homeApplicationApprovedTitle(String vehicle);
+
+  /// No description provided for @homeApplicationApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily auto-loan is approved. See when and where to collect it.'**
+  String get homeApplicationApprovedBody;
+
+  /// No description provided for @homeApplicationRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved · {vehicle}'**
+  String homeApplicationRejectedTitle(String vehicle);
+
+  /// No description provided for @homeApplicationRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application wasn\'t approved. See why, then try again.'**
+  String get homeApplicationRejectedBody;
+
+  /// No description provided for @homeApplicationView.
+  ///
+  /// In en, this message translates to:
+  /// **'View application'**
+  String get homeApplicationView;
+
+  /// No description provided for @homeApplicationSeeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'See details'**
+  String get homeApplicationSeeDetails;
+
+  /// No description provided for @homeApplicationSeeWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'See why'**
+  String get homeApplicationSeeWhy;
+
+  /// No description provided for @homeApplicationChooseAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a vehicle again'**
+  String get homeApplicationChooseAgain;
+
+  /// No description provided for @homeApplicationOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open your application. Try again.'**
+  String get homeApplicationOpenError;
+
+  /// No description provided for @applicationBackToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get applicationBackToHome;
 }
 
 class _AppLocalizationsDelegate

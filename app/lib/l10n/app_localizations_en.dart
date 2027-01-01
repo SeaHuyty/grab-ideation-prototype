@@ -1093,4 +1093,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String suggestedAboutDaily(String amount) {
     return 'About $amount a day';
   }
+
+  @override
+  String get checkApplyAlreadyApplied =>
+      'You already applied for a daily auto-loan, so you can\'t apply again for now.';
+
+  @override
+  String get applicationPendingHeadline => 'Grab is still checking';
+
+  @override
+  String get applicationPendingBody =>
+      'We\'ll send you a message when there\'s an answer.';
+
+  @override
+  String get applicationPendingCheckAgain => 'Check again';
+
+  @override
+  String get applicationRejectedHeadline => 'Your application wasn\'t approved';
+
+  @override
+  String get applicationRejectedHome => 'Back to home';
+
+  @override
+  String rejectionDocumentExpired(String document) {
+    return 'Your $document has expired. Renew it in the Grab app, then apply again.';
+  }
+
+  @override
+  String rejectionDocumentNotVerified(String document) {
+    return 'Grab couldn\'t check your $document. Update it in the Grab app, then apply again.';
+  }
+
+  @override
+  String get rejectionPaymentTooHigh =>
+      'The daily payment is too high for your earnings. Try a cheaper vehicle, or renting.';
+
+  @override
+  String get rejectionNotEnoughHistory =>
+      'You need more time driving with Grab first. Try again later.';
+
+  @override
+  String documentName(String document) {
+    String _temp0 = intl.Intl.selectLogic(document, {
+      'nationalId': 'national ID',
+      'drivingLicence': 'driving licence',
+      'vehicleRegistration': 'vehicle registration',
+      'other': 'document',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String homeApplicationWaitingTitle(String vehicle) {
+    return 'Application sent · $vehicle';
+  }
+
+  @override
+  String get homeApplicationWaitingBody =>
+      'Grab is checking your daily auto-loan application.';
+
+  @override
+  String homeApplicationApprovedTitle(String vehicle) {
+    return 'Approved · $vehicle';
+  }
+
+  @override
+  String get homeApplicationApprovedBody =>
+      'Your daily auto-loan is approved. See when and where to collect it.';
+
+  @override
+  String homeApplicationRejectedTitle(String vehicle) {
+    return 'Not approved · $vehicle';
+  }
+
+  @override
+  String get homeApplicationRejectedBody =>
+      'Your application wasn\'t approved. See why, then try again.';
+
+  @override
+  String get homeApplicationView => 'View application';
+
+  @override
+  String get homeApplicationSeeDetails => 'See details';
+
+  @override
+  String get homeApplicationSeeWhy => 'See why';
+
+  @override
+  String get homeApplicationChooseAgain => 'Choose a vehicle again';
+
+  @override
+  String get homeApplicationOpenError =>
+      'Couldn\'t open your application. Try again.';
+
+  @override
+  String get applicationBackToHome => 'Back to home';
 }

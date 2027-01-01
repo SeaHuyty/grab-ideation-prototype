@@ -8,5 +8,7 @@ import { DriversService } from './drivers.service.js';
   imports: [PrismaModule],
   controllers: [DriversController],
   providers: [DriversService, DriverGuard],
+  // Other modules' driver routes use the same guard.
+  exports: [DriversService, DriverGuard],
 })
 export class DriversModule {}

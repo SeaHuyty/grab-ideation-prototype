@@ -8,6 +8,7 @@ const links: { to: string; label: string; icon: IconName }[] = [
   { to: '/test-drive-events', label: 'Test drive events', icon: 'event' },
   { to: '/ev-videos', label: 'EV videos', icon: 'video' },
   { to: '/partner-companies', label: 'Partner companies', icon: 'company' },
+  { to: '/loan-applications', label: 'Loan applications', icon: 'application' },
   { to: '/loan-repayments', label: 'Loan repayments', icon: 'loan' },
 ]
 

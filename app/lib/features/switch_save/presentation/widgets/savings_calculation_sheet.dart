@@ -95,7 +95,7 @@ class SavingsCalculationSheet extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              '${l10n.savingsHowMonthly('\$${estimate.monthlySaving.round()}', SavingsEstimate.workingDaysPerMonth)}\n'
+              '${l10n.savingsHowMonthly('\$${estimate.monthlySaving.round()}', SavingsEstimate.daysPerMonth)}\n'
               '${l10n.savingsHowDisclaimer}',
               style: const TextStyle(
                 fontSize: 13,

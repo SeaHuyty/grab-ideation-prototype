@@ -5,6 +5,7 @@ import 'package:grab_driver/features/loans/data/repository/loan_repository.dart'
 import 'package:grab_driver/features/loans/data/repository/my_loan_repository.dart';
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
 import 'package:grab_driver/features/test_drive/data/repository/test_drive_repository.dart';
+import 'package:grab_driver/features/vehicles/data/repository/payment_options_repository.dart';
 import 'package:grab_driver/features/vehicles/data/repository/vehicle_repository.dart';
 import 'package:grab_driver/shared/ui/async_loader.dart';
 
@@ -25,6 +26,7 @@ class HomeLoader extends StatelessWidget {
     required this.vehicleRepository,
     required this.testDriveRepository,
     required this.myLoanRepository,
+    this.paymentOptionsRepository,
     this.map = const MapBackground(),
   });
 
@@ -34,6 +36,8 @@ class HomeLoader extends StatelessWidget {
   final VehicleRepository vehicleRepository;
   final TestDriveRepository testDriveRepository;
   final MyLoanRepository myLoanRepository;
+  /// Suggests a way to pay on vehicle details. Null suggests nothing.
+  final PaymentOptionsRepository? paymentOptionsRepository;
   final Widget map;
 
   Future<_HomeData> _load() async => (
@@ -54,6 +58,7 @@ class HomeLoader extends StatelessWidget {
         vehicleRepository: vehicleRepository,
         testDriveRepository: testDriveRepository,
         loan: data.loan,
+        paymentOptionsRepository: paymentOptionsRepository,
         map: map,
       ),
     );

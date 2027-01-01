@@ -8,6 +8,7 @@ import 'package:grab_driver/features/loans/presentation/widgets/my_loan_card.dar
 import 'package:grab_driver/features/switch_save/data/repository/switch_save_repository.dart';
 import 'package:grab_driver/features/switch_save/presentation/widgets/switch_save_header.dart';
 import 'package:grab_driver/features/test_drive/data/repository/test_drive_repository.dart';
+import 'package:grab_driver/features/vehicles/data/repository/payment_options_repository.dart';
 import 'package:grab_driver/features/vehicles/data/repository/vehicle_repository.dart';
 import 'package:grab_driver/features/vehicles/presentation/screens/vehicle_list_loader.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
@@ -35,6 +36,7 @@ class HomeScreen extends StatefulWidget {
     required this.loanRepository,
     required this.vehicleRepository,
     required this.testDriveRepository,
+    this.paymentOptionsRepository,
     this.loan,
     this.map = const MapBackground(),
   });
@@ -49,6 +51,8 @@ class HomeScreen extends StatefulWidget {
   final LoanRepository loanRepository;
   final VehicleRepository vehicleRepository;
   final TestDriveRepository testDriveRepository;
+  /// Suggests a way to pay on vehicle details. Null suggests nothing.
+  final PaymentOptionsRepository? paymentOptionsRepository;
 
   /// The loan the driver is paying now, if any.
   final MyLoan? loan;
@@ -97,6 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
           repository: widget.vehicleRepository,
           loanRepository: widget.loanRepository,
           initialType: widget.summary.vehicleType,
+          paymentOptionsRepository: widget.paymentOptionsRepository,
           header: SwitchSaveHeader(
             vehicleType: widget.summary.vehicleType,
             repository: widget.switchSaveRepository,

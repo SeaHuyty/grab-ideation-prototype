@@ -53,6 +53,35 @@ describe('Drivers (e2e)', () => {
     return Promise.resolve({ ...row });
   };
 
+  // WEGO and its offers, as seeded.
+  const offer = (
+    type: string,
+    lenderName: string,
+    depositUsd: string | null,
+    paymentUsd: string,
+    paymentPeriod: string,
+    termMonths: number,
+  ) => ({
+    id: `${type}-${lenderName}`,
+    type,
+    lenderName,
+    depositUsd: depositUsd === null ? null : decimal(depositUsd),
+    paymentUsd: decimal(paymentUsd),
+    paymentPeriod,
+    termMonths,
+  });
+  const wego = {
+    code: 'wego',
+    offers: [
+      offer('DAILY_AUTO_LOAN', 'Grab', '780.00', '3.00', 'DAY', 36),
+      offer('AUTO_LOAN', 'WEGO', '300.00', '100.00', 'MONTH', 36),
+      offer('AUTO_LOAN', 'Woori Bank', null, '125.00', 'MONTH', 36),
+      offer('RENT', 'WEGO', '150.00', '70.00', 'MONTH', 12),
+    ],
+  };
+  const findVehicle = ({ where }: { where: { code: string } }) =>
+    Promise.resolve(where.code === wego.code ? wego : null);
+
   const get = (path: string, id: string | null = driverId) => {
     const req = request(app.getHttpServer()).get(`/drivers/me/${path}`);
     return id === null ? req : req.set('X-Driver-Id', id);
@@ -62,7 +91,10 @@ describe('Drivers (e2e)', () => {
     rows = [seededDriver()];
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(PrismaService)
-      .useValue({ driver: { findUnique, update } })
+      .useValue({
+        driver: { findUnique, update },
+        vehicle: { findUnique: findVehicle },
+      })
       .compile();
     app = moduleRef.createNestApplication();
     configureApp(app);
@@ -131,6 +163,52 @@ describe('Drivers (e2e)', () => {
 
       const { body } = await get('savings-estimate').expect(409);
       expect(body.message).toBe('You already drive an EV');
+    });
+  });
+
+  describe('payment options', () => {
+    it('suggests the daily auto-loan to a driver earning $22 a day', async () => {
+      const { body } = await get('vehicles/wego/payment-options').expect(200);
+
+      expect(body.data.earningsPerDay).toBe(22);
+      expect(body.data.affordableSharePercent).toBe(25);
+      expect(body.data.suggested).toMatchObject({
+        type: 'dailyAutoLoan',
+        lender: 'Grab',
+        deposit: 780,
+        payment: 3,
+        paymentPeriod: 'day',
+        termMonths: 36,
+        dailyCost: 3,
+        sharePercent: 14,
+        keepPerDay: 19,
+        affordable: true,
+      });
+      expect(body.data.options.map((o: { type: string }) => o.type)).toEqual([
+        'dailyAutoLoan',
+        'autoLoan',
+        'autoLoan',
+        'rent',
+      ]);
+      expect(body.data.options[2].deposit).toBeNull();
+    });
+
+    it('suggests rent when no loan fits the earnings', async () => {
+      rows[0].earningsPerDay = decimal('11.00') as never;
+
+      const { body } = await get('vehicles/wego/payment-options').expect(200);
+      expect(body.data.suggested.type).toBe('rent');
+    });
+
+    it('suggests nothing when nothing fits', async () => {
+      rows[0].earningsPerDay = decimal('8.00') as never;
+
+      const { body } = await get('vehicles/wego/payment-options').expect(200);
+      expect(body.data.suggested).toBeNull();
+    });
+
+    it('is not found for an unknown vehicle', async () => {
+      await get('vehicles/not_a_vehicle/payment-options').expect(404);
     });
   });
 

@@ -5,6 +5,7 @@ import '../../../../shared/ui/back_button.dart';
 import '../../../loans/data/models/vehicle.dart';
 import '../../../loans/data/repository/loan_repository.dart';
 import '../../data/models/vehicle_details.dart';
+import '../../data/repository/payment_options_repository.dart';
 import '../../data/repository/vehicle_repository.dart';
 import 'vehicle_list_screen.dart';
 
@@ -16,6 +17,7 @@ class VehicleListLoader extends StatefulWidget {
     required this.loanRepository,
     this.initialType = VehicleType.tukTuk,
     this.header,
+    this.paymentOptionsRepository,
   });
 
   final VehicleRepository repository;
@@ -24,6 +26,9 @@ class VehicleListLoader extends StatefulWidget {
 
   /// Passed on to [VehicleListScreen.header].
   final Widget? header;
+
+  /// Passed on to [VehicleListScreen.paymentOptionsRepository].
+  final PaymentOptionsRepository? paymentOptionsRepository;
 
   @override
   State<VehicleListLoader> createState() => _VehicleListLoaderState();
@@ -81,6 +86,7 @@ class _VehicleListLoaderState extends State<VehicleListLoader> {
           vehicles: vehicles,
           initialType: widget.initialType,
           header: widget.header,
+          paymentOptionsRepository: widget.paymentOptionsRepository,
         );
       },
     );

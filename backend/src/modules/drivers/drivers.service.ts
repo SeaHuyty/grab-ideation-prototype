@@ -1,10 +1,28 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { vehicleTypeNames } from '../../common/utils/vehicle-type-names.js';
+import type { Environment } from '../../core/config/configuration.js';
 import { PrismaService } from '../../core/database/prisma.service.js';
-import { type Driver, FuelType } from '../../generated/prisma/client.js';
+import {
+  type Driver,
+  FuelType,
+  OfferType,
+  PaymentPeriod,
+} from '../../generated/prisma/client.js';
 import { CHARGING_COST_PER_KM } from './charging-costs.js';
+import { type OfferKind, suggestPaymentOption } from './payment-options.js';
 
 // The names the Flutter app uses.
+const offerKinds: Record<OfferType, OfferKind> = {
+  [OfferType.DAILY_AUTO_LOAN]: 'dailyAutoLoan',
+  [OfferType.AUTO_LOAN]: 'autoLoan',
+  [OfferType.RENT]: 'rent',
+};
+
 const fuelTypeNames = {
   [FuelType.PETROL]: 'petrol',
   [FuelType.DIESEL]: 'diesel',
@@ -18,7 +36,10 @@ const dollars = (value: { toString(): string } | number) =>
 
 @Injectable()
 export class DriversService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly config: ConfigService<Environment, true>,
+  ) {}
 
   findById(id: string): Promise<Driver | null> {
     return this.prisma.driver.findUnique({ where: { id } });
@@ -77,6 +98,33 @@ export class DriversService {
       data: { fuelSpendPerDay },
     });
     return this.savingsEstimate(updated);
+  }
+
+  /**
+   * The ways to pay for a vehicle, worked out for this driver, with the one
+   * that suits them best. [vehicleCode] is the ID the driver app uses.
+   */
+  async paymentOptions(driver: Driver, vehicleCode: string) {
+    const vehicle = await this.prisma.vehicle.findUnique({
+      where: { code: vehicleCode },
+      include: { offers: true },
+    });
+    if (!vehicle) throw new NotFoundException('Vehicle not found');
+
+    return suggestPaymentOption(
+      vehicle.offers.map((offer) => ({
+        id: offer.id,
+        type: offerKinds[offer.type],
+        lender: offer.lenderName,
+        deposit: offer.depositUsd === null ? null : dollars(offer.depositUsd),
+        payment: dollars(offer.paymentUsd),
+        paymentPeriod:
+          offer.paymentPeriod === PaymentPeriod.DAY ? 'day' : 'month',
+        termMonths: offer.termMonths,
+      })),
+      dollars(driver.earningsPerDay),
+      this.config.get('AFFORDABLE_SHARE_PERCENT', { infer: true }),
+    );
   }
 
   async setOnline(driver: Driver, isOnline: boolean) {

@@ -1030,7 +1030,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String savingsHowMonthly(String amount, int days) {
-    return 'About $amount a month ($days working days)';
+    return 'About $amount a month ($days days)';
   }
 
   @override
@@ -1058,4 +1058,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fuelSpendSaveError => 'Could not save. Try again.';
+
+  @override
+  String get suggestedForYou => 'Suggested for you';
+
+  @override
+  String get suggestedStartByRenting => 'Start by renting';
+
+  @override
+  String suggestedTitle(String option, String amount) {
+    return '$option · $amount / day';
+  }
+
+  @override
+  String suggestedReason(int percent, String earnings, String keep) {
+    return '$percent% of your $earnings a day · you still keep $keep.';
+  }
+
+  @override
+  String get suggestedLowDeposit => 'Low deposit, fits your earnings.';
+
+  @override
+  String get suggestedFits => 'Fits your earnings.';
+
+  @override
+  String get vehicleDetailsOtherWays => 'Other ways';
+
+  @override
+  String suggestedTitleMonthly(String option, String amount) {
+    return '$option · $amount / month';
+  }
+
+  @override
+  String suggestedAboutDaily(String amount) {
+    return 'About $amount a day';
+  }
 }

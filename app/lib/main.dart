@@ -16,6 +16,8 @@ import 'features/test_drive/data/repository/test_drive_repository.dart';
 import 'features/vehicles/data/repository/api_vehicle_repository.dart';
 import 'features/vehicles/data/repository/mock_vehicle_repository.dart';
 import 'features/vehicles/data/repository/vehicle_repository.dart';
+import 'features/vehicles/data/repository/api_payment_options_repository.dart';
+import 'features/vehicles/data/repository/payment_options_repository.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -26,6 +28,7 @@ Future<void> main() async {
   final homeRepository = ApiHomeRepository();
   final switchSaveRepository = ApiSwitchSaveRepository();
   final vehicleRepository = ApiVehicleRepository();
+  final paymentOptionsRepository = ApiPaymentOptionsRepository();
   runApp(
     DevicePreview(
       enabled: kIsWeb && !kReleaseMode,
@@ -35,6 +38,7 @@ Future<void> main() async {
         homeRepository: homeRepository,
         switchSaveRepository: switchSaveRepository,
         vehicleRepository: vehicleRepository,
+        paymentOptionsRepository: paymentOptionsRepository,
       ),
     ),
   );
@@ -48,6 +52,7 @@ class MyApp extends StatelessWidget {
     this.homeRepository = const MockHomeRepository(),
     this.switchSaveRepository = const MockSwitchSaveRepository(),
     this.vehicleRepository = const MockVehicleRepository(),
+    this.paymentOptionsRepository = const MockPaymentOptionsRepository(),
     this.map = const MapBackground(),
   });
 
@@ -58,6 +63,7 @@ class MyApp extends StatelessWidget {
   final HomeRepository homeRepository;
   final SwitchSaveRepository switchSaveRepository;
   final VehicleRepository vehicleRepository;
+  final PaymentOptionsRepository paymentOptionsRepository;
 
   /// The home screen's map. Tests replace it so they need no network.
   final Widget map;
@@ -91,6 +97,7 @@ class MyApp extends StatelessWidget {
             vehicleRepository: vehicleRepository,
             testDriveRepository: testDriveRepository,
             myLoanRepository: const MockMyLoanRepository(),
+            paymentOptionsRepository: paymentOptionsRepository,
             map: map,
           ),
         ),

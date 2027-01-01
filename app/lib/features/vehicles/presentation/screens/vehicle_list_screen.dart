@@ -6,6 +6,7 @@ import '../../../loans/data/models/vehicle.dart';
 import '../../../loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/shared/ui/app_colors.dart';
 import '../../data/models/vehicle_details.dart';
+import '../../data/repository/payment_options_repository.dart';
 import '../../data/repository/vehicle_repository.dart';
 import '../widgets/brand_filter.dart';
 import '../widgets/vehicle_card.dart';
@@ -21,6 +22,7 @@ class VehicleListScreen extends StatefulWidget {
     required this.vehicles,
     this.initialType = VehicleType.tukTuk,
     this.header,
+    this.paymentOptionsRepository,
   });
 
   /// Passed on to the vehicle details.
@@ -34,6 +36,9 @@ class VehicleListScreen extends StatefulWidget {
 
   /// Shown above "Choose a vehicle", such as the Switch & Save cards.
   final Widget? header;
+
+  /// Passed on to the vehicle details, to suggest a way to pay.
+  final PaymentOptionsRepository? paymentOptionsRepository;
 
   @override
   State<VehicleListScreen> createState() => _VehicleListScreenState();
@@ -61,6 +66,7 @@ class _VehicleListScreenState extends State<VehicleListScreen> {
           repository: widget.repository,
           loanRepository: widget.loanRepository,
           vehicleId: details.vehicle.id,
+          paymentOptionsRepository: widget.paymentOptionsRepository,
         ),
       ),
     );

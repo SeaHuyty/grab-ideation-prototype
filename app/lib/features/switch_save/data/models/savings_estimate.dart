@@ -24,8 +24,8 @@ class SavingsEstimate {
     );
   }
 
-  /// Days a month a driver usually works, used for the monthly figure.
-  static const workingDaysPerMonth = 26;
+  /// Days in a month, used for the monthly figure.
+  static const daysPerMonth = 30;
 
   final VehicleType vehicleType;
 
@@ -52,5 +52,5 @@ class SavingsEstimate {
   double get keepNow => earnedPerDay - fuelPerDay;
   double get keepWithEv => earnedPerDay - chargingPerDay;
   double get dailySaving => keepWithEv - keepNow;
-  double get monthlySaving => dailySaving * workingDaysPerMonth;
+  double get monthlySaving => dailySaving * daysPerMonth;
 }

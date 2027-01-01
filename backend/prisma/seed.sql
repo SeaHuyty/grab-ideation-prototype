@@ -14,6 +14,16 @@ INSERT INTO "drivers" (
     '3c8d2a71-5e4f-4b9a-8c6d-1f2e3a4b5c62', '012876543', 'Chan Vanna', 'ចាន់ វណ្ណា', 4.92, false,
     'Toyota Camry', 'CAR', 'PETROL', 150,
     13.00, 45.00, CURRENT_TIMESTAMP
+), (
+    -- Earns too little for a loan on WEGO, but enough to rent it.
+    '5e1a9c42-7b3d-4f6e-9a8c-2d4f6b8a0c13', '012555111', 'Keo Sophea', 'កែវ សោភា', 4.70, false,
+    'Bajaj RE', 'TUK_TUK', 'PETROL', 60,
+    4.00, 11.00, CURRENT_TIMESTAMP
+), (
+    -- Earns too little for any way to pay for WEGO.
+    '8d2b4f61-3a5c-4e7d-8b9f-6c1e3a5d7f24', '012555222', 'Mao Rithy', 'ម៉ៅ រិទ្ធី', 4.60, false,
+    'Bajaj RE', 'TUK_TUK', 'PETROL', 40,
+    3.00, 8.00, CURRENT_TIMESTAMP
 )
 ON CONFLICT ("id") DO UPDATE SET
     "phone" = EXCLUDED."phone",
@@ -96,3 +106,59 @@ INSERT INTO "ev_videos" (
     ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3013', E'EV moto or Honda Dream:\nwhich one saves more?', E'ម៉ូតូ EV ឬ Honda Dream\nមួយណាចំណេញជាង?', 'YTDevs · EV moto', 'YTDevs · ម៉ូតូ EV', '11:35', 'https://i.ytimg.com/vi/jPNX9Jwc60M/mqdefault.jpg', 'https://youtu.be/jPNX9Jwc60M', CURRENT_TIMESTAMP - interval '13 minutes', CURRENT_TIMESTAMP),
     ('9e2d4b60-7c3a-4f85-b203-1a6f8d0e3014', E'ONiON X3 Pro: up to 150 km\non one charge', E'ONiON X3 Pro៖ សាកម្តង\nជិះបានដល់ 150 គ.ម', 'ONiON · EV moto', 'ONiON · ម៉ូតូ EV', '0:49', 'https://i.ytimg.com/vi/d38EF1j3fCM/mqdefault.jpg', 'https://youtu.be/d38EF1j3fCM', CURRENT_TIMESTAMP - interval '14 minutes', CURRENT_TIMESTAMP)
 ON CONFLICT DO NOTHING;
+
+-- Ways to pay for each vehicle, compared to suggest the best one for a driver.
+-- Grab staff will manage the daily auto-loans; the others are partners' terms.
+-- A NULL deposit isn't known yet. Running this again never changes an offer.
+INSERT INTO "vehicle_offers" (
+    "id", "vehicle_id", "type", "lender_name",
+    "deposit_usd", "payment_usd", "payment_period", "term_months", "updated_at"
+)
+SELECT
+    o."id"::uuid, v."id", o."type"::"OfferType", o."lender_name",
+    o."deposit_usd"::numeric, o."payment_usd", o."payment_period"::"PaymentPeriod", o."term_months", CURRENT_TIMESTAMP
+FROM (VALUES
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000001', 'wego', 'DAILY_AUTO_LOAN', 'Grab', 780.00, 3.00, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000002', 'wego', 'AUTO_LOAN', 'WEGO', 300.00, 100.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000003', 'wego', 'AUTO_LOAN', 'Woori Bank', NULL, 125.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000004', 'tvs_king_ev_max', 'DAILY_AUTO_LOAN', 'Grab', 634.00, 2.35, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000005', 'tvs_king_ev_max', 'AUTO_LOAN', 'TVS', 290.00, 80.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000006', 'tvs_king_ev_max', 'AUTO_LOAN', 'Woori Bank', NULL, 102.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000007', 'mahindra_treo', 'DAILY_AUTO_LOAN', 'Grab', 696.00, 2.60, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000008', 'mahindra_treo', 'AUTO_LOAN', 'Mahindra', 240.00, 90.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000009', 'mahindra_treo', 'AUTO_LOAN', 'Woori Bank', NULL, 111.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000010', 'mahindra_treo_plus', 'DAILY_AUTO_LOAN', 'Grab', 812.00, 3.05, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000011', 'mahindra_treo_plus', 'AUTO_LOAN', 'Mahindra', 280.00, 105.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000012', 'mahindra_treo_plus', 'AUTO_LOAN', 'Woori Bank', NULL, 130.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000013', 'chetak', 'DAILY_AUTO_LOAN', 'Grab', 320.00, 1.20, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000014', 'chetak', 'AUTO_LOAN', 'Chetak', 150.00, 50.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000015', 'chetak', 'AUTO_LOAN', 'ABA Bank', NULL, 47.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000016', 'tvs_iqube', 'DAILY_AUTO_LOAN', 'Grab', 320.00, 1.20, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000017', 'tvs_iqube', 'AUTO_LOAN', 'TVS', 160.00, 40.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000018', 'tvs_iqube', 'AUTO_LOAN', 'ABA Bank', NULL, 51.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000019', 'vinfast_evo', 'DAILY_AUTO_LOAN', 'Grab', 276.00, 1.05, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000020', 'vinfast_evo', 'AUTO_LOAN', 'VinFast', 120.00, 25.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000021', 'vinfast_evo', 'AUTO_LOAN', 'ABA Bank', NULL, 44.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000022', 'vinfast_feliz_ii', 'DAILY_AUTO_LOAN', 'Grab', 282.00, 1.05, 'DAY', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000023', 'vinfast_feliz_ii', 'AUTO_LOAN', 'VinFast', 150.00, 35.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000024', 'vinfast_feliz_ii', 'AUTO_LOAN', 'ABA Bank', NULL, 45.00, 'MONTH', 36),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000025', 'byd_m6', 'DAILY_AUTO_LOAN', 'Grab', 6580.00, 14.00, 'DAY', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000026', 'byd_m6', 'AUTO_LOAN', 'BYD', 1000.00, 660.00, 'MONTH', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000027', 'byd_m6', 'AUTO_LOAN', 'ABA Bank', NULL, 639.00, 'MONTH', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000028', 'changan_eado', 'DAILY_AUTO_LOAN', 'Grab', 3380.00, 8.00, 'DAY', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000029', 'changan_eado', 'AUTO_LOAN', 'Changan', 500.00, 345.00, 'MONTH', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000030', 'changan_eado', 'AUTO_LOAN', 'Woori Bank', NULL, 333.00, 'MONTH', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000031', 'gac_aion_y_plus', 'DAILY_AUTO_LOAN', 'Grab', 5200.00, 12.00, 'DAY', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000032', 'gac_aion_y_plus', 'AUTO_LOAN', 'GAC Aion', 800.00, 525.00, 'MONTH', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000033', 'gac_aion_y_plus', 'AUTO_LOAN', 'ABA Bank', NULL, 510.00, 'MONTH', 60),
+    ('b7e4c2a0-6d1f-4e83-9a5c-000000000034', 'wego', 'RENT', 'WEGO', 150.00, 70.00, 'MONTH', 12)
+) AS o ("id", "code", "type", "lender_name", "deposit_usd", "payment_usd", "payment_period", "term_months")
+JOIN "vehicles" v ON v."code" = o."code"
+ON CONFLICT DO NOTHING;
+
+-- DEMO: VinFast Evo's brand auto-loan is made cheaper than its daily
+-- auto-loan ($25 a month ≈ $0.83 a day, against $1.05 a day), so an
+-- auto-loan suggestion can be shown. Not a real partner term.
+UPDATE "vehicle_offers"
+SET "payment_usd" = 25.00, "updated_at" = CURRENT_TIMESTAMP
+WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000020';

@@ -4,6 +4,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/ui/back_button.dart';
 import '../../../loans/data/repository/loan_repository.dart';
 import '../../data/models/vehicle_details.dart';
+import '../../data/repository/payment_options_repository.dart';
 import '../../data/repository/vehicle_repository.dart';
 import 'vehicle_details_screen.dart';
 
@@ -14,11 +15,15 @@ class VehicleDetailsLoader extends StatefulWidget {
     required this.repository,
     required this.loanRepository,
     required this.vehicleId,
+    this.paymentOptionsRepository,
   });
 
   final VehicleRepository repository;
   final LoanRepository loanRepository;
   final String vehicleId;
+
+  /// Passed on to [VehicleDetailsScreen.paymentOptionsRepository].
+  final PaymentOptionsRepository? paymentOptionsRepository;
 
   @override
   State<VehicleDetailsLoader> createState() => _VehicleDetailsLoaderState();
@@ -89,6 +94,7 @@ class _VehicleDetailsLoaderState extends State<VehicleDetailsLoader> {
         return VehicleDetailsScreen(
           loanRepository: widget.loanRepository,
           details: details,
+          paymentOptionsRepository: widget.paymentOptionsRepository,
         );
       },
     );

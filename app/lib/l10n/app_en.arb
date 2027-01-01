@@ -479,7 +479,7 @@
   "savingsHowRate": "{km} km × about {rate}",
   "@savingsHowRate": { "placeholders": { "km": { "type": "int" }, "rate": { "type": "String" } } },
   "savingsHowSaveEachDay": "You save each day",
-  "savingsHowMonthly": "About {amount} a month ({days} working days)",
+  "savingsHowMonthly": "About {amount} a month ({days} days)",
   "@savingsHowMonthly": { "placeholders": { "amount": { "type": "String" }, "days": { "type": "int" } } },
   "savingsHowDisclaimer": "Estimates. Your real costs may differ.",
   "savingsHowGotIt": "Got it",
@@ -489,5 +489,18 @@
   "fuelSpendLabel": "US dollars a day",
   "fuelSpendInvalid": "Enter an amount from $0.01 to $1,000",
   "fuelSpendSave": "Save",
-  "fuelSpendSaveError": "Could not save. Try again."
+  "fuelSpendSaveError": "Could not save. Try again.",
+  "suggestedForYou": "Suggested for you",
+  "suggestedStartByRenting": "Start by renting",
+  "suggestedTitle": "{option} · {amount} / day",
+  "@suggestedTitle": { "placeholders": { "option": { "type": "String" }, "amount": { "type": "String" } } },
+  "suggestedReason": "{percent}% of your {earnings} a day · you still keep {keep}.",
+  "@suggestedReason": { "placeholders": { "percent": { "type": "int" }, "earnings": { "type": "String" }, "keep": { "type": "String" } } },
+  "suggestedLowDeposit": "Low deposit, fits your earnings.",
+  "suggestedFits": "Fits your earnings.",
+  "vehicleDetailsOtherWays": "Other ways",
+  "suggestedTitleMonthly": "{option} · {amount} / month",
+  "@suggestedTitleMonthly": { "placeholders": { "option": { "type": "String" }, "amount": { "type": "String" } } },
+  "suggestedAboutDaily": "About {amount} a day",
+  "@suggestedAboutDaily": { "placeholders": { "amount": { "type": "String" } } }
 }

@@ -261,7 +261,7 @@
   "savingsHowDistance": "អ្នកបើកប្រហែល {km} គ.ម ក្នុងមួយថ្ងៃ លើ Grab",
   "savingsHowRate": "{km} គ.ម × ប្រហែល {rate}",
   "savingsHowSaveEachDay": "អ្នកសន្សំបានរាល់ថ្ងៃ",
-  "savingsHowMonthly": "ប្រហែល {amount} ក្នុងមួយខែ ({days} ថ្ងៃធ្វើការ)",
+  "savingsHowMonthly": "ប្រហែល {amount} ក្នុងមួយខែ ({days} ថ្ងៃ)",
   "savingsHowDisclaimer": "ជាការប៉ាន់ស្មាន។ ចំណាយពិតរបស់អ្នកអាចខុសគ្នា។",
   "savingsHowGotIt": "យល់ហើយ",
   "fuelSpendTitle": "ចំណាយប្រេងប្រចាំថ្ងៃរបស់អ្នក",
@@ -269,5 +269,14 @@
   "fuelSpendLabel": "ដុល្លារ ក្នុងមួយថ្ងៃ",
   "fuelSpendInvalid": "បញ្ចូលចំនួនពី $0.01 ដល់ $1,000",
   "fuelSpendSave": "រក្សាទុក",
-  "fuelSpendSaveError": "មិនអាចរក្សាទុកបានទេ។ សូមព្យាយាមម្តងទៀត។"
+  "fuelSpendSaveError": "មិនអាចរក្សាទុកបានទេ។ សូមព្យាយាមម្តងទៀត។",
+  "suggestedForYou": "ណែនាំសម្រាប់អ្នក",
+  "suggestedStartByRenting": "ចាប់ផ្តើមដោយការជួល",
+  "suggestedTitle": "{option} · {amount} / ថ្ងៃ",
+  "suggestedReason": "{percent}% នៃចំណូល {earnings} ក្នុងមួយថ្ងៃ · អ្នកនៅសល់ {keep}។",
+  "suggestedLowDeposit": "ប្រាក់កក់ទាប សមនឹងចំណូលរបស់អ្នក។",
+  "suggestedFits": "សមនឹងចំណូលរបស់អ្នក។",
+  "vehicleDetailsOtherWays": "វិធីផ្សេងទៀត",
+  "suggestedTitleMonthly": "{option} · {amount} / ខែ",
+  "suggestedAboutDaily": "ប្រហែល {amount} ក្នុងមួយថ្ងៃ"
 }

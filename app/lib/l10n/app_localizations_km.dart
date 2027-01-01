@@ -987,7 +987,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String savingsHowMonthly(String amount, int days) {
-    return 'ប្រហែល $amount ក្នុងមួយខែ ($days ថ្ងៃធ្វើការ)';
+    return 'ប្រហែល $amount ក្នុងមួយខែ ($days ថ្ងៃ)';
   }
 
   @override
@@ -1016,4 +1016,39 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get fuelSpendSaveError => 'មិនអាចរក្សាទុកបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get suggestedForYou => 'ណែនាំសម្រាប់អ្នក';
+
+  @override
+  String get suggestedStartByRenting => 'ចាប់ផ្តើមដោយការជួល';
+
+  @override
+  String suggestedTitle(String option, String amount) {
+    return '$option · $amount / ថ្ងៃ';
+  }
+
+  @override
+  String suggestedReason(int percent, String earnings, String keep) {
+    return '$percent% នៃចំណូល $earnings ក្នុងមួយថ្ងៃ · អ្នកនៅសល់ $keep។';
+  }
+
+  @override
+  String get suggestedLowDeposit => 'ប្រាក់កក់ទាប សមនឹងចំណូលរបស់អ្នក។';
+
+  @override
+  String get suggestedFits => 'សមនឹងចំណូលរបស់អ្នក។';
+
+  @override
+  String get vehicleDetailsOtherWays => 'វិធីផ្សេងទៀត';
+
+  @override
+  String suggestedTitleMonthly(String option, String amount) {
+    return '$option · $amount / ខែ';
+  }
+
+  @override
+  String suggestedAboutDaily(String amount) {
+    return 'ប្រហែល $amount ក្នុងមួយថ្ងៃ';
+  }
 }

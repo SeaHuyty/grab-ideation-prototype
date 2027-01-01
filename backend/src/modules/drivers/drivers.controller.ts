@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Patch, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, UseGuards } from '@nestjs/common';
 import { Public } from '@nestjs/authentication';
 import { ApiHeader, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Driver } from '../../generated/prisma/client.js';
@@ -50,6 +50,24 @@ export class DriversController {
       success: true,
       message: 'Savings estimate retrieved successfully',
       data: this.drivers.savingsEstimate(driver),
+    };
+  }
+
+  @Get('vehicles/:vehicleId/payment-options')
+  @ApiOperation({
+    summary: 'Ways to pay for a vehicle, with the one that suits the driver',
+    description:
+      'Compares the daily auto-loan, auto-loans and rent by cost per working day. ' +
+      "`suggested` is the cheapest loan that fits the driver's earnings, else rent, else null.",
+  })
+  async paymentOptions(
+    @CurrentDriver() driver: Driver,
+    @Param('vehicleId') vehicleId: string,
+  ) {
+    return {
+      success: true,
+      message: 'Payment options retrieved successfully',
+      data: await this.drivers.paymentOptions(driver, vehicleId),
     };
   }
 

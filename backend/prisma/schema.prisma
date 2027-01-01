@@ -90,11 +90,45 @@ model Vehicle {
   discountUsd       Decimal?       @map("discount_usd") @db.Decimal(10, 2)
   /// The last day of the discount, in Phnom Penh.
   discountEndsOn    DateTime?      @map("discount_ends_on") @db.Date
+  offers            VehicleOffer[]
   createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@unique([companyId, nameKey])
   @@map("vehicles")
+}
+
+enum OfferType {
+  /// Grab's own loan, repaid daily from earnings. Grab staff manage these.
+  DAILY_AUTO_LOAN
+  /// A loan from an EV partner or a bank, repaid monthly.
+  AUTO_LOAN
+  RENT
+}
+
+enum PaymentPeriod {
+  DAY
+  MONTH
+}
+
+/// A way to pay for a vehicle. Compared to suggest the best one for a driver.
+model VehicleOffer {
+  id            String        @id @default(uuid()) @db.Uuid
+  vehicleId     String        @map("vehicle_id") @db.Uuid
+  vehicle       Vehicle       @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  type          OfferType
+  /// Who offers it, such as "WEGO", "Woori Bank" or "Grab".
+  lenderName    String        @map("lender_name")
+  /// Paid before getting the vehicle. Null when it isn't known.
+  depositUsd    Decimal?      @map("deposit_usd") @db.Decimal(10, 2)
+  paymentUsd    Decimal       @map("payment_usd") @db.Decimal(10, 2)
+  paymentPeriod PaymentPeriod @map("payment_period")
+  termMonths    Int           @map("term_months")
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([vehicleId])
+  @@map("vehicle_offers")
 }
 
 /// A test drive event. Drivers see it until its last day, or until staff

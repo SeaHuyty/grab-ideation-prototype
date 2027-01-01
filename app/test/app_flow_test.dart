@@ -64,7 +64,8 @@ void main() {
 
   testWidgets('daily auto-loan, from home and back to home', (tester) async {
     await openWego(tester);
-    await tap(tester, find.text('Daily auto-loan'));
+    // WEGO's daily auto-loan fits $22 a day, so it's the suggestion.
+    await tap(tester, find.text(r'Daily auto-loan · $3 / day'));
     expect(find.byType(DailyAutoLoanScreen), findsOneWidget);
     await tap(tester, find.byType(FilledButton));
     expect(find.byType(CheckAndApplyScreen), findsOneWidget);

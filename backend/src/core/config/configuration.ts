@@ -31,7 +31,11 @@ const environmentSchema = z
     S3_PUBLIC_BUCKET: z.string().min(1).default('public-images'),
 
     PORT: z.coerce.number().int().positive().default(3000),
-    
+
+    // A way to pay fits a driver when it costs at most this share of their
+    // earnings a day.
+    AFFORDABLE_SHARE_PERCENT: z.coerce.number().positive().max(100).default(25),
+
     SUPER_ADMIN_EMAIL: z.union([z.literal(''), z.email()]).default(''),
     SUPER_ADMIN_PASSWORD: z
       .union([

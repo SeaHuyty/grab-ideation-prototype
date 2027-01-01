@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1664,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @savingsHowMonthly.
   ///
   /// In en, this message translates to:
-  /// **'About {amount} a month ({days} working days)'**
+  /// **'About {amount} a month ({days} days)'**
   String savingsHowMonthly(String amount, int days);
 
   /// No description provided for @savingsHowDisclaimer.
@@ -1714,6 +1717,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save. Try again.'**
   String get fuelSpendSaveError;
+
+  /// No description provided for @suggestedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get suggestedForYou;
+
+  /// No description provided for @suggestedStartByRenting.
+  ///
+  /// In en, this message translates to:
+  /// **'Start by renting'**
+  String get suggestedStartByRenting;
+
+  /// No description provided for @suggestedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{option} · {amount} / day'**
+  String suggestedTitle(String option, String amount);
+
+  /// No description provided for @suggestedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of your {earnings} a day · you still keep {keep}.'**
+  String suggestedReason(int percent, String earnings, String keep);
+
+  /// No description provided for @suggestedLowDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Low deposit, fits your earnings.'**
+  String get suggestedLowDeposit;
+
+  /// No description provided for @suggestedFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits your earnings.'**
+  String get suggestedFits;
+
+  /// No description provided for @vehicleDetailsOtherWays.
+  ///
+  /// In en, this message translates to:
+  /// **'Other ways'**
+  String get vehicleDetailsOtherWays;
+
+  /// No description provided for @suggestedTitleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'{option} · {amount} / month'**
+  String suggestedTitleMonthly(String option, String amount);
+
+  /// No description provided for @suggestedAboutDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a day'**
+  String suggestedAboutDaily(String amount);
 }
 
 class _AppLocalizationsDelegate

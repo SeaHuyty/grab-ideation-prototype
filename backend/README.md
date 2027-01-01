@@ -600,6 +600,42 @@ The Grab Driver app already signs drivers in, so these routes have no login of t
 | GET | `/drivers/me/grab-info` | `name`, `khmerName`, `vehicleModel`, `vehicleType`, `fuelType`, `kmPerDay`, `fuelSpendPerDay`, `earningsPerDay` |
 | GET | `/drivers/me/savings-estimate` | `vehicleType`, `fuelType`, `kmPerDay`, `earnedPerDay`, `fuelPerDay`, `chargingPerDay`. 409 for a driver who already has an EV |
 | PATCH | `/drivers/me/status` | Body `{ "isOnline": true }` |
+| PATCH | `/drivers/me/fuel-spend` | Body `{ "fuelSpendPerDay": 7.5 }`. Returns the new savings estimate. 409 for an EV driver |
+| GET | `/drivers/me/vehicles/:vehicleId/payment-options` | `earningsPerDay`, `affordableSharePercent`, `suggested` (or null) and `options`, each with `type`, `lender`, `deposit` (null if unknown), `dailyCost`, `sharePercent`, `keepPerDay`, `affordable`. 404 for an unknown vehicle |
+
+**Suggested way to pay.** Daily auto-loans, auto-loans and rent are compared by cost a day (monthly ÷ 30). One fits when it costs at most `AFFORDABLE_SHARE_PERCENT` (default 25) of the driver's earnings a day. The suggestion is the cheapest loan that fits; if none fits, the cheapest rent that does; otherwise none. Buying is never suggested. The rules are in `src/modules/drivers/payment-options.ts`.
+
+### Test each suggestion
+
+`npm run db:deploy && npm run db:seed` adds these demo drivers and offers. Each row shows one case:
+
+| Case | Driver (earnings a day) | `DRIVER_ID` | Vehicle | You should see |
+| --- | --- | --- | --- | --- |
+| Daily auto-loan | Sok Dara ($22) | `0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60` | WEGO | **Daily auto-loan · $3 / day**, 14% of $22 |
+| Auto-loan | Sok Dara ($22) | `0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60` | VinFast Evo | **Auto-loan · $25 / month**, about $0.83 a day |
+| Start by renting | Keo Sophea ($11) | `5e1a9c42-7b3d-4f6e-9a8c-2d4f6b8a0c13` | WEGO | **Rent · $70 / month**, about $2.33 a day |
+| Nothing fits | Mao Rithy ($8) | `8d2b4f61-3a5c-4e7d-8b9f-6c1e3a5d7f24` | WEGO | No suggestion; every way is listed |
+| Car driver | Chan Vanna ($45) | `3c8d2a71-5e4f-4b9a-8c6d-1f2e3a4b5c62` | Changan EADO EV | **Daily auto-loan · $8 / day**, 18% of $45 (BYD M6 and GAC Aion: no suggestion) |
+
+VinFast Evo's $25-a-month auto-loan is demo data (see the end of `prisma/seed.sql`), so the auto-loan case can be shown.
+
+**In the app:** run it as the driver, then open Get started → the vehicle:
+
+```bash
+flutter run -d chrome --web-port 8080 --dart-define=DRIVER_ID=<DRIVER_ID>
+```
+
+Without `--dart-define=DRIVER_ID`, the app runs as Sok Dara. After changing the driver, restart the app (not hot reload).
+
+**With the API:**
+
+```bash
+curl -H "X-Driver-Id: <DRIVER_ID>" http://localhost:3000/drivers/me/vehicles/<vehicle>/payment-options
+```
+
+Vehicles are `wego`, `vinfast_evo`, `changan_eado`, `byd_m6`, … `suggested` is the chosen way (or `null`), and each entry in `options` has `dailyCost`, `sharePercent` and `affordable`, to see why. The same call works in Swagger at `/api/docs` → Drivers.
+
+**To try other earnings**, change a driver's `earnings_per_day` in the database (Prisma Studio: `npx prisma studio`) and call the API again. For WEGO: $12 or more → daily auto-loan; $9.33–$11.99 → rent; under $9.33 → nothing. `npm run db:seed` puts the demo drivers back.
 
 Errors: no header is 401, a header that isn't a UUID is 400, an unknown driver is 404.
 

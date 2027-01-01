@@ -127,7 +127,7 @@ void main() {
       expect(estimate.keepNow, 16);
       expect(estimate.keepWithEv, 20.5);
       expect(estimate.dailySaving, 4.5);
-      expect(estimate.monthlySaving, 117);
+      expect(estimate.monthlySaving, 135);
     });
   });
 
@@ -222,7 +222,7 @@ void main() {
         r'− $1.50',
         'You save each day',
         r'$4.50',
-        'About \$117 a month (26 working days)\n'
+        'About \$135 a month (30 days)\n'
             'Estimates. Your real costs may differ.',
       ]) {
         // The screen behind shows some of the same amounts.
@@ -285,9 +285,9 @@ void main() {
 
       expect(repository.saved, [8.0]);
       expect(find.text('Your daily fuel spend'), findsNothing);
-      // 8 − 1.50 a day, and 26 working days a month.
+      // 8 − 1.50 a day, and 30 days a month.
       expect(find.text(r'$6.50 / day'), findsOneWidget);
-      expect(find.text(r'About $169 a month'), findsOneWidget);
+      expect(find.text(r'About $195 a month'), findsOneWidget);
       expect(find.text(r'− $8'), findsOneWidget);
       expect(find.text(r'$14'), findsOneWidget);
 
@@ -338,7 +338,7 @@ void main() {
         'Your tuk-tuk · 90 km a day on Grab trips',
         'You save every day',
         r'$4.50 / day',
-        r'About $117 a month',
+        r'About $135 a month',
         'Now · petrol tuk-tuk',
         'Petrol',
         r'− $6',
@@ -365,7 +365,7 @@ void main() {
       for (final text in [
         'ប្រាក់សន្សំរបស់ខ្ញុំ',
         r'$4.50 / ថ្ងៃ',
-        r'ប្រហែល $117 ក្នុងមួយខែ',
+        r'ប្រហែល $135 ក្នុងមួយខែ',
         'ឥឡូវ · រ៉ឺម៉កសាំង',
         'ជាមួយរ៉ឺម៉កអគ្គិសនី',
         'មើល EV សម្រាប់រ៉ឺម៉ករបស់អ្នក',

@@ -202,9 +202,6 @@ function LoanRepayments() {
         description="Daily payments from Grab earnings. Missed days carry over, with no fine."
         action={
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-gray-200 px-2.5 py-1 text-xs font-semibold text-gray-800">
-              Sample data
-            </span>
             {shownRows && (
               <Button variant="primary" onClick={() => saveCsv(shownRows)}>
                 Download CSV

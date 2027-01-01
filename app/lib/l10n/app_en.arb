@@ -531,5 +531,12 @@
   "homeApplicationSeeWhy": "See why",
   "homeApplicationChooseAgain": "Choose a vehicle again",
   "homeApplicationOpenError": "Couldn't open your application. Try again.",
-  "applicationBackToHome": "Back to home"
+  "applicationBackToHome": "Back to home",
+  "myLoanPayNow": "Pay {amount}",
+  "@myLoanPayNow": { "placeholders": { "amount": { "type": "String" } } },
+  "myLoanPaidMessage": "Paid {amount} from your Grab earnings.",
+  "@myLoanPaidMessage": { "placeholders": { "amount": { "type": "String" } } },
+  "myLoanPayError": "Couldn't pay. Try again.",
+  "myLoanNothingToPay": "Nothing to pay right now.",
+  "myLoanPayNote": "From your Grab earnings. Today, and one missed day if you have one."
 }

@@ -32,4 +32,26 @@ class MockMyLoanRepository implements MyLoanRepository {
       missedDays: [DateTime(2026, 12, 27), DateTime(2026, 12, 28)],
     );
   }
+
+  /// Sample data isn't saved: this pays today and the oldest missed day of
+  /// the sample loan, and the next load starts over.
+  @override
+  Future<MyLoan> pay() async {
+    final loan = await fetchMyLoan();
+    if (loan == null || loan.payNowAmount == 0) {
+      throw const NothingToPayException();
+    }
+    return MyLoan(
+      vehicle: loan.vehicle,
+      dailyPayment: loan.dailyPayment,
+      totalAmount: loan.totalAmount,
+      today: loan.today,
+      paidDays: [
+        ...loan.paidDays,
+        if (!loan.paidToday) loan.today,
+        ...loan.missedDays.take(1),
+      ],
+      missedDays: loan.missedDays.skip(1).toList(),
+    );
+  }
 }

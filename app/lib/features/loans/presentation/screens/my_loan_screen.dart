@@ -8,25 +8,81 @@ import 'package:grab_driver/shared/ui/simple_app_bar.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/my_loan.dart';
+import '../../data/repository/my_loan_repository.dart';
 import '../widgets/payment_calendar.dart';
 import '../widgets/payment_date_format.dart';
 import 'missed_payments_screen.dart';
 
-/// M.12: what the driver has paid, and which days were missed.
-class MyLoanScreen extends StatelessWidget {
-  const MyLoanScreen({super.key, required this.loan});
+/// M.12: what the driver has paid, and which days were missed. The driver
+/// pays here (simulated, from earnings).
+class MyLoanScreen extends StatefulWidget {
+  const MyLoanScreen({
+    super.key,
+    required this.loan,
+    this.repository,
+    this.onPaid,
+  });
 
   final MyLoan loan;
 
-  void _openMissedPayments(BuildContext context) {
+  /// Pays the loan. Without it, the screen only shows the loan.
+  final MyLoanRepository? repository;
+
+  /// Told the loan after each payment, so home can show it too.
+  final ValueChanged<MyLoan>? onPaid;
+
+  @override
+  State<MyLoanScreen> createState() => _MyLoanScreenState();
+}
+
+class _MyLoanScreenState extends State<MyLoanScreen> {
+  late MyLoan _loan = widget.loan;
+  bool _paying = false;
+
+  void _openMissedPayments() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => MissedPaymentsScreen(loan: loan)),
+      MaterialPageRoute<void>(
+        builder: (_) => MissedPaymentsScreen(loan: _loan),
+      ),
     );
+  }
+
+  void _say(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _pay(MyLoanRepository repository) async {
+    final l10n = AppLocalizations.of(context);
+    final amount = formatUsd(_loan.payNowAmount);
+    setState(() => _paying = true);
+    try {
+      final loan = await repository.pay();
+      if (!mounted) return;
+      setState(() {
+        _loan = loan;
+        _paying = false;
+      });
+      widget.onPaid?.call(loan);
+      _say(l10n.myLoanPaidMessage(amount));
+    } on NothingToPayException {
+      if (!mounted) return;
+      setState(() => _paying = false);
+      _say(l10n.myLoanNothingToPay);
+    } on Exception {
+      if (!mounted) return;
+      setState(() => _paying = false);
+      _say(l10n.myLoanPayError);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final loan = _loan;
+    final repository = widget.repository;
+    final canPay = repository != null && loan.payNowAmount > 0;
 
     return Theme(
       data: AppTheme.light(),
@@ -42,10 +98,7 @@ class MyLoanScreen extends StatelessWidget {
               PaymentCalendar(loan: loan),
               if (loan.hasMissedDays) ...[
                 const SizedBox(height: 10),
-                _MissedNotice(
-                  loan: loan,
-                  onTap: () => _openMissedPayments(context),
-                ),
+                _MissedNotice(loan: loan, onTap: _openMissedPayments),
               ],
               const SizedBox(height: 10),
               _HowItWorks(dailyPayment: formatUsd(loan.dailyPayment)),
@@ -55,9 +108,31 @@ class MyLoanScreen extends StatelessWidget {
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
-            child: PrimaryButton(
-              label: l10n.myLoanDone,
-              onPressed: () => Navigator.of(context).pop(),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (canPay) ...[
+                  Text(
+                    l10n.myLoanPayNote,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.mutedText,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                PrimaryButton(
+                  label: canPay
+                      ? l10n.myLoanPayNow(formatUsd(loan.payNowAmount))
+                      : l10n.myLoanDone,
+                  onPressed: _paying
+                      ? null
+                      : canPay
+                      ? () => _pay(repository)
+                      : () => Navigator.of(context).pop(),
+                ),
+              ],
             ),
           ),
         ),
@@ -66,7 +141,6 @@ class MyLoanScreen extends StatelessWidget {
   }
 }
 
-/// The dark green card with the amount paid so far.
 class _SummaryCard extends StatelessWidget {
   const _SummaryCard({required this.loan});
 

@@ -1188,4 +1188,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get applicationBackToHome => 'Back to home';
+
+  @override
+  String myLoanPayNow(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String myLoanPaidMessage(String amount) {
+    return 'Paid $amount from your Grab earnings.';
+  }
+
+  @override
+  String get myLoanPayError => 'Couldn\'t pay. Try again.';
+
+  @override
+  String get myLoanNothingToPay => 'Nothing to pay right now.';
+
+  @override
+  String get myLoanPayNote =>
+      'From your Grab earnings. Today, and one missed day if you have one.';
 }

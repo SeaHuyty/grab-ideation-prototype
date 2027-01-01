@@ -17,6 +17,7 @@ import {
   RejectionReason,
 } from '../../generated/prisma/client.js';
 import type { AdminProfile } from '../admins/admins.service.js';
+import { LoansService } from '../loans/loans.service.js';
 
 /** The reasons about one of the driver's documents. */
 const DOCUMENT_REASONS: RejectionReason[] = [
@@ -91,6 +92,7 @@ export class LoanApplicationsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: ConfigService<Environment, true>,
+    private readonly loans: LoansService,
   ) {}
 
   /**
@@ -174,11 +176,25 @@ export class LoanApplicationsService {
     return this.forStaff(row);
   }
 
-  approve(id: string, admin: AdminProfile) {
-    return this.decide(id, admin, { status: LoanApplicationStatus.APPROVED });
+  /** Approves a waiting application and starts its loan, together. */
+  async approve(id: string, admin: AdminProfile) {
+    await this.prisma.$transaction(async (tx) => {
+      await this.decide(
+        id,
+        admin,
+        { status: LoanApplicationStatus.APPROVED },
+        tx,
+      );
+      const application = await tx.loanApplication.findUniqueOrThrow({
+        where: { id },
+        include: { offer: { select: { vehicleId: true } } },
+      });
+      await this.loans.createForApplication(tx, application);
+    });
+    return this.find(id);
   }
 
-  reject(id: string, admin: AdminProfile, rejection: Rejection) {
+  async reject(id: string, admin: AdminProfile, rejection: Rejection) {
     const needsDocument = DOCUMENT_REASONS.includes(rejection.code);
     if (needsDocument && !rejection.document) {
       throw new BadRequestException('Choose the document this reason is about');
@@ -191,12 +207,13 @@ export class LoanApplicationsService {
     if (rejection.code === RejectionReason.OTHER && !rejection.note) {
       throw new BadRequestException('Add a note to explain the reason');
     }
-    return this.decide(id, admin, {
+    await this.decide(id, admin, {
       status: LoanApplicationStatus.REJECTED,
       rejectionCode: rejection.code,
       rejectionDocument: rejection.document ?? null,
       rejectionNote: rejection.note ?? null,
     });
+    return this.find(id);
   }
 
   /** Only a pending application can be decided, and only once. */
@@ -207,20 +224,20 @@ export class LoanApplicationsService {
       Prisma.LoanApplicationUncheckedUpdateManyInput,
       'status' | 'rejectionCode' | 'rejectionDocument' | 'rejectionNote'
     >,
+    db: Prisma.TransactionClient | PrismaService = this.prisma,
   ) {
-    const { count } = await this.prisma.loanApplication.updateMany({
+    const { count } = await db.loanApplication.updateMany({
       where: { id, status: LoanApplicationStatus.PENDING },
       data: { ...decision, reviewedById: admin.id, reviewedAt: new Date() },
     });
     if (count === 0) {
-      const exists = await this.prisma.loanApplication.findUnique({
+      const exists = await db.loanApplication.findUnique({
         where: { id },
         select: { id: true },
       });
       if (!exists) throw new NotFoundException('Application not found');
       throw new ConflictException('This application has already been decided');
     }
-    return this.find(id);
   }
 
   private forDriver(row: WithVehicle) {

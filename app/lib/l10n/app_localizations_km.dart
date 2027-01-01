@@ -1146,4 +1146,24 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get applicationBackToHome => 'ត្រឡប់ទៅទំព័រដើម';
+
+  @override
+  String myLoanPayNow(String amount) {
+    return 'បង់ $amount';
+  }
+
+  @override
+  String myLoanPaidMessage(String amount) {
+    return 'បានបង់ $amount ពីចំណូល Grab របស់អ្នក។';
+  }
+
+  @override
+  String get myLoanPayError => 'មិនអាចបង់បានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get myLoanNothingToPay => 'ពេលនេះមិនមានអ្វីត្រូវបង់ទេ។';
+
+  @override
+  String get myLoanPayNote =>
+      'ពីចំណូល Grab របស់អ្នក។ ថ្ងៃនេះ និងថ្ងៃខកខានមួយ ប្រសិនបើមាន។';
 }

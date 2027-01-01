@@ -1909,6 +1909,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to home'**
   String get applicationBackToHome;
+
+  /// No description provided for @myLoanPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String myLoanPayNow(String amount);
+
+  /// No description provided for @myLoanPaidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} from your Grab earnings.'**
+  String myLoanPaidMessage(String amount);
+
+  /// No description provided for @myLoanPayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t pay. Try again.'**
+  String get myLoanPayError;
+
+  /// No description provided for @myLoanNothingToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay right now.'**
+  String get myLoanNothingToPay;
+
+  /// No description provided for @myLoanPayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your Grab earnings. Today, and one missed day if you have one.'**
+  String get myLoanPayNote;
 }
 
 class _AppLocalizationsDelegate

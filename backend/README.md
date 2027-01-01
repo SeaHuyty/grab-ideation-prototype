@@ -695,3 +695,23 @@ A driver applies for a vehicle's daily auto-loan from the app. Grab staff review
 | `OTHER` | `note` | Only the note |
 
 The terms are copied when the driver applies, so later changes to an offer don't change an application. Driver documents stand in for Grab's records (`driver_documents`, read-only). `npm run db:seed` adds documents for the demo drivers (Mao Rithy's licence has expired) and two example applications: Keo Sophea's is waiting, Mao Rithy's was rejected.
+
+# Loan repayments (daily auto-loan)
+
+Approving an application starts its loan the next day. The total is the daily payment for every day of the term (30 days a month). The driver taps **Pay** in the app; it's taken from their Grab earnings in the prototype, so no real money moves.
+
+| Who | Method | Path | What |
+| --- | --- | --- | --- |
+| Driver (`X-Driver-Id`) | GET | `/drivers/me/loan` | The loan: `paidDays`, `missedDays`, `pausedDays`, `payNowAmount`, `paidOff`. 404 with no loan |
+| Driver (`X-Driver-Id`) | POST | `/drivers/me/loan/payments` | Pays today and the oldest missed day. 409 if nothing is due |
+| Staff (signed in) | GET | `/loans` | Every loan, with each day `PAID` or `MISSED`, reminders, the agreed plan and the last call |
+| Staff (signed in) | POST | `/loans/:id/calls` | Body `{ "result": "REACHED", "note": "…", "plan": { "type": "CATCH_UP" } }` or a `PAUSE` with `days` (1–7) and `reason` (`ILLNESS`, `REPAIR`); `NO_ANSWER` has no plan |
+| Staff (signed in) | POST | `/loans/:id/reminders` | Reminds the driver in the app, once a day |
+
+**Rules** (`src/modules/loans/loan-days.ts`, with unit tests):
+- A past day without a payment is **missed**; today is missed only once it ends.
+- One tap on Pay covers today and the oldest missed day: at most two daily payments a day, so catching up takes one missed day a day.
+- A catch-up plan lasts as many days as were missed. A pause starts on the day of the call; its days are never missed.
+- Once every day is paid, the loan is paid off.
+
+`npm run db:seed` adds demo loans for the admin portal (Nhem Sophal, Vann Dina, Pich Sambath with a pause, Mao Sokha, Chhay Bora, Chan Vuthy), with dates relative to today; running it again brings their paid days up to date.

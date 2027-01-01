@@ -301,5 +301,10 @@
   "homeApplicationSeeWhy": "មើលមូលហេតុ",
   "homeApplicationChooseAgain": "ជ្រើសរើសយានយន្តម្តងទៀត",
   "homeApplicationOpenError": "មិនអាចបើកពាក្យសុំរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។",
-  "applicationBackToHome": "ត្រឡប់ទៅទំព័រដើម"
+  "applicationBackToHome": "ត្រឡប់ទៅទំព័រដើម",
+  "myLoanPayNow": "បង់ {amount}",
+  "myLoanPaidMessage": "បានបង់ {amount} ពីចំណូល Grab របស់អ្នក។",
+  "myLoanPayError": "មិនអាចបង់បានទេ។ សូមព្យាយាមម្តងទៀត។",
+  "myLoanNothingToPay": "ពេលនេះមិនមានអ្វីត្រូវបង់ទេ។",
+  "myLoanPayNote": "ពីចំណូល Grab របស់អ្នក។ ថ្ងៃនេះ និងថ្ងៃខកខានមួយ ប្រសិនបើមាន។"
 }

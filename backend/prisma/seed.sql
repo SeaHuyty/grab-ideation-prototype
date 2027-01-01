@@ -203,3 +203,85 @@ INSERT INTO "loan_applications" (
      'REJECTED', 'DOCUMENT_EXPIRED', 'DRIVING_LICENCE', 'It expired on 31 Oct 2026.',
      CURRENT_TIMESTAMP - interval '1 day', CURRENT_TIMESTAMP - interval '2 days', CURRENT_TIMESTAMP)
 ON CONFLICT DO NOTHING;
+
+-- Demo loans for the admin portal's Loan repayments page: drivers with
+-- approved daily auto-loans, paid and missed days, reminders and a pause.
+-- Dates are relative to today in Phnom Penh; running this again brings
+-- the paid days up to date. Sok Dara has no loan, to show applying.
+INSERT INTO "drivers" (
+    "id", "phone", "name", "khmer_name", "rating", "is_online",
+    "vehicle_model", "vehicle_type", "fuel_type", "km_per_day",
+    "fuel_spend_per_day", "earnings_per_day", "updated_at"
+) VALUES
+    ('f1a2b3c4-5d6e-4f70-8a9b-000000000001', '012555014', 'Nhem Sophal', 'ញឹម សុផល', 4.70, false, 'Honda Dream', 'MOTORBIKE', 'PETROL', 70, 2.50, 14.00, CURRENT_TIMESTAMP),
+    ('f1a2b3c4-5d6e-4f70-8a9b-000000000002', '096333707', 'Vann Dina', 'វ៉ាន់ ឌីណា', 4.70, false, 'Bajaj RE', 'TUK_TUK', 'PETROL', 90, 6.00, 22.00, CURRENT_TIMESTAMP),
+    ('f1a2b3c4-5d6e-4f70-8a9b-000000000003', '088444919', 'Pich Sambath', 'ពេជ្រ សម្បត្តិ', 4.70, false, 'Bajaj RE', 'TUK_TUK', 'PETROL', 90, 6.00, 22.00, CURRENT_TIMESTAMP),
+    ('f1a2b3c4-5d6e-4f70-8a9b-000000000004', '017222303', 'Mao Sokha', 'ម៉ៅ សុខា', 4.70, false, 'Bajaj RE', 'TUK_TUK', 'PETROL', 90, 6.00, 22.00, CURRENT_TIMESTAMP),
+    ('f1a2b3c4-5d6e-4f70-8a9b-000000000005', '015777222', 'Chhay Bora', 'ឆាយ បូរ៉ា', 4.70, false, 'Bajaj RE', 'TUK_TUK', 'PETROL', 90, 6.00, 22.00, CURRENT_TIMESTAMP),
+    ('f1a2b3c4-5d6e-4f70-8a9b-000000000006', '093111404', 'Chan Vuthy', 'ចាន់ វុទ្ធី', 4.70, false, 'Bajaj RE', 'TUK_TUK', 'PETROL', 90, 6.00, 22.00, CURRENT_TIMESTAMP)
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "loan_applications" (
+    "id", "driver_id", "offer_id", "deposit_usd", "daily_payment_usd", "term_months",
+    "status", "reviewed_at", "created_at", "updated_at"
+) VALUES
+    ('d4b2f6a8-3c5e-4d7f-9a2b-100000000001', 'f1a2b3c4-5d6e-4f70-8a9b-000000000001', 'b7e4c2a0-6d1f-4e83-9a5c-000000000013', 320.00, 1.20, 36, 'APPROVED', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 75) - 1)::timestamp + interval '10 hours', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 75) - 2)::timestamp + interval '9 hours', CURRENT_TIMESTAMP),
+    ('d4b2f6a8-3c5e-4d7f-9a2b-100000000002', 'f1a2b3c4-5d6e-4f70-8a9b-000000000002', 'b7e4c2a0-6d1f-4e83-9a5c-000000000001', 780.00, 3.00, 36, 'APPROVED', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 40) - 1)::timestamp + interval '10 hours', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 40) - 2)::timestamp + interval '9 hours', CURRENT_TIMESTAMP),
+    ('d4b2f6a8-3c5e-4d7f-9a2b-100000000003', 'f1a2b3c4-5d6e-4f70-8a9b-000000000003', 'b7e4c2a0-6d1f-4e83-9a5c-000000000001', 780.00, 3.00, 36, 'APPROVED', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 52) - 1)::timestamp + interval '10 hours', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 52) - 2)::timestamp + interval '9 hours', CURRENT_TIMESTAMP),
+    ('d4b2f6a8-3c5e-4d7f-9a2b-100000000004', 'f1a2b3c4-5d6e-4f70-8a9b-000000000004', 'b7e4c2a0-6d1f-4e83-9a5c-000000000001', 780.00, 3.00, 36, 'APPROVED', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 11) - 1)::timestamp + interval '10 hours', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 11) - 2)::timestamp + interval '9 hours', CURRENT_TIMESTAMP),
+    ('d4b2f6a8-3c5e-4d7f-9a2b-100000000005', 'f1a2b3c4-5d6e-4f70-8a9b-000000000005', 'b7e4c2a0-6d1f-4e83-9a5c-000000000001', 780.00, 3.00, 36, 'APPROVED', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 20) - 1)::timestamp + interval '10 hours', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 20) - 2)::timestamp + interval '9 hours', CURRENT_TIMESTAMP),
+    ('d4b2f6a8-3c5e-4d7f-9a2b-100000000006', 'f1a2b3c4-5d6e-4f70-8a9b-000000000006', 'b7e4c2a0-6d1f-4e83-9a5c-000000000001', 780.00, 3.00, 36, 'APPROVED', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 64) - 1)::timestamp + interval '10 hours', (((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 64) - 2)::timestamp + interval '9 hours', CURRENT_TIMESTAMP)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO "loans" (
+    "id", "application_id", "driver_id", "vehicle_id",
+    "daily_payment_usd", "total_usd", "starts_on", "updated_at"
+) VALUES
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000001', 'd4b2f6a8-3c5e-4d7f-9a2b-100000000001', 'f1a2b3c4-5d6e-4f70-8a9b-000000000001', (SELECT "vehicle_id" FROM "vehicle_offers" WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000013'), 1.20, 1296.00, ((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 75), CURRENT_TIMESTAMP),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000002', 'd4b2f6a8-3c5e-4d7f-9a2b-100000000002', 'f1a2b3c4-5d6e-4f70-8a9b-000000000002', (SELECT "vehicle_id" FROM "vehicle_offers" WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000001'), 3.00, 3240.00, ((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 40), CURRENT_TIMESTAMP),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000003', 'd4b2f6a8-3c5e-4d7f-9a2b-100000000003', 'f1a2b3c4-5d6e-4f70-8a9b-000000000003', (SELECT "vehicle_id" FROM "vehicle_offers" WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000001'), 3.00, 3240.00, ((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 52), CURRENT_TIMESTAMP),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000004', 'd4b2f6a8-3c5e-4d7f-9a2b-100000000004', 'f1a2b3c4-5d6e-4f70-8a9b-000000000004', (SELECT "vehicle_id" FROM "vehicle_offers" WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000001'), 3.00, 3240.00, ((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 11), CURRENT_TIMESTAMP),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000005', 'd4b2f6a8-3c5e-4d7f-9a2b-100000000005', 'f1a2b3c4-5d6e-4f70-8a9b-000000000005', (SELECT "vehicle_id" FROM "vehicle_offers" WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000001'), 3.00, 3240.00, ((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 20), CURRENT_TIMESTAMP),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000006', 'd4b2f6a8-3c5e-4d7f-9a2b-100000000006', 'f1a2b3c4-5d6e-4f70-8a9b-000000000006', (SELECT "vehicle_id" FROM "vehicle_offers" WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000001'), 3.00, 3240.00, ((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 64), CURRENT_TIMESTAMP)
+ON CONFLICT DO NOTHING;
+
+INSERT INTO "loan_payments" ("id", "loan_id", "due_on", "amount_usd", "paid_at")
+SELECT gen_random_uuid(), p.* FROM (
+SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000001'::uuid, d::date, 1.20, d::timestamp + interval '12 hours' FROM generate_series(((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 75), (now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 15, interval '1 day') AS d
+UNION ALL
+SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000002'::uuid, d::date, 3.00, d::timestamp + interval '12 hours' FROM generate_series(((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 40), (now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 8, interval '1 day') AS d
+UNION ALL
+SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000003'::uuid, d::date, 3.00, d::timestamp + interval '12 hours' FROM generate_series(((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 52), (now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 5, interval '1 day') AS d
+UNION ALL
+SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000004'::uuid, d::date, 3.00, d::timestamp + interval '12 hours' FROM generate_series(((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 11), (now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 4, interval '1 day') AS d
+UNION ALL
+SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000005'::uuid, d::date, 3.00, d::timestamp + interval '12 hours' FROM generate_series(((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 20), (now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 3, interval '1 day') AS d
+UNION ALL
+SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000006'::uuid, d::date, 3.00, d::timestamp + interval '12 hours' FROM generate_series(((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 64), (now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 1, interval '1 day') AS d
+UNION ALL
+SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000006'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date, 3.00, now()
+) AS p
+ON CONFLICT ("loan_id", "due_on") DO NOTHING;
+
+INSERT INTO "loan_reminders" ("id", "loan_id", "sent_on")
+SELECT gen_random_uuid(), r.* FROM (VALUES
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000001'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -13),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000001'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -12),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000002'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -6),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000002'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -5),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000003'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -3),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000003'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -2),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000004'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -2),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000004'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -1),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000005'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + -1),
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000005'::uuid, (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + 0)
+) AS r ("loan_id", "sent_on")
+ON CONFLICT ("loan_id", "sent_on") DO NOTHING;
+
+-- Pich Sambath's pause, agreed today the first time this runs.
+INSERT INTO "loan_calls" ("id", "loan_id", "called_on", "result", "note", "plan_type", "plan_ends_on", "pause_reason")
+SELECT gen_random_uuid(), c."loan_id"::uuid, c."called_on", c."result"::"CallResult", c."note", c."plan_type"::"LoanPlanType", c."plan_ends_on", c."pause_reason"::"PauseReason"
+FROM (VALUES
+    ('e5c3a7b9-4d6f-4e8a-9b3c-100000000003', (now() AT TIME ZONE 'Asia/Phnom_Penh')::date, 'REACHED', 'Tuk-tuk is in the garage.', 'PAUSE', (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + 5, 'REPAIR')
+) AS c ("loan_id", "called_on", "result", "note", "plan_type", "plan_ends_on", "pause_reason")
+WHERE NOT EXISTS (SELECT 1 FROM "loan_calls" x WHERE x."loan_id" = c."loan_id"::uuid);

@@ -13,7 +13,8 @@ class MyLoan {
     required this.today,
     required this.paidDays,
     required this.missedDays,
-  });
+    double? payNowAmount,
+  }) : _payNowAmount = payNowAmount;
 
   final Vehicle vehicle;
   final double dailyPayment;
@@ -27,7 +28,18 @@ class MyLoan {
   /// The days still to catch up, oldest first.
   final List<DateTime> missedDays;
 
+  /// What the backend says a tap on Pay takes now, or null to work it out.
+  final double? _payNowAmount;
+
   bool get hasMissedDays => missedDays.isNotEmpty;
+
+  bool get paidToday => paidDays.contains(today);
+
+  /// What a tap on Pay takes now: today's payment, if it isn't paid, and one
+  /// missed day. Never more than [maxDailyPayment].
+  double get payNowAmount =>
+      _payNowAmount ??
+      (paidToday ? 0 : dailyPayment) + (hasMissedDays ? dailyPayment : 0);
 
   double get amountPaid => paidDays.length * dailyPayment;
   double get amountLeft => totalAmount - amountPaid;

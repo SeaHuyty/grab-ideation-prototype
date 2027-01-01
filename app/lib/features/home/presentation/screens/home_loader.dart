@@ -63,6 +63,7 @@ class HomeLoader extends StatelessWidget {
         vehicleRepository: vehicleRepository,
         testDriveRepository: testDriveRepository,
         loan: data.loan,
+        myLoanRepository: myLoanRepository,
         paymentOptionsRepository: paymentOptionsRepository,
         applicationSource: applicationSource,
         map: map,

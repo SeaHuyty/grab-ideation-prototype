@@ -76,6 +76,7 @@ describe('Loan applications (e2e)', () => {
   let token: string;
   let applications: Application[];
   let clock: number;
+  let loans: { applicationId: string; startsOn: Date; totalUsd: number }[];
 
   // Every relation the service asks for, whatever it selects.
   const withRelations = (row: Application) => ({
@@ -109,6 +110,10 @@ describe('Loan applications (e2e)', () => {
     findUnique: async ({ where }: { where: { id: string } }) => {
       const row = applications.find((r) => r.id === where.id);
       return row ? withRelations(row) : null;
+    },
+    findUniqueOrThrow: async ({ where }: { where: { id: string } }) => {
+      const row = applications.find((r) => r.id === where.id)!;
+      return { ...withRelations(row), offer: { vehicleId: 'wego-vehicle' } };
     },
     create: async ({ data }: { data: Partial<Application> }) => {
       const row: Application = {
@@ -167,7 +172,16 @@ describe('Loan applications (e2e)', () => {
     },
     loanApplication,
     $transaction: <T>(work: (tx: unknown) => Promise<T>) =>
-      work({ loanApplication }),
+      work({
+        loanApplication,
+        loan: {
+          create: async ({
+            data,
+          }: {
+            data: { applicationId: string; startsOn: Date; totalUsd: number };
+          }) => loans.push(data),
+        },
+      }),
   };
 
   const asDriver = {
@@ -194,6 +208,7 @@ describe('Loan applications (e2e)', () => {
     // 01:00 on 1 January 2027 in Phnom Penh.
     vi.setSystemTime('2026-12-31T18:00:00Z');
     applications = [];
+    loans = [];
     clock = Date.now();
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(PrismaService)
@@ -362,6 +377,15 @@ describe('Loan applications (e2e)', () => {
         rejection: null,
       });
       expect(body.data.reviewedAt).toEqual(expect.any(String));
+
+      // Approval starts the loan the next day: $3 × 36 months of 30 days.
+      expect(loans).toEqual([
+        expect.objectContaining({
+          applicationId: id,
+          startsOn: new Date('2027-01-02T00:00:00Z'),
+          totalUsd: 3240,
+        }),
+      ]);
 
       await asAdmin('post', `/${id}/approve`).expect(409);
       await asAdmin('post', `/${id}/reject`, {

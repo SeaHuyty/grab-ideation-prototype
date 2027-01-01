@@ -30,6 +30,10 @@ class ApiMyLoanRepository implements MyLoanRepository {
     }
   }
 
+  @override
+  Future<MyLoan> setAutoPay(bool on) async =>
+      _fromJson(await _api.patch('/loan/auto-pay', {'on': on}));
+
   /// A YYYY-MM-DD day, without a time, as the model expects.
   static DateTime _day(String date) {
     final parts = date.split('-').map(int.parse).toList();
@@ -57,6 +61,7 @@ class ApiMyLoanRepository implements MyLoanRepository {
       paidDays: days('paidDays'),
       missedDays: days('missedDays'),
       payNowAmount: (json['payNowAmount'] as num).toDouble(),
+      autoPay: json['autoPay'] as bool? ?? false,
     );
   }
 }

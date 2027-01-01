@@ -77,6 +77,24 @@ class _MyLoanScreenState extends State<MyLoanScreen> {
     }
   }
 
+  Future<void> _setAutoPay(MyLoanRepository repository, bool on) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _paying = true);
+    try {
+      final loan = await repository.setAutoPay(on);
+      if (!mounted) return;
+      setState(() {
+        _loan = loan;
+        _paying = false;
+      });
+      widget.onPaid?.call(loan);
+    } on Exception {
+      if (!mounted) return;
+      setState(() => _paying = false);
+      _say(l10n.myLoanAutoPayError);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -94,6 +112,14 @@ class _MyLoanScreenState extends State<MyLoanScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _SummaryCard(loan: loan),
+              if (repository != null) ...[
+                const SizedBox(height: 10),
+                _AutoPayCard(
+                  loan: loan,
+                  busy: _paying,
+                  onChanged: (on) => _setAutoPay(repository, on),
+                ),
+              ],
               const SizedBox(height: 10),
               PaymentCalendar(loan: loan),
               if (loan.hasMissedDays) ...[
@@ -135,6 +161,51 @@ class _MyLoanScreenState extends State<MyLoanScreen> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Switches between auto-pay from earnings and paying in the app.
+class _AutoPayCard extends StatelessWidget {
+  const _AutoPayCard({
+    required this.loan,
+    required this.busy,
+    required this.onChanged,
+  });
+
+  final MyLoan loan;
+  final bool busy;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: SwitchListTile(
+        value: loan.autoPay,
+        onChanged: busy ? null : onChanged,
+        activeThumbColor: Colors.white,
+        activeTrackColor: AppColors.green,
+        title: Text(
+          l10n.myLoanAutoPay,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: AppColors.text,
+          ),
+        ),
+        subtitle: Text(
+          loan.autoPay
+              ? l10n.myLoanAutoPayOn(formatUsd(loan.dailyPayment))
+              : l10n.myLoanAutoPayOff,
+          style: const TextStyle(fontSize: 13, color: AppColors.mutedText),
         ),
       ),
     );

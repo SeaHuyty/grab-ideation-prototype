@@ -108,7 +108,9 @@ function LoanTable({ rows, onOpen }: { rows: Row[]; onOpen: (loan: DriverLoan) =
               <tr key={loan.id}>
                 <th scope="row" className={`${cellClass} font-normal`}>
                   <span className="block font-semibold text-gray-900">{loan.driver}</span>
-                  <span className="block text-gray-600">{loan.phone}</span>
+                  <span className="block text-gray-600">
+                    {loan.phone} · {loan.autoPay ? 'Auto-pay' : 'Pays by hand'}
+                  </span>
                 </th>
                 <td className={cellClass}>{loan.vehicle}</td>
                 <td className={`${cellClass} ${missedDays > 0 ? 'font-semibold text-gray-900' : ''}`}>

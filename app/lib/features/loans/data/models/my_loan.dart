@@ -14,7 +14,23 @@ class MyLoan {
     required this.paidDays,
     required this.missedDays,
     double? payNowAmount,
+    this.autoPay = false,
   }) : _payNowAmount = payNowAmount;
+
+  /// Takes each day's payment from the driver's earnings by itself. Off, the
+  /// driver taps Pay, and a day they forget is missed.
+  final bool autoPay;
+
+  MyLoan copyWith({bool? autoPay}) => MyLoan(
+    vehicle: vehicle,
+    dailyPayment: dailyPayment,
+    totalAmount: totalAmount,
+    today: today,
+    paidDays: paidDays,
+    missedDays: missedDays,
+    payNowAmount: _payNowAmount,
+    autoPay: autoPay ?? this.autoPay,
+  );
 
   final Vehicle vehicle;
   final double dailyPayment;

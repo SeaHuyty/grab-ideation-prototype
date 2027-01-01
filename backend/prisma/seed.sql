@@ -245,6 +245,9 @@ INSERT INTO "loans" (
     ('e5c3a7b9-4d6f-4e8a-9b3c-100000000006', 'd4b2f6a8-3c5e-4d7f-9a2b-100000000006', 'f1a2b3c4-5d6e-4f70-8a9b-000000000006', (SELECT "vehicle_id" FROM "vehicle_offers" WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000001'), 3.00, 3240.00, ((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 64), CURRENT_TIMESTAMP)
 ON CONFLICT DO NOTHING;
 
+-- The demo drivers pay by hand, so the page has missed payments to follow.
+UPDATE "loans" SET "auto_pay" = false WHERE "id" IN ('e5c3a7b9-4d6f-4e8a-9b3c-100000000001', 'e5c3a7b9-4d6f-4e8a-9b3c-100000000002', 'e5c3a7b9-4d6f-4e8a-9b3c-100000000003', 'e5c3a7b9-4d6f-4e8a-9b3c-100000000004', 'e5c3a7b9-4d6f-4e8a-9b3c-100000000005', 'e5c3a7b9-4d6f-4e8a-9b3c-100000000006');
+
 INSERT INTO "loan_payments" ("id", "loan_id", "due_on", "amount_usd", "paid_at")
 SELECT gen_random_uuid(), p.* FROM (
 SELECT 'e5c3a7b9-4d6f-4e8a-9b3c-100000000001'::uuid, d::date, 1.20, d::timestamp + interval '12 hours' FROM generate_series(((now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 75), (now() AT TIME ZONE 'Asia/Phnom_Penh')::date - 15, interval '1 day') AS d

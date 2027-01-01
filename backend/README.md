@@ -704,6 +704,7 @@ Approving an application starts its loan the next day. The total is the daily pa
 | --- | --- | --- | --- |
 | Driver (`X-Driver-Id`) | GET | `/drivers/me/loan` | The loan: `paidDays`, `missedDays`, `pausedDays`, `payNowAmount`, `paidOff`. 404 with no loan |
 | Driver (`X-Driver-Id`) | POST | `/drivers/me/loan/payments` | Pays today and the oldest missed day. 409 if nothing is due |
+| Driver (`X-Driver-Id`) | PATCH | `/drivers/me/loan/auto-pay` | Body `{ "on": true }`. Turns auto-pay on (from today) or off |
 | Staff (signed in) | GET | `/loans` | Every loan, with each day `PAID` or `MISSED`, reminders, the agreed plan and the last call |
 | Staff (signed in) | POST | `/loans/:id/calls` | Body `{ "result": "REACHED", "note": "…", "plan": { "type": "CATCH_UP" } }` or a `PAUSE` with `days` (1–7) and `reason` (`ILLNESS`, `REPAIR`); `NO_ANSWER` has no plan |
 | Staff (signed in) | POST | `/loans/:id/reminders` | Reminds the driver in the app, once a day |
@@ -713,5 +714,6 @@ Approving an application starts its loan the next day. The total is the daily pa
 - One tap on Pay covers today and the oldest missed day: at most two daily payments a day, so catching up takes one missed day a day.
 - A catch-up plan lasts as many days as were missed. A pause starts on the day of the call; its days are never missed.
 - Once every day is paid, the loan is paid off.
+- **Auto-pay** (on by default) takes each day's payment from the driver's earnings by itself, from the day it was turned on; it always succeeds in the prototype. Days missed before stay missed until the driver pays them. With auto-pay off, the driver taps Pay, and a forgotten day is missed.
 
-`npm run db:seed` adds demo loans for the admin portal (Nhem Sophal, Vann Dina, Pich Sambath with a pause, Mao Sokha, Chhay Bora, Chan Vuthy), with dates relative to today; running it again brings their paid days up to date.
+`npm run db:seed` adds demo loans for the admin portal (Nhem Sophal, Vann Dina, Pich Sambath with a pause, Mao Sokha, Chhay Bora, Chan Vuthy), who pay by hand, with dates relative to today; running it again brings their paid days up to date.

@@ -41,6 +41,7 @@ describe('Loans (e2e)', () => {
   let payments: Payment[];
   let calls: Call[];
   let reminders: { sentOn: Date }[];
+  let autoPay: { on: boolean; since: Date | null };
 
   // A WEGO loan that started on 5 January; today is 10 January.
   const loan = () => ({
@@ -49,6 +50,8 @@ describe('Loans (e2e)', () => {
     dailyPaymentUsd: decimal('3.00'),
     totalUsd: decimal('3240.00'),
     startsOn: date('2027-01-05'),
+    autoPay: autoPay.on,
+    autoPaySince: autoPay.since,
     createdAt: new Date(),
     driver: drivers[driverId],
     vehicle: {
@@ -69,11 +72,24 @@ describe('Loans (e2e)', () => {
     findUnique: async ({ where }: { where: { id: string } }) =>
       where.id === loanId ? loan() : null,
     findMany: async () => [loan()],
+    update: async ({
+      data,
+    }: {
+      data: { autoPay: boolean; autoPaySince?: Date };
+    }) => {
+      autoPay = { on: data.autoPay, since: data.autoPaySince ?? autoPay.since };
+    },
   };
   const loanPayment = {
-    createMany: async ({ data }: { data: { dueOn: Date }[] }) => {
-      for (const row of data)
-        payments.push({ dueOn: row.dueOn, paidAt: new Date() });
+    createMany: async ({
+      data,
+    }: {
+      data: { dueOn: Date; paidAt?: Date }[];
+    }) => {
+      for (const row of data) {
+        if (payments.some((p) => +p.dueOn === +row.dueOn)) continue;
+        payments.push({ dueOn: row.dueOn, paidAt: row.paidAt ?? new Date() });
+      }
       return { count: data.length };
     },
   };
@@ -146,6 +162,8 @@ describe('Loans (e2e)', () => {
     }));
     calls = [];
     reminders = [];
+    // This driver pays by hand, so missed days can happen.
+    autoPay = { on: false, since: null };
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(PrismaService)
       .useValue(prisma)
@@ -206,6 +224,50 @@ describe('Loans (e2e)', () => {
       expect(again.body.message).toBe('There is nothing to pay now');
     });
 
+    it('turns auto-pay on from today, which pays today but not missed days', async () => {
+      const { body } = await request(app.getHttpServer())
+        .patch('/drivers/me/loan/auto-pay')
+        .set('X-Driver-Id', driverId)
+        .send({ on: true })
+        .expect(200);
+
+      expect(body.data.autoPay).toBe(true);
+      expect(body.data.paidDays).toContain('2027-01-10');
+      expect(body.data.missedDays).toEqual(['2027-01-08', '2027-01-09']);
+      // Today is paid; one missed day can still be caught up by hand.
+      expect(body.data.payNowAmount).toBe(3);
+    });
+
+    it('with auto-pay, pays every day since it was turned on', async () => {
+      autoPay = { on: true, since: date('2027-01-08') };
+
+      const { body } = await asDriver().loan().expect(200);
+
+      expect(body.data.missedDays).toEqual([]);
+      expect(body.data.paidDays).toEqual([
+        '2027-01-05',
+        '2027-01-06',
+        '2027-01-07',
+        '2027-01-08',
+        '2027-01-09',
+        '2027-01-10',
+      ]);
+      expect(body.data.payNowAmount).toBe(0);
+    });
+
+    it('turns auto-pay off', async () => {
+      autoPay = { on: true, since: date('2027-01-05') };
+      const setAutoPay = (body: object) =>
+        request(app.getHttpServer())
+          .patch('/drivers/me/loan/auto-pay')
+          .set('X-Driver-Id', driverId)
+          .send(body);
+
+      const { body } = await setAutoPay({ on: false }).expect(200);
+      expect(body.data.autoPay).toBe(false);
+      await setAutoPay({ on: 'yes' }).expect(400);
+    });
+
     it('has no loan before one is approved', async () => {
       await asDriver(otherDriverId).loan().expect(404);
       await asDriver(otherDriverId).pay().expect(404);
@@ -242,6 +304,7 @@ describe('Loans (e2e)', () => {
           remindersOn: [],
           plan: null,
           lastCall: null,
+          autoPay: false,
         },
       ]);
     });

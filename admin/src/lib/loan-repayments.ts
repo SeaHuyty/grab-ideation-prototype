@@ -28,6 +28,8 @@ export type DriverLoan = {
   /** The days with a reminder, first to last. */
   remindersOn: string[]
   plan: Plan | null
+  /** Takes each day's payment from the driver's earnings. Off, the driver pays in the app. */
+  autoPay: boolean
   lastCall: { calledOn: string; result: CallInput['result']; note: string } | null
 }
 

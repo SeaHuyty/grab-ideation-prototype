@@ -92,7 +92,7 @@
   "applicationApprovedHeadline": "បានអនុម័ត!",
   "applicationApprovedSubtitle": "{vehicle} {type, select, tukTuk{រ៉ឺម៉កអគ្គិសនី} motorbike{ម៉ូតូអគ្គិសនី} car{រថយន្តអគ្គិសនី} other{យានយន្តអគ្គិសនី}} · បង់រំលោះប្រចាំថ្ងៃ",
   "applicationApprovedPayDaily": "បង់រាល់ថ្ងៃ",
-  "applicationApprovedFromEarnings": "កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ",
+  "applicationApprovedFromEarnings": "បង់ស្វ័យប្រវត្តិពីចំណូល Grab ឬបង់ក្នុងកម្មវិធី",
   "applicationApprovedPickup": "ទទួល{type, select, tukTuk{រ៉ឺម៉ក} motorbike{ម៉ូតូ} car{រថយន្ត} other{យានយន្ត}}របស់អ្នក",
   "applicationApprovedPickupDetails": "ថ្ងៃ{date} · {place}",
   "applicationApprovedWhatToBring": "ឯកសារត្រូវយកមក",
@@ -138,9 +138,9 @@
   "myLoanYouMissed": "អ្នកខកខាន {count} ថ្ងៃ ({dates})",
   "myLoanSeeCatchUp": "ត្រូវបង់ {amount} ដើម្បីគ្រប់។ គ្មានការពិន័យ។ មើលរបៀប ›",
   "myLoanHowTitle": "របៀបបង់ប្រចាំថ្ងៃ",
-  "myLoanHowDaily": "{amount} ត្រូវកាត់ពីចំណូល Grab របស់អ្នករៀងរាល់ថ្ងៃ។",
+  "myLoanHowDaily": "ពេលបើកបង់ស្វ័យប្រវត្តិ {amount} ត្រូវកាត់ពីចំណូល Grab របស់អ្នករៀងរាល់ថ្ងៃ។ ឬបិទវា ហើយបង់ក្នុងកម្មវិធី។",
   "myLoanHowGrey": "ថ្ងៃពណ៌ប្រផេះ ជាថ្ងៃខាងមុខ។",
-  "myLoanHowMissed": "បើចំណូលតិចជាង {amount} ថ្ងៃនោះបង្ហាញថាខកខាន ហើយរំកិលទៅថ្ងៃបន្ទាប់។",
+  "myLoanHowMissed": "បើអ្នកបង់ដោយខ្លួនឯង ហើយមិនទាន់បង់ {amount} មុនពាក់កណ្ដាលអធ្រាត្រ ថ្ងៃនោះបង្ហាញថាខកខាន ហើយរំកិលទៅថ្ងៃបន្ទាប់។",
   "myLoanDone": "រួចរាល់",
   "missedPaymentsTitle": "ការបង់ដែលខកខាន",
   "missedPaymentsSummary": "ត្រូវបង់ {amount} · ថ្ងៃ {dates}",
@@ -306,5 +306,9 @@
   "myLoanPaidMessage": "បានបង់ {amount} ពីចំណូល Grab របស់អ្នក។",
   "myLoanPayError": "មិនអាចបង់បានទេ។ សូមព្យាយាមម្តងទៀត។",
   "myLoanNothingToPay": "ពេលនេះមិនមានអ្វីត្រូវបង់ទេ។",
-  "myLoanPayNote": "ពីចំណូល Grab របស់អ្នក។ ថ្ងៃនេះ និងថ្ងៃខកខានមួយ ប្រសិនបើមាន។"
+  "myLoanPayNote": "ពីចំណូល Grab របស់អ្នក។ ថ្ងៃនេះ និងថ្ងៃខកខានមួយ ប្រសិនបើមាន។",
+  "myLoanAutoPay": "បង់ស្វ័យប្រវត្តិពីចំណូល Grab របស់ខ្ញុំ",
+  "myLoanAutoPayOn": "{amount} ត្រូវកាត់រៀងរាល់ថ្ងៃ។ បង់ថ្ងៃខកខានដោយខ្លួនឯង។",
+  "myLoanAutoPayOff": "ចុចបង់រៀងរាល់ថ្ងៃ។ ថ្ងៃដែលអ្នកភ្លេច នឹងខកខាន។",
+  "myLoanAutoPayError": "មិនអាចប្តូរការបង់ស្វ័យប្រវត្តិបានទេ។ សូមព្យាយាមម្តងទៀត។"
 }

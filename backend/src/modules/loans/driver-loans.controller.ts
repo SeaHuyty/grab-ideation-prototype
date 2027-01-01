@@ -1,4 +1,12 @@
-import { Controller, Get, HttpCode, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { Public } from '@nestjs/authentication';
 import {
   ApiConflictResponse,
@@ -9,6 +17,7 @@ import {
 } from '@nestjs/swagger';
 import type { Driver } from '../../generated/prisma/client.js';
 import { CurrentDriver, DriverGuard } from '../drivers/driver.guard.js';
+import { SetAutoPayDto } from './dto/set-auto-pay.dto.js';
 import { LoansService } from './loans.service.js';
 
 // Drivers don't use admin sign-in: the Grab Driver app names the driver.
@@ -35,6 +44,22 @@ export class DriverLoansController {
       success: true,
       message: 'Loan retrieved successfully',
       data: await this.loans.forDriver(driver),
+    };
+  }
+
+  @Patch('auto-pay')
+  @ApiOperation({
+    summary: "Turn auto-pay from the driver's earnings on (from today) or off",
+  })
+  @ApiNotFoundResponse({ description: 'The driver has no loan' })
+  async setAutoPay(
+    @CurrentDriver() driver: Driver,
+    @Body() dto: SetAutoPayDto,
+  ) {
+    return {
+      success: true,
+      message: dto.on ? 'Auto-pay turned on' : 'Auto-pay turned off',
+      data: await this.loans.setAutoPay(driver, dto.on),
     };
   }
 

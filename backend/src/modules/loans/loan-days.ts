@@ -103,3 +103,34 @@ export function loanDays(facts: LoanFacts): LoanDays {
     paidOff,
   };
 }
+
+export interface AutoPayFacts {
+  startsOn: string;
+  today: string;
+  /** The day auto-pay was last turned on. */
+  autoPaySince: string;
+  dailyPayment: number;
+  total: number;
+  paidDays: string[];
+  pauses: Pause[];
+}
+
+/**
+ * The days auto-pay takes from the driver's earnings: each unpaid day since
+ * it was turned on, up to today. It never pays days missed before, nor
+ * paused days, nor more than the loan's days.
+ */
+export function autoPayDays(facts: AutoPayFacts): string[] {
+  const totalDays = Math.round(facts.total / facts.dailyPayment);
+  const lastDay = addDays(facts.startsOn, totalDays - 1);
+  const paid = new Set(facts.paidDays);
+  const from =
+    facts.autoPaySince > facts.startsOn ? facts.autoPaySince : facts.startsOn;
+  const to = facts.today < lastDay ? facts.today : lastDay;
+  const days: string[] = [];
+  for (let day = from; day <= to; day = addDays(day, 1)) {
+    const paused = facts.pauses.some((p) => p.from <= day && day <= p.to);
+    if (!paid.has(day) && !paused) days.push(day);
+  }
+  return days.slice(0, Math.max(0, totalDays - paid.size));
+}

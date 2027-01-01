@@ -21,6 +21,7 @@ import {
   MAX_PAYMENTS_PER_DAY,
   type LoanDays,
   loanDays,
+  autoPayDays,
 } from './loan-days.js';
 
 const PHNOM_PENH_OFFSET_MS = 7 * 60 * 60 * 1000;
@@ -90,6 +91,8 @@ export class LoansService {
             dailyPayment * application.termMonths * DAYS_PER_MONTH * 100,
           ) / 100,
         startsOn: toDate(addDays(todayInPhnomPenh(), 1)),
+        autoPay: true,
+        autoPaySince: toDate(addDays(todayInPhnomPenh(), 1)),
       },
     });
   }
@@ -119,13 +122,28 @@ export class LoansService {
     return this.forDriver(driver);
   }
 
+  /** Turns auto-pay on (from today) or off, and returns the loan. */
+  async setAutoPay(driver: Driver, on: boolean) {
+    const row = await this.driversLoan(this.prisma, driver);
+    await this.prisma.loan.update({
+      where: { id: row.id },
+      data: on
+        ? { autoPay: true, autoPaySince: toDate(todayInPhnomPenh()) }
+        : { autoPay: false },
+    });
+    return this.forDriver(driver);
+  }
+
   /** Every loan, with what staff need to follow missed payments. */
   async list() {
     const rows = await this.prisma.loan.findMany({
       orderBy: { createdAt: 'desc' },
       include: loanFields,
     });
-    return rows.map((row) => this.staffView(row));
+    const settled = await Promise.all(
+      rows.map((row) => this.settleAutoPay(this.prisma, row)),
+    );
+    return settled.map((row) => this.staffView(row));
   }
 
   /** Saves a call and, if the driver was reached, the plan agreed. */
@@ -198,7 +216,7 @@ export class LoansService {
       include: loanFields,
     });
     if (!row) throw new NotFoundException('Loan not found');
-    return row;
+    return this.settleAutoPay(this.prisma, row);
   }
 
   private async driversLoan(db: Db | PrismaService, driver: Driver) {
@@ -208,7 +226,54 @@ export class LoansService {
       include: loanFields,
     });
     if (!row) throw new NotFoundException('No loan yet');
-    return row;
+    return this.settleAutoPay(db, row);
+  }
+
+  /**
+   * Takes the payments auto-pay is due, from the driver's earnings
+   * (simulated: it always succeeds), so a loan is always read up to date.
+   */
+  private async settleAutoPay(
+    db: Db | PrismaService,
+    row: LoanRow,
+  ): Promise<LoanRow> {
+    if (!row.autoPay || !row.autoPaySince) return row;
+    const today = todayInPhnomPenh();
+    const days = autoPayDays({
+      startsOn: dateOf(row.startsOn),
+      today,
+      autoPaySince: dateOf(row.autoPaySince),
+      dailyPayment: dollars(row.dailyPaymentUsd),
+      total: dollars(row.totalUsd),
+      paidDays: row.payments.map(({ dueOn }) => dateOf(dueOn)),
+      pauses: this.pauses(row),
+    });
+    if (days.length === 0) return row;
+
+    await db.loanPayment.createMany({
+      data: days.map((day) => ({
+        loanId: row.id,
+        dueOn: toDate(day),
+        amountUsd: row.dailyPaymentUsd,
+        // Past days were taken in the evening of that day.
+        paidAt: day === today ? new Date() : new Date(`${day}T13:00:00Z`),
+      })),
+      skipDuplicates: true,
+    });
+    const settled = await db.loan.findUnique({
+      where: { id: row.id },
+      include: loanFields,
+    });
+    return settled ?? row;
+  }
+
+  private pauses(row: LoanRow) {
+    return row.calls
+      .filter((call) => call.planType === LoanPlanType.PAUSE && call.planEndsOn)
+      .map((call) => ({
+        from: dateOf(call.calledOn),
+        to: dateOf(call.planEndsOn!),
+      }));
   }
 
   private days(row: LoanRow): LoanDays {
@@ -222,14 +287,7 @@ export class LoansService {
       paymentsMadeToday: row.payments.filter(
         ({ paidAt }) => dayInPhnomPenh(paidAt) === today,
       ).length,
-      pauses: row.calls
-        .filter(
-          (call) => call.planType === LoanPlanType.PAUSE && call.planEndsOn,
-        )
-        .map((call) => ({
-          from: dateOf(call.calledOn),
-          to: dateOf(call.planEndsOn!),
-        })),
+      pauses: this.pauses(row),
     });
   }
 
@@ -254,6 +312,7 @@ export class LoansService {
       pausedDays: days.pausedDays,
       payNowAmount: days.payNowAmount,
       paidOff: days.paidOff,
+      autoPay: row.autoPay,
     };
   }
 
@@ -275,6 +334,7 @@ export class LoansService {
       driver: row.driver.name,
       phone: row.driver.phone,
       vehicle: row.vehicle.name,
+      autoPay: row.autoPay,
       dailyPaymentUsd: dollars(row.dailyPaymentUsd),
       totalUsd: dollars(row.totalUsd),
       startedOn: dateOf(row.startsOn),

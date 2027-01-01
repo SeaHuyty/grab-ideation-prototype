@@ -9,6 +9,10 @@ abstract interface class MyLoanRepository {
   ///
   /// Fails with a [NothingToPayException] if nothing is due now.
   Future<MyLoan> pay();
+
+  /// Turns auto-pay from the driver's earnings on (from today) or off, and
+  /// returns the loan after the change.
+  Future<MyLoan> setAutoPay(bool on);
 }
 
 /// Thrown when the driver taps Pay with nothing due.

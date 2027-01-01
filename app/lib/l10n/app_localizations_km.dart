@@ -334,7 +334,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get applicationApprovedFromEarnings =>
-      'កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ';
+      'បង់ស្វ័យប្រវត្តិពីចំណូល Grab ឬបង់ក្នុងកម្មវិធី';
 
   @override
   String applicationApprovedPickup(String type) {
@@ -517,7 +517,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String myLoanHowDaily(String amount) {
-    return '$amount ត្រូវកាត់ពីចំណូល Grab របស់អ្នករៀងរាល់ថ្ងៃ។';
+    return 'ពេលបើកបង់ស្វ័យប្រវត្តិ $amount ត្រូវកាត់ពីចំណូល Grab របស់អ្នករៀងរាល់ថ្ងៃ។ ឬបិទវា ហើយបង់ក្នុងកម្មវិធី។';
   }
 
   @override
@@ -525,7 +525,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String myLoanHowMissed(String amount) {
-    return 'បើចំណូលតិចជាង $amount ថ្ងៃនោះបង្ហាញថាខកខាន ហើយរំកិលទៅថ្ងៃបន្ទាប់។';
+    return 'បើអ្នកបង់ដោយខ្លួនឯង ហើយមិនទាន់បង់ $amount មុនពាក់កណ្ដាលអធ្រាត្រ ថ្ងៃនោះបង្ហាញថាខកខាន ហើយរំកិលទៅថ្ងៃបន្ទាប់។';
   }
 
   @override
@@ -1166,4 +1166,20 @@ class AppLocalizationsKm extends AppLocalizations {
   @override
   String get myLoanPayNote =>
       'ពីចំណូល Grab របស់អ្នក។ ថ្ងៃនេះ និងថ្ងៃខកខានមួយ ប្រសិនបើមាន។';
+
+  @override
+  String get myLoanAutoPay => 'បង់ស្វ័យប្រវត្តិពីចំណូល Grab របស់ខ្ញុំ';
+
+  @override
+  String myLoanAutoPayOn(String amount) {
+    return '$amount ត្រូវកាត់រៀងរាល់ថ្ងៃ។ បង់ថ្ងៃខកខានដោយខ្លួនឯង។';
+  }
+
+  @override
+  String get myLoanAutoPayOff =>
+      'ចុចបង់រៀងរាល់ថ្ងៃ។ ថ្ងៃដែលអ្នកភ្លេច នឹងខកខាន។';
+
+  @override
+  String get myLoanAutoPayError =>
+      'មិនអាចប្តូរការបង់ស្វ័យប្រវត្តិបានទេ។ សូមព្យាយាមម្តងទៀត។';
 }

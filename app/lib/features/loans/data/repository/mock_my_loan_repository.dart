@@ -54,4 +54,12 @@ class MockMyLoanRepository implements MyLoanRepository {
       missedDays: loan.missedDays.skip(1).toList(),
     );
   }
+
+  /// Sample data isn't saved, so the next load pays by hand again.
+  @override
+  Future<MyLoan> setAutoPay(bool on) async {
+    final loan = await fetchMyLoan();
+    if (loan == null) throw StateError('No loan');
+    return loan.copyWith(autoPay: on);
+  }
 }

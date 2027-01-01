@@ -31,6 +31,7 @@ Map<String, Object?> _loanJson({double payNow = 6}) => {
   'pausedDays': <String>[],
   'payNowAmount': payNow,
   'paidOff': false,
+  'autoPay': false,
 };
 
 ApiMyLoanRepository _api(Map<String, (int, Object)> routes) =>
@@ -56,6 +57,13 @@ class _PayRepository extends MockMyLoanRepository {
 
   final bool nothingToPay;
   int payments = 0;
+  final autoPayChanges = <bool>[];
+
+  @override
+  Future<MyLoan> setAutoPay(bool on) {
+    autoPayChanges.add(on);
+    return super.setAutoPay(on);
+  }
 
   @override
   Future<MyLoan> pay() {
@@ -85,6 +93,18 @@ void main() {
       expect(loan.missedDays, [DateTime(2027, 1, 8), DateTime(2027, 1, 9)]);
       expect(loan.totalAmount, 3240);
       expect(loan.payNowAmount, 6);
+    });
+
+    test('turns auto-pay on', () async {
+      final loan = await _api({
+        'PATCH /drivers/me/loan/auto-pay': (
+          200,
+          {..._loanJson(payNow: 3), 'autoPay': true},
+        ),
+      }).setAutoPay(true);
+
+      expect(loan.autoPay, isTrue);
+      expect(loan.payNowAmount, 3);
     });
 
     test('has no loan before one is approved', () async {
@@ -136,6 +156,42 @@ void main() {
       expect(find.text(r'Pay $3'), findsOneWidget);
     });
 
+    testWidgets('lets the driver choose auto-pay or paying by hand', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final repository = _PayRepository();
+      MyLoan? changed;
+      await tester.pumpWidget(
+        _app(
+          MyLoanScreen(
+            loan: await sampleLoan(),
+            repository: repository,
+            onPaid: (loan) => changed = loan,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Auto-pay from my Grab earnings'), findsOneWidget);
+      expect(
+        find.text('Tap Pay each day. A day you forget is missed.'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+
+      expect(repository.autoPayChanges, [true]);
+      expect(changed!.autoPay, isTrue);
+      expect(
+        find.text(r'$3 is taken each day. Pay missed days yourself.'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('says when there is nothing to pay', (tester) async {
       tester.view.physicalSize = const Size(375, 812);
       tester.view.devicePixelRatio = 1;
@@ -164,6 +220,7 @@ void main() {
 
       expect(find.text('Done'), findsOneWidget);
       expect(find.textContaining('Pay '), findsNothing);
+      expect(find.byType(Switch), findsNothing);
     });
   });
 }

@@ -1,4 +1,4 @@
-import { addDays, type LoanFacts, loanDays } from './loan-days.js';
+import { addDays, autoPayDays, type LoanFacts, loanDays } from './loan-days.js';
 
 const today = '2027-01-10';
 
@@ -128,5 +128,51 @@ describe('loanDays', () => {
     );
     expect(result.missedDays).toEqual(['2027-01-08']);
     expect(result.payNowDays).toEqual(['2027-01-08']);
+  });
+});
+
+describe('autoPayDays', () => {
+  const auto = (change: Partial<Parameters<typeof autoPayDays>[0]> = {}) =>
+    autoPayDays({
+      startsOn: '2027-01-05',
+      today,
+      autoPaySince: '2027-01-05',
+      dailyPayment: 3,
+      total: 3240,
+      paidDays: [],
+      pauses: [],
+      ...change,
+    });
+
+  it('pays every unpaid day since it was turned on, up to today', () => {
+    expect(auto({ paidDays: ['2027-01-06'] })).toEqual([
+      '2027-01-05',
+      '2027-01-07',
+      '2027-01-08',
+      '2027-01-09',
+      today,
+    ]);
+  });
+
+  it('leaves days missed before it was turned on', () => {
+    expect(auto({ autoPaySince: '2027-01-09' })).toEqual(['2027-01-09', today]);
+  });
+
+  it('skips paused days and pays nothing before the loan starts', () => {
+    expect(
+      auto({
+        autoPaySince: '2027-01-08',
+        pauses: [{ from: '2027-01-09', to: '2027-01-12' }],
+      }),
+    ).toEqual(['2027-01-08']);
+    expect(
+      auto({ startsOn: '2027-01-11', autoPaySince: '2027-01-11' }),
+    ).toEqual([]);
+  });
+
+  it('never pays more than the loan', () => {
+    expect(auto({ startsOn: '2027-01-09', total: 3, paidDays: [] })).toEqual([
+      '2027-01-09',
+    ]);
   });
 });

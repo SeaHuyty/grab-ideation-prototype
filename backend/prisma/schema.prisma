@@ -296,6 +296,11 @@ model Loan {
   totalUsd        Decimal         @map("total_usd") @db.Decimal(10, 2)
   /// The first day a payment is due, in Phnom Penh.
   startsOn        DateTime        @map("starts_on") @db.Date
+  /// Takes each day's payment from the driver's earnings by itself. The
+  /// driver can turn it off and tap Pay instead.
+  autoPay         Boolean         @default(true) @map("auto_pay")
+  /// The day auto-pay was last turned on. Days before it aren't auto-paid.
+  autoPaySince    DateTime?       @map("auto_pay_since") @db.Date
   payments        LoanPayment[]
   calls           LoanCall[]
   reminders       LoanReminder[]

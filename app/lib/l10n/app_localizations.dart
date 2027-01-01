@@ -653,7 +653,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationApprovedFromEarnings.
   ///
   /// In en, this message translates to:
-  /// **'Taken from Grab earnings automatically'**
+  /// **'Auto-pay from Grab earnings, or pay in the app'**
   String get applicationApprovedFromEarnings;
 
   /// No description provided for @applicationApprovedPickup.
@@ -929,7 +929,7 @@ abstract class AppLocalizations {
   /// No description provided for @myLoanHowDaily.
   ///
   /// In en, this message translates to:
-  /// **'{amount} is taken from your Grab earnings each day.'**
+  /// **'With auto-pay, {amount} is taken from your Grab earnings each day. Or turn it off and pay in the app.'**
   String myLoanHowDaily(String amount);
 
   /// No description provided for @myLoanHowGrey.
@@ -941,7 +941,7 @@ abstract class AppLocalizations {
   /// No description provided for @myLoanHowMissed.
   ///
   /// In en, this message translates to:
-  /// **'If you earn less than {amount}, the day shows as missed and carries over.'**
+  /// **'If you pay yourself and haven\'t paid {amount} by midnight, the day shows as missed and carries over.'**
   String myLoanHowMissed(String amount);
 
   /// No description provided for @myLoanDone.
@@ -1939,6 +1939,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From your Grab earnings. Today, and one missed day if you have one.'**
   String get myLoanPayNote;
+
+  /// No description provided for @myLoanAutoPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-pay from my Grab earnings'**
+  String get myLoanAutoPay;
+
+  /// No description provided for @myLoanAutoPayOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is taken each day. Pay missed days yourself.'**
+  String myLoanAutoPayOn(String amount);
+
+  /// No description provided for @myLoanAutoPayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Pay each day. A day you forget is missed.'**
+  String get myLoanAutoPayOff;
+
+  /// No description provided for @myLoanAutoPayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change auto-pay. Try again.'**
+  String get myLoanAutoPayError;
 }
 
 class _AppLocalizationsDelegate

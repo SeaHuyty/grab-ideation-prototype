@@ -1182,4 +1182,24 @@ class AppLocalizationsKm extends AppLocalizations {
   @override
   String get myLoanAutoPayError =>
       'មិនអាចប្តូរការបង់ស្វ័យប្រវត្តិបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String myLoanPlanPause(String date, String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'illness': 'ឈឺ',
+      'repair': 'ជួសជុល',
+      'other': 'បានព្រមព្រៀងជាមួយ Grab',
+    });
+    return 'ការបង់ត្រូវផ្អាករហូតដល់ $date ($_temp0)។ មិនចាំបាច់បង់រហូតដល់ពេលនោះទេ។';
+  }
+
+  @override
+  String myLoanPlanCatchUp(String amount, String date) {
+    return 'ការបង់បង្គ្រប់បានព្រមព្រៀងជាមួយ Grab៖ $amount ក្នុងមួយថ្ងៃ រហូតដល់ $date។';
+  }
+
+  @override
+  String myLoanReminder(String date) {
+    return 'Grab បានរំលឹកអ្នកអំពីថ្ងៃខកខាន នៅថ្ងៃ $date។';
+  }
 }

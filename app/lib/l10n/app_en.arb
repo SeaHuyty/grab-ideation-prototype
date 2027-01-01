@@ -543,5 +543,11 @@
   "myLoanAutoPayOn": "{amount} is taken each day. Pay missed days yourself.",
   "@myLoanAutoPayOn": { "placeholders": { "amount": { "type": "String" } } },
   "myLoanAutoPayOff": "Tap Pay each day. A day you forget is missed.",
-  "myLoanAutoPayError": "Couldn't change auto-pay. Try again."
+  "myLoanAutoPayError": "Couldn't change auto-pay. Try again.",
+  "myLoanPlanPause": "Payments paused until {date} ({reason, select, illness{illness} repair{repair} other{agreed with Grab}}). Nothing is due until then.",
+  "@myLoanPlanPause": { "placeholders": { "date": { "type": "String" }, "reason": { "type": "String" } } },
+  "myLoanPlanCatchUp": "Catch-up agreed with Grab: {amount} a day until {date}.",
+  "@myLoanPlanCatchUp": { "placeholders": { "amount": { "type": "String" }, "date": { "type": "String" } } },
+  "myLoanReminder": "Grab reminded you about missed days on {date}.",
+  "@myLoanReminder": { "placeholders": { "date": { "type": "String" } } }
 }

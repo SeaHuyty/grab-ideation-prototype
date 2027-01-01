@@ -1963,6 +1963,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t change auto-pay. Try again.'**
   String get myLoanAutoPayError;
+
+  /// No description provided for @myLoanPlanPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments paused until {date} ({reason, select, illness{illness} repair{repair} other{agreed with Grab}}). Nothing is due until then.'**
+  String myLoanPlanPause(String date, String reason);
+
+  /// No description provided for @myLoanPlanCatchUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch-up agreed with Grab: {amount} a day until {date}.'**
+  String myLoanPlanCatchUp(String amount, String date);
+
+  /// No description provided for @myLoanReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab reminded you about missed days on {date}.'**
+  String myLoanReminder(String date);
 }
 
 class _AppLocalizationsDelegate

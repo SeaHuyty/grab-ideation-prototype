@@ -95,6 +95,28 @@ void main() {
       expect(loan.payNowAmount, 6);
     });
 
+    test('reads the plan agreed with staff and the last reminder', () async {
+      final loan = await _api({
+        'GET /drivers/me/loan': (
+          200,
+          {
+            ..._loanJson(),
+            'plan': {
+              'type': 'pause',
+              'endsOn': '2027-01-12',
+              'reason': 'repair',
+            },
+            'lastReminderOn': '2027-01-09',
+          },
+        ),
+      }).fetchMyLoan();
+
+      expect(loan!.plan!.kind, LoanPlanKind.pause);
+      expect(loan.plan!.endsOn, DateTime(2027, 1, 12));
+      expect(loan.plan!.reason, PauseReasonKind.repair);
+      expect(loan.lastReminderOn, DateTime(2027, 1, 9));
+    });
+
     test('turns auto-pay on', () async {
       final loan = await _api({
         'PATCH /drivers/me/loan/auto-pay': (
@@ -221,6 +243,107 @@ void main() {
       expect(find.text('Done'), findsOneWidget);
       expect(find.textContaining('Pay '), findsNothing);
       expect(find.byType(Switch), findsNothing);
+    });
+  });
+
+  group('What Grab agreed', () {
+    MyLoan loanWith({LoanPlanNotice? plan, DateTime? lastReminderOn}) => MyLoan(
+      vehicle: const Vehicle(
+        id: 'wego',
+        name: 'WEGO',
+        brand: 'WEGO',
+        type: VehicleType.tukTuk,
+        price: 3900,
+        imageAsset: 'missing',
+      ),
+      dailyPayment: 3,
+      totalAmount: 3240,
+      today: DateTime(2027, 1, 10),
+      paidDays: [DateTime(2027, 1, 5)],
+      missedDays: [DateTime(2027, 1, 8), DateTime(2027, 1, 9)],
+      plan: plan,
+      lastReminderOn: lastReminderOn,
+    );
+
+    Future<void> open(
+      WidgetTester tester,
+      MyLoan loan, {
+      String language = 'en',
+    }) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(MyLoanScreen(loan: loan), language: language),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('shows a pause', (tester) async {
+      await open(
+        tester,
+        loanWith(
+          plan: LoanPlanNotice(
+            kind: LoanPlanKind.pause,
+            endsOn: DateTime(2027, 1, 12),
+            reason: PauseReasonKind.repair,
+          ),
+        ),
+      );
+      expect(
+        find.text(
+          'Payments paused until 12 Jan (repair). Nothing is due until then.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows a catch-up at twice the daily payment', (tester) async {
+      await open(
+        tester,
+        loanWith(
+          plan: LoanPlanNotice(
+            kind: LoanPlanKind.catchUp,
+            endsOn: DateTime(2027, 1, 12),
+          ),
+        ),
+      );
+      expect(
+        find.text(r'Catch-up agreed with Grab: $6 a day until 12 Jan.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows the last reminder while days are missed', (
+      tester,
+    ) async {
+      await open(tester, loanWith(lastReminderOn: DateTime(2027, 1, 9)));
+      expect(
+        find.text('Grab reminded you about missed days on 9 Jan.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows the pause in Khmer', (tester) async {
+      await open(
+        tester,
+        loanWith(
+          plan: LoanPlanNotice(
+            kind: LoanPlanKind.pause,
+            endsOn: DateTime(2027, 1, 12),
+            reason: PauseReasonKind.illness,
+          ),
+        ),
+        language: 'km',
+      );
+      expect(find.textContaining('ការបង់ត្រូវផ្អាក'), findsOneWidget);
+      expect(find.textContaining('(ឈឺ)'), findsOneWidget);
+    });
+
+    testWidgets('shows nothing without a plan or reminder', (tester) async {
+      await open(tester, loanWith());
+      expect(find.textContaining('paused until'), findsNothing);
+      expect(find.textContaining('reminded you'), findsNothing);
     });
   });
 }

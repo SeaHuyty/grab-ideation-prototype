@@ -43,6 +43,9 @@ class ApiMyLoanRepository implements MyLoanRepository {
   static MyLoan _fromJson(Map<String, dynamic> json) {
     final vehicle = json['vehicle'] as Map<String, dynamic>;
     final id = vehicle['id'] as String;
+    final plan = json['plan'] as Map<String, dynamic>?;
+    final reason = plan?['reason'] as String?;
+    final lastReminder = json['lastReminderOn'] as String?;
     List<DateTime> days(String key) => [
       for (final day in json[key] as List) _day(day as String),
     ];
@@ -62,6 +65,16 @@ class ApiMyLoanRepository implements MyLoanRepository {
       missedDays: days('missedDays'),
       payNowAmount: (json['payNowAmount'] as num).toDouble(),
       autoPay: json['autoPay'] as bool? ?? false,
+      plan: plan == null
+          ? null
+          : LoanPlanNotice(
+              kind: LoanPlanKind.values.byName(plan['type'] as String),
+              endsOn: _day(plan['endsOn'] as String),
+              reason: reason == null
+                  ? null
+                  : PauseReasonKind.values.byName(reason),
+            ),
+      lastReminderOn: lastReminder == null ? null : _day(lastReminder),
     );
   }
 }

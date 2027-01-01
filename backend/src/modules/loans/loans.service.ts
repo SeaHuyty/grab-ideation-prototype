@@ -291,6 +291,17 @@ export class LoansService {
     });
   }
 
+  /** The plan of the newest call that agreed one, if it hasn't ended. */
+  private activePlan(row: LoanRow) {
+    const call = row.calls.findLast((c) => c.planType && c.planEndsOn);
+    if (!call || dateOf(call.planEndsOn!) < todayInPhnomPenh()) return null;
+    return {
+      type: call.planType === LoanPlanType.PAUSE ? 'pause' : 'catchUp',
+      endsOn: dateOf(call.planEndsOn!),
+      reason: call.pauseReason?.toLowerCase() ?? null,
+    };
+  }
+
   /** What the driver app's My loan screens show. */
   private driverView(row: LoanRow) {
     const days = this.days(row);
@@ -313,6 +324,11 @@ export class LoansService {
       payNowAmount: days.payNowAmount,
       paidOff: days.paidOff,
       autoPay: row.autoPay,
+      // What staff agreed on a call, while it lasts.
+      plan: this.activePlan(row),
+      lastReminderOn: row.reminders.at(-1)
+        ? dateOf(row.reminders.at(-1)!.sentOn)
+        : null,
     };
   }
 

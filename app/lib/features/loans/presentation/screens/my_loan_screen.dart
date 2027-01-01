@@ -112,6 +112,10 @@ class _MyLoanScreenState extends State<MyLoanScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _SummaryCard(loan: loan),
+              if (_PlanNotice.hasNotice(loan)) ...[
+                const SizedBox(height: 10),
+                _PlanNotice(loan: loan),
+              ],
               if (repository != null) ...[
                 const SizedBox(height: 10),
                 _AutoPayCard(
@@ -162,6 +166,70 @@ class _MyLoanScreenState extends State<MyLoanScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// What Grab staff agreed with the driver, or their latest reminder.
+class _PlanNotice extends StatelessWidget {
+  const _PlanNotice({required this.loan});
+
+  final MyLoan loan;
+
+  /// A plan, or a reminder about days still missed.
+  static bool hasNotice(MyLoan loan) =>
+      loan.plan != null || (loan.hasMissedDays && loan.lastReminderOn != null);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final languageCode = Localizations.localeOf(context).languageCode;
+    String day(DateTime date) => formatPaymentDay(date, languageCode);
+    final plan = loan.plan;
+
+    final (icon, color, background, text) = switch (plan) {
+      LoanPlanNotice(kind: LoanPlanKind.pause) => (
+        Icons.pause_circle_outline_rounded,
+        AppColors.darkGreen,
+        AppColors.tagBackground,
+        l10n.myLoanPlanPause(day(plan.endsOn), plan.reason?.name ?? ''),
+      ),
+      LoanPlanNotice(kind: LoanPlanKind.catchUp) => (
+        Icons.trending_up_rounded,
+        AppColors.darkGreen,
+        AppColors.tagBackground,
+        l10n.myLoanPlanCatchUp(
+          formatUsd(loan.maxDailyPayment),
+          day(plan.endsOn),
+        ),
+      ),
+      null => (
+        Icons.notifications_none_rounded,
+        AppColors.orange,
+        AppColors.offerNotice,
+        l10n.myLoanReminder(day(loan.lastReminderOn!)),
+      ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 22),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(fontSize: 14, color: AppColors.text),
+            ),
+          ),
+        ],
       ),
     );
   }

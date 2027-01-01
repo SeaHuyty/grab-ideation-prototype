@@ -201,6 +201,8 @@ describe('Loans (e2e)', () => {
         paidDays: ['2027-01-05', '2027-01-06', '2027-01-07'],
         missedDays: ['2027-01-08', '2027-01-09'],
         pausedDays: [],
+        plan: null,
+        lastReminderOn: null,
         // Today and the oldest missed day.
         payNowAmount: 6,
         paidOff: false,
@@ -340,6 +342,12 @@ describe('Loans (e2e)', () => {
       });
 
       const driver = await asDriver().loan().expect(200);
+      // The driver sees the pause staff agreed.
+      expect(driver.body.data.plan).toEqual({
+        type: 'pause',
+        endsOn: '2027-01-12',
+        reason: 'repair',
+      });
       expect(driver.body.data.pausedDays).toEqual([
         '2027-01-10',
         '2027-01-11',
@@ -393,6 +401,8 @@ describe('Loans (e2e)', () => {
       ).expect(201);
 
       expect(body.data.remindersOn).toEqual(['2027-01-10']);
+      const driver = await asDriver().loan().expect(200);
+      expect(driver.body.data.lastReminderOn).toBe('2027-01-10');
     });
 
     it('get 404 for an unknown loan', async () => {

@@ -1,5 +1,25 @@
 import 'vehicle.dart';
 
+/// What Grab staff agreed with the driver on a call. Names match the
+/// backend's `plan.type`.
+enum LoanPlanKind { pause, catchUp }
+
+/// Why payments are paused. Names match the backend's `plan.reason`.
+enum PauseReasonKind { illness, repair }
+
+/// A plan agreed with Grab staff, while it lasts.
+class LoanPlanNotice {
+  const LoanPlanNotice({required this.kind, required this.endsOn, this.reason});
+
+  final LoanPlanKind kind;
+
+  /// The plan's last day.
+  final DateTime endsOn;
+
+  /// Only for a pause.
+  final PauseReasonKind? reason;
+}
+
 /// How a day looks in the payment calendar.
 enum PaymentDayStatus { paid, missed, today, none }
 
@@ -15,7 +35,15 @@ class MyLoan {
     required this.missedDays,
     double? payNowAmount,
     this.autoPay = false,
+    this.plan,
+    this.lastReminderOn,
   }) : _payNowAmount = payNowAmount;
+
+  /// The plan agreed with Grab staff, while it lasts.
+  final LoanPlanNotice? plan;
+
+  /// The last day Grab reminded the driver about missed days.
+  final DateTime? lastReminderOn;
 
   /// Takes each day's payment from the driver's earnings by itself. Off, the
   /// driver taps Pay, and a day they forget is missed.
@@ -30,6 +58,8 @@ class MyLoan {
     missedDays: missedDays,
     payNowAmount: _payNowAmount,
     autoPay: autoPay ?? this.autoPay,
+    plan: plan,
+    lastReminderOn: lastReminderOn,
   );
 
   final Vehicle vehicle;

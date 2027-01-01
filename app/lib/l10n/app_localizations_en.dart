@@ -1223,4 +1223,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myLoanAutoPayError => 'Couldn\'t change auto-pay. Try again.';
+
+  @override
+  String myLoanPlanPause(String date, String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'illness': 'illness',
+      'repair': 'repair',
+      'other': 'agreed with Grab',
+    });
+    return 'Payments paused until $date ($_temp0). Nothing is due until then.';
+  }
+
+  @override
+  String myLoanPlanCatchUp(String amount, String date) {
+    return 'Catch-up agreed with Grab: $amount a day until $date.';
+  }
+
+  @override
+  String myLoanReminder(String date) {
+    return 'Grab reminded you about missed days on $date.';
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
+import 'package:grab_driver/features/loans/presentation/widgets/pickup_date_format.dart';
 import 'package:grab_driver/l10n/app_localizations.dart';
 import 'package:grab_driver/shared/ui/app_card.dart';
 import 'package:grab_driver/shared/ui/app_colors.dart';
@@ -109,6 +110,8 @@ class _ApplicationStatus extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final vehicle = application.vehicleName;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final pickup = application.pickup;
     final (
       icon,
       color,
@@ -130,7 +133,12 @@ class _ApplicationStatus extends StatelessWidget {
         AppColors.green,
         AppColors.tagBackground,
         l10n.homeApplicationApprovedTitle(vehicle),
-        l10n.homeApplicationApprovedBody,
+        pickup == null
+            ? l10n.homeApplicationApprovedBody
+            : l10n.homeApplicationApprovedPickup(
+                formatPickupDate(pickup.pickupDate, languageCode),
+                pickup.pickupPlaceFor(languageCode),
+              ),
         l10n.homeApplicationSeeDetails,
       ),
       LoanApplicationStatus.rejected => (

@@ -1120,6 +1120,11 @@ class AppLocalizationsKm extends AppLocalizations {
       'ការបង់រំលោះប្រចាំថ្ងៃរបស់អ្នកត្រូវបានអនុម័ត។ មើលពេលវេលា និងទីកន្លែងទទួល។';
 
   @override
+  String homeApplicationApprovedPickup(String date, String place) {
+    return 'មកទទួលនៅថ្ងៃ $date នៅ $place។ ការបង់ចាប់ផ្តើមនៅថ្ងៃបន្ទាប់។';
+  }
+
+  @override
   String homeApplicationRejectedTitle(String vehicle) {
     return 'មិនបានអនុម័ត · $vehicle';
   }

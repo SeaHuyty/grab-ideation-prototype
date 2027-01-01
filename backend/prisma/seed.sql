@@ -288,3 +288,35 @@ FROM (VALUES
     ('e5c3a7b9-4d6f-4e8a-9b3c-100000000003', (now() AT TIME ZONE 'Asia/Phnom_Penh')::date, 'REACHED', 'Tuk-tuk is in the garage.', 'PAUSE', (now() AT TIME ZONE 'Asia/Phnom_Penh')::date + 5, 'REPAIR')
 ) AS c ("loan_id", "called_on", "result", "note", "plan_type", "plan_ends_on", "pause_reason")
 WHERE NOT EXISTS (SELECT 1 FROM "loan_calls" x WHERE x."loan_id" = c."loan_id"::uuid);
+
+
+-- One showroom per partner company, where drivers collect vehicles. Staff
+-- can add and edit more in the admin portal; this never changes theirs.
+INSERT INTO "showrooms" ("id", "company_id", "name", "address", "updated_at")
+SELECT s."id"::uuid, c."id", s."name", s."address", s."updated_at"
+FROM (VALUES
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001001', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1001', 'WEGO shop, Toul Kork', 'St. 289, Toul Kork, Phnom Penh', CURRENT_TIMESTAMP),
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001002', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1002', 'Chetak showroom, Chamkar Mon', 'Norodom Blvd, Chamkar Mon, Phnom Penh', CURRENT_TIMESTAMP),
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001003', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1003', 'BYD showroom, Sen Sok', 'Russian Federation Blvd, Sen Sok, Phnom Penh', CURRENT_TIMESTAMP),
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001004', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1004', 'Changan showroom, Chroy Changvar', 'National Road 6A, Chroy Changvar, Phnom Penh', CURRENT_TIMESTAMP),
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001005', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1005', 'GAC Aion showroom, Daun Penh', 'Preah Sisowath Quay, Daun Penh, Phnom Penh', CURRENT_TIMESTAMP),
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001006', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1006', 'TVS shop, Meanchey', 'Monivong Blvd, Meanchey, Phnom Penh', CURRENT_TIMESTAMP),
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001007', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1007', 'Mahindra shop, Russey Keo', 'St. 598, Russey Keo, Phnom Penh', CURRENT_TIMESTAMP),
+    ('a9d1c3e5-7b2f-4a68-9c0e-000000001008', '5a0c7e10-3b1d-4c52-8f01-6d2e9b7a1008', 'VinFast showroom, Chamkar Mon', 'Mao Tse Toung Blvd, Chamkar Mon, Phnom Penh', CURRENT_TIMESTAMP)
+) AS s ("id", "company_id", "name", "address", "updated_at")
+JOIN "partner_companies" c ON c."id" = s."company_id"::uuid
+ON CONFLICT DO NOTHING;
+
+-- The demo loans' vehicles were collected the day before their loans
+-- started, at their partner's first showroom.
+UPDATE "loan_applications" a
+SET "pickup_on" = l."starts_on" - 1,
+    "picked_up_on" = l."starts_on" - 1,
+    "pickup_showroom_id" = (
+        SELECT s."id" FROM "showrooms" s
+        JOIN "vehicles" v ON v."company_id" = s."company_id"
+        WHERE v."id" = l."vehicle_id"
+        ORDER BY s."created_at", s."name" LIMIT 1
+    )
+FROM "loans" l
+WHERE l."application_id" = a."id" AND a."pickup_showroom_id" IS NULL;

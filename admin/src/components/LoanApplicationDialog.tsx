@@ -1,8 +1,10 @@
 import { type SubmitEvent, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { errorMessage } from '../lib/api.ts'
-import { dateFormat } from '../lib/dates.ts'
+import { Link } from 'react-router'
+import { addDays, dateFormat, dayInPhnomPenh, todayInPhnomPenh } from '../lib/dates.ts'
 import {
   approveLoanApplication,
+  changePickup,
   concerns,
   type DocumentType,
   documentNames,
@@ -13,12 +15,16 @@ import {
   type LoanApplication,
   type LoanApplicationDetails,
   isDocumentReason,
+  markPickedUp,
+  type PickupInput,
   reasonNames,
   rejectionCodes,
   type RejectionCode,
   type Rejection,
   rejectLoanApplication,
+  stageOf,
   statusNames,
+  suggestedPickupDay,
   suggestedRejection,
 } from '../lib/loan-applications.ts'
 import { usdFormat } from '../lib/money.ts'
@@ -278,6 +284,201 @@ function RejectForm({ details, busy, onReject, onCancel }: RejectFormProps) {
   )
 }
 
+type PickupFormProps = {
+  details: LoanApplicationDetails
+  title: string
+  submitLabel: string
+  busy: boolean
+  onSubmit: (pickup: PickupInput) => void
+  onCancel: () => void
+}
+
+/** The day and showroom where the driver collects the vehicle. */
+function PickupForm({ details, title, submitLabel, busy, onSubmit, onCancel }: PickupFormProps) {
+  const today = todayInPhnomPenh()
+  const [pickupOn, setPickupOn] = useState(() => {
+    const arranged = details.pickup?.on
+    return arranged && arranged >= today ? arranged : suggestedPickupDay(today)
+  })
+  const [showroomId, setShowroomId] = useState(
+    details.pickup?.showroom.id ?? details.showrooms[0]?.id ?? '',
+  )
+  const dayId = useId()
+  const showroomFieldId = useId()
+  const showroom = details.showrooms.find(({ id }) => id === showroomId)
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    onSubmit({ pickupOn, showroomId })
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-brand/40 p-4">
+      <div>
+        <h3 className="font-semibold text-gray-900">{title}</h3>
+        <p className="text-sm text-gray-600">
+          Where and when the driver collects the {details.vehicle.name}. The loan starts the day
+          after pickup.
+        </p>
+      </div>
+      {details.showrooms.length === 0 ? (
+        <p className="rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-900">
+          This partner has no showrooms yet. Add one on{' '}
+          <Link to="/partner-companies" className="font-semibold underline">
+            Partner companies
+          </Link>{' '}
+          first.
+        </p>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor={dayId} className="text-sm font-medium text-gray-900">
+              Pickup day
+            </label>
+            <input
+              id={dayId}
+              type="date"
+              value={pickupOn}
+              min={today}
+              onChange={(event) => setPickupOn(event.target.value)}
+              required
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor={showroomFieldId} className="text-sm font-medium text-gray-900">
+              Showroom
+            </label>
+            <select
+              id={showroomFieldId}
+              value={showroomId}
+              onChange={(event) => setShowroomId(event.target.value)}
+              required
+              className={selectClass}
+            >
+              {details.showrooms.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            {showroom && <p className="mt-1 text-xs text-gray-600">{showroom.address}</p>}
+          </div>
+        </div>
+      )}
+      <div className="flex flex-wrap justify-end gap-3">
+        <Button onClick={onCancel} disabled={busy}>
+          Cancel
+        </Button>
+        <Button
+          type="submit"
+          variant="primary"
+          disabled={busy || details.showrooms.length === 0}
+        >
+          {submitLabel}
+        </Button>
+      </div>
+    </form>
+  )
+}
+
+type PickedUpFormProps = {
+  details: LoanApplicationDetails
+  busy: boolean
+  onSubmit: (pickedUpOn: string) => void
+  onCancel: () => void
+}
+
+/** The day the driver collected the vehicle, which starts the loan. */
+function PickedUpForm({ details, busy, onSubmit, onCancel }: PickedUpFormProps) {
+  const today = todayInPhnomPenh()
+  const approvedOn = details.reviewedAt ? dayInPhnomPenh(details.reviewedAt) : today
+  const [pickedUpOn, setPickedUpOn] = useState(today)
+  const dayId = useId()
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    onSubmit(pickedUpOn)
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-brand/40 p-4">
+      <h3 className="font-semibold text-gray-900">Mark picked up</h3>
+      <div className="sm:max-w-xs">
+        <label htmlFor={dayId} className="text-sm font-medium text-gray-900">
+          Day the driver collected it
+        </label>
+        <input
+          id={dayId}
+          type="date"
+          value={pickedUpOn}
+          min={approvedOn}
+          max={today}
+          onChange={(event) => setPickedUpOn(event.target.value)}
+          required
+          className={inputClass}
+        />
+      </div>
+      {pickedUpOn && (
+        <p className="rounded-lg bg-gray-100 p-3 text-sm text-gray-900">
+          The loan starts on {dateFormat.format(new Date(addDays(pickedUpOn, 1)))}, at{' '}
+          {usdFormat.format(details.dailyPayment)} a day. This can't be undone.
+        </p>
+      )}
+      <div className="flex flex-wrap justify-end gap-3">
+        <Button onClick={onCancel} disabled={busy}>
+          Cancel
+        </Button>
+        <Button type="submit" variant="primary" disabled={busy}>
+          Mark picked up
+        </Button>
+      </div>
+    </form>
+  )
+}
+
+/** The arranged pickup, or the day it happened. */
+function PickupSummary({ details }: { details: LoanApplicationDetails }) {
+  const { pickup, pickedUpOn } = details
+  return (
+    <section
+      aria-labelledby="pickup-title"
+      className="flex items-start gap-3 rounded-xl border border-gray-200 p-4"
+    >
+      <span
+        className={`rounded-full p-2 ${pickedUpOn ? 'bg-brand/10 text-brand-dark' : 'bg-sky-100 text-sky-800'}`}
+      >
+        <Icon name={pickedUpOn ? 'check' : 'event'} />
+      </span>
+      <div className="min-w-0">
+        <h3 id="pickup-title" className="text-sm text-gray-600">
+          {pickedUpOn ? 'Picked up' : 'Pickup'}
+        </h3>
+        {pickedUpOn ? (
+          <p className="font-semibold text-gray-900">
+            {dateFormat.format(new Date(pickedUpOn))}
+            {pickup && ` at ${pickup.showroom.name}`}
+          </p>
+        ) : pickup ? (
+          <p className="font-semibold text-gray-900">
+            {dateFormat.format(new Date(pickup.on))} at {pickup.showroom.name}
+          </p>
+        ) : (
+          <p className="font-semibold text-gray-900">Not arranged yet</p>
+        )}
+        {!pickedUpOn && pickup && (
+          <p className="text-sm break-words text-gray-600">{pickup.showroom.address}</p>
+        )}
+        <p className="mt-1 text-sm text-gray-600">
+          {pickedUpOn
+            ? `The loan started on ${dateFormat.format(new Date(addDays(pickedUpOn, 1)))}. See it on Loan repayments.`
+            : 'The driver sees this in the app. The loan starts the day after pickup.'}
+        </p>
+      </div>
+    </section>
+  )
+}
+
 /** Why an application was rejected, as staff chose it. */
 function RejectionSummary({ rejection }: { rejection: Rejection }) {
   const message = driverMessage(rejection.code, rejection.document)
@@ -304,7 +505,8 @@ function LoanApplicationDialog({ application, reload, onDecided, onClose }: Prop
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const [details, setDetails] = useState<LoanApplicationDetails | null>(null)
-  const [rejecting, setRejecting] = useState(false)
+  /** The open form, in place of the footer's buttons. */
+  const [form, setForm] = useState<'reject' | 'approve' | 'pickup' | 'pickedUp' | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -342,8 +544,28 @@ function LoanApplicationDialog({ application, reload, onDecided, onClose }: Prop
       `Application from ${application.driver.name} rejected. The driver sees why in the app.`,
     )
 
+  const approve = (pickup: PickupInput) =>
+    void decide(
+      () => approveLoanApplication(application.id, pickup),
+      `Application from ${application.driver.name} approved. Pickup arranged.`,
+    )
+
+  const arrange = (pickup: PickupInput) =>
+    void decide(
+      () => changePickup(application.id, pickup),
+      `Pickup for ${application.driver.name} changed.`,
+    )
+
+  const pickedUp = (day: string) =>
+    void decide(
+      () => markPickedUp(application.id, day),
+      `${application.driver.name} picked up the ${application.vehicle.name}. The loan starts on ${dateFormat.format(new Date(addDays(day, 1)))}.`,
+    )
+
   const pending = details?.status === 'PENDING'
   const status = details?.status ?? application.status
+  const stage = stageOf(details ?? application)
+  const awaitingPickup = stage === 'WAITING_PICKUP'
 
   return (
     <dialog
@@ -368,7 +590,7 @@ function LoanApplicationDialog({ application, reload, onDecided, onClose }: Prop
             <h2 id={titleId} className="text-xl font-bold break-words text-gray-900">
               {application.driver.name}
             </h2>
-            <StatusBadge status={status} />
+            <StatusBadge stage={stage} />
           </div>
           <p className="mt-1 text-sm text-gray-600">
             {application.vehicle.name} · Daily auto-loan · {application.driver.phone}
@@ -408,6 +630,8 @@ function LoanApplicationDialog({ application, reload, onDecided, onClose }: Prop
               </p>
             )}
 
+            {status === 'APPROVED' && <PickupSummary details={details} />}
+
             <div className="grid items-start gap-5 md:grid-cols-2">
               <div className="space-y-4">
                 <ShareBar details={details} />
@@ -435,12 +659,40 @@ function LoanApplicationDialog({ application, reload, onDecided, onClose }: Prop
           </>
         )}
 
-        {details && pending && rejecting && (
+        {details && pending && form === 'reject' && (
           <RejectForm
             details={details}
             busy={busy}
             onReject={reject}
-            onCancel={() => setRejecting(false)}
+            onCancel={() => setForm(null)}
+          />
+        )}
+        {details && pending && form === 'approve' && (
+          <PickupForm
+            details={details}
+            title="Approve and arrange pickup"
+            submitLabel="Approve"
+            busy={busy}
+            onSubmit={approve}
+            onCancel={() => setForm(null)}
+          />
+        )}
+        {details && awaitingPickup && form === 'pickup' && (
+          <PickupForm
+            details={details}
+            title={details.pickup ? 'Change pickup' : 'Arrange pickup'}
+            submitLabel="Save pickup"
+            busy={busy}
+            onSubmit={arrange}
+            onCancel={() => setForm(null)}
+          />
+        )}
+        {details && awaitingPickup && form === 'pickedUp' && (
+          <PickedUpForm
+            details={details}
+            busy={busy}
+            onSubmit={pickedUp}
+            onCancel={() => setForm(null)}
           />
         )}
 
@@ -451,24 +703,32 @@ function LoanApplicationDialog({ application, reload, onDecided, onClose }: Prop
         )}
       </div>
 
-      {pending && !rejecting && (
+      {details && pending && !form && (
         <footer className="flex flex-wrap justify-end gap-3 border-t border-gray-200 bg-gray-50 px-5 py-4 sm:px-6">
-          <Button variant="danger" onClick={() => setRejecting(true)} disabled={busy}>
+          <Button variant="danger" onClick={() => setForm('reject')} disabled={busy}>
             Reject
           </Button>
-          <Button
-            variant="primary"
-            disabled={busy}
-            onClick={() =>
-              void decide(
-                () => approveLoanApplication(application.id),
-                `Application from ${application.driver.name} approved.`,
-              )
-            }
-          >
+          <Button variant="primary" disabled={busy} onClick={() => setForm('approve')}>
             <span className="inline-flex items-center gap-1.5">
               <Icon name="check" />
               Approve
+            </span>
+          </Button>
+        </footer>
+      )}
+      {details && awaitingPickup && !form && (
+        <footer className="flex flex-wrap justify-end gap-3 border-t border-gray-200 bg-gray-50 px-5 py-4 sm:px-6">
+          <Button onClick={() => setForm('pickup')} disabled={busy}>
+            {details.pickup ? 'Change pickup' : 'Arrange pickup'}
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => setForm('pickedUp')}
+            disabled={busy || !details.pickup}
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Icon name="check" />
+              Mark picked up
             </span>
           </Button>
         </footer>

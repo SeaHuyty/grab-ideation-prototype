@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grab_driver/core/locale/locale_controller.dart';
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
+import 'package:grab_driver/features/loans/data/models/loan_approval.dart';
+import 'package:grab_driver/features/loans/data/models/my_loan.dart';
 import 'package:grab_driver/features/loans/data/models/loan_plan.dart';
 import 'package:grab_driver/features/loans/data/models/vehicle.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
 import 'package:grab_driver/features/loans/data/repository/mock_loan_repository.dart';
+import 'package:grab_driver/features/loans/data/repository/mock_my_loan_repository.dart';
+import 'package:grab_driver/features/loans/data/repository/my_loan_repository.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_answer_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_approved_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_sent_screen.dart';
@@ -42,21 +46,35 @@ class _RejectingRepository extends MockLoanRepository {
   );
 }
 
+/// Has no loan until the driver collects the vehicle, after the first ask.
+class _LoanAfterPickup extends MockMyLoanRepository {
+  _LoanAfterPickup() : super(hasLoan: true);
+
+  int calls = 0;
+
+  @override
+  Future<MyLoan?> fetchMyLoan() async =>
+      calls++ == 0 ? null : super.fetchMyLoan();
+}
+
 LoanApplicationSummary _summary(
   LoanApplicationStatus status, [
   Rejection? rejection,
+  LoanApproval? pickup,
 ]) => LoanApplicationSummary(
   vehicleId: 'wego',
   vehicleName: 'WEGO',
   status: status,
   appliedAt: DateTime(2027, 1, 1, 9),
   rejection: rejection,
+  pickup: pickup,
 );
 
 Future<void> _open(
   WidgetTester tester,
   LatestApplicationSource source, {
   LoanRepository loanRepository = const MockLoanRepository(),
+  MyLoanRepository myLoanRepository = const MockMyLoanRepository(),
 }) async {
   tester.view.physicalSize = const Size(375, 812);
   tester.view.devicePixelRatio = 1;
@@ -67,6 +85,7 @@ Future<void> _open(
       testDriveRepository: const MockTestDriveRepository(),
       loanRepository: loanRepository,
       applicationSource: source,
+      myLoanRepository: myLoanRepository,
       map: const ColoredBox(color: Colors.grey),
     ),
   );
@@ -112,6 +131,48 @@ void main() {
     expect(find.text('Approved · WEGO'), findsOneWidget);
     await _tap(tester, 'See details');
     expect(find.byType(ApplicationApprovedScreen), findsOneWidget);
+  });
+
+  testWidgets('says when and where to collect the vehicle', (tester) async {
+    await _open(
+      tester,
+      _Source([
+        _summary(
+          LoanApplicationStatus.approved,
+          null,
+          LoanApproval(
+            pickupDate: DateTime(2027, 1, 4),
+            pickupPlace: 'WEGO shop, Toul Kork',
+            khmerPickupPlace: 'WEGO shop, Toul Kork',
+          ),
+        ),
+      ]),
+    );
+
+    expect(
+      find.text(
+        'Collect it on Mon 4 Jan at WEGO shop, Toul Kork. Payments start the day after.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('shows My loan once the vehicle is picked up', (tester) async {
+    final myLoans = _LoanAfterPickup();
+    await _open(
+      tester,
+      _Source([_summary(LoanApplicationStatus.approved)]),
+      myLoanRepository: myLoans,
+    );
+    expect(find.text('Approved · WEGO'), findsOneWidget);
+
+    await _tap(tester, 'See details');
+    await tester.tap(find.byTooltip('Back').last);
+    await tester.pumpAndSettle();
+
+    expect(myLoans.calls, 2);
+    expect(find.text('Approved · WEGO'), findsNothing);
+    expect(find.text('See payment days'), findsOneWidget);
   });
 
   testWidgets('shows a rejected application, why, and a way to start again', (

@@ -94,14 +94,30 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadApplication();
   }
 
-  // Loads the application again each time the driver comes back to home,
-  // so a decision made meanwhile shows up.
+  // Loads the application and the loan again each time the driver comes
+  // back to home, so a decision or a pickup made meanwhile shows up.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
-    if (isCurrent && !_wasCurrent) _loadApplication();
+    if (isCurrent && !_wasCurrent) {
+      _loadApplication();
+      _loadLoan();
+    }
     _wasCurrent = isCurrent;
+  }
+
+  /// The loan starts once the driver collects the vehicle, so home swaps the
+  /// application card for My loan.
+  Future<void> _loadLoan() async {
+    final repository = widget.myLoanRepository;
+    if (repository == null) return;
+    try {
+      final loan = await repository.fetchMyLoan();
+      if (mounted) setState(() => _loan = loan);
+    } on Exception {
+      // Home keeps the loan it showed.
+    }
   }
 
   Future<void> _loadApplication() async {

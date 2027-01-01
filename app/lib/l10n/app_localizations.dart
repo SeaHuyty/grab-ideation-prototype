@@ -1862,6 +1862,12 @@ abstract class AppLocalizations {
   /// **'Your daily auto-loan is approved. See when and where to collect it.'**
   String get homeApplicationApprovedBody;
 
+  /// No description provided for @homeApplicationApprovedPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect it on {date} at {place}. Payments start the day after.'**
+  String homeApplicationApprovedPickup(String date, String place);
+
   /// No description provided for @homeApplicationRejectedTitle.
   ///
   /// In en, this message translates to:

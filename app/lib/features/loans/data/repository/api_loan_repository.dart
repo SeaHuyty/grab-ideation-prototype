@@ -11,8 +11,8 @@ import 'loan_repository.dart';
 import 'mock_loan_repository.dart';
 
 /// Sends daily auto-loan applications to the backend and reads their status.
-/// Everything the backend doesn't have yet (offers, partners, rent, pickup)
-/// comes from [fallback].
+/// Everything the backend doesn't have yet (offers, partners, rent) comes
+/// from [fallback].
 class ApiLoanRepository implements LoanRepository, LatestApplicationSource {
   ApiLoanRepository({
     DriverApi? api,
@@ -37,7 +37,7 @@ class ApiLoanRepository implements LoanRepository, LatestApplicationSource {
   Future<LoanPartner> fetchLoanPartner({required String name}) =>
       fallback.fetchLoanPartner(name: name);
 
-  /// Where to collect the vehicle. The backend doesn't have it yet.
+  /// A sample pickup, for plans not applied for through Grab.
   @override
   Future<LoanApproval> fetchLoanApproval({required Vehicle vehicle}) =>
       fallback.fetchLoanApproval(vehicle: vehicle);
@@ -88,7 +88,8 @@ class ApiLoanRepository implements LoanRepository, LatestApplicationSource {
     final data = await _api.get('/loan-applications/latest');
     return switch (data['status'] as String) {
       'approved' => ApplicationApproved(
-        await fallback.fetchLoanApproval(vehicle: vehicle),
+        pickupFromJson(data['pickup'] as Map<String, dynamic>?) ??
+            await fallback.fetchLoanApproval(vehicle: vehicle),
       ),
       'rejected' => ApplicationRejected(
         Rejection.fromJson(data['rejection'] as Map<String, dynamic>),

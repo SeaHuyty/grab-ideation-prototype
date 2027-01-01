@@ -294,6 +294,7 @@
   "homeApplicationWaitingBody": "Grab កំពុងពិនិត្យពាក្យសុំបង់រំលោះប្រចាំថ្ងៃរបស់អ្នក។",
   "homeApplicationApprovedTitle": "បានអនុម័ត · {vehicle}",
   "homeApplicationApprovedBody": "ការបង់រំលោះប្រចាំថ្ងៃរបស់អ្នកត្រូវបានអនុម័ត។ មើលពេលវេលា និងទីកន្លែងទទួល។",
+  "homeApplicationApprovedPickup": "មកទទួលនៅថ្ងៃ {date} នៅ {place}។ ការបង់ចាប់ផ្តើមនៅថ្ងៃបន្ទាប់។",
   "homeApplicationRejectedTitle": "មិនបានអនុម័ត · {vehicle}",
   "homeApplicationRejectedBody": "ពាក្យសុំរបស់អ្នកមិនត្រូវបានអនុម័តទេ។ មើលមូលហេតុ រួចព្យាយាមម្តងទៀត។",
   "homeApplicationView": "មើលពាក្យសុំ",

@@ -66,8 +66,9 @@ export class LoansService {
   constructor(private readonly prisma: PrismaService) {}
 
   /**
-   * Starts the loan of an approved application, the day after approval.
-   * Called inside the approval's transaction.
+   * Starts the loan of an application whose vehicle was collected on
+   * [pickedUpOn]: payments are due from the next day. Called inside the
+   * pickup's transaction.
    */
   async createForApplication(
     db: Db,
@@ -78,7 +79,9 @@ export class LoansService {
       termMonths: number;
       offer: { vehicleId: string };
     },
+    pickedUpOn: string,
   ) {
+    const startsOn = toDate(addDays(pickedUpOn, 1));
     const dailyPayment = dollars(application.dailyPaymentUsd);
     await db.loan.create({
       data: {
@@ -90,9 +93,9 @@ export class LoansService {
           Math.round(
             dailyPayment * application.termMonths * DAYS_PER_MONTH * 100,
           ) / 100,
-        startsOn: toDate(addDays(todayInPhnomPenh(), 1)),
+        startsOn,
         autoPay: true,
-        autoPaySince: toDate(addDays(todayInPhnomPenh(), 1)),
+        autoPaySince: startsOn,
       },
     });
   }

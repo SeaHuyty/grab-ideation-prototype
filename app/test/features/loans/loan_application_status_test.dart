@@ -204,6 +204,53 @@ void main() {
       expect(rejection.document, DriverDocumentKind.drivingLicence);
       expect(rejection.note, 'It expired on 31 Oct 2026.');
     });
+
+    final pickup = {
+      'on': '2027-01-04',
+      'showroom': {
+        'id': 's',
+        'name': 'WEGO shop, Toul Kork',
+        'address': 'St. 289, Phnom Penh',
+      },
+    };
+
+    test('shows the pickup staff arranged on approval', () async {
+      final result = await _api(
+        _backend({
+          'GET /drivers/me/loan-applications/latest': (
+            200,
+            {..._latest('approved'), 'pickup': pickup, 'pickedUpOn': null},
+          ),
+        }).client,
+      ).fetchApplicationResult(vehicle: _wego, plan: _dailyLoan);
+
+      final approval = (result as ApplicationApproved).approval;
+      expect(approval.pickupDate, DateTime(2027, 1, 4));
+      expect(approval.pickupPlaceFor('en'), 'WEGO shop, Toul Kork');
+      expect(approval.pickupPlaceFor('km'), 'WEGO shop, Toul Kork');
+    });
+
+    test('reads the pickup and the day it happened for home', () async {
+      final summary = await _api(
+        _backend({
+          'GET /drivers/me/loan-applications/latest': (
+            200,
+            {
+              ..._latest('approved'),
+              'pickup': pickup,
+              'pickedUpOn': '2027-01-04',
+            },
+          ),
+        }).client,
+      ).fetchLatestApplication();
+
+      expect(summary!.pickup!.pickupDate, DateTime(2027, 1, 4));
+      expect(summary.pickedUpOn, DateTime(2027, 1, 4));
+      expect(
+        LoanApplicationSummary.fromJson(_latest('pending')).pickup,
+        isNull,
+      );
+    });
   });
 
   testWidgets('Check and apply says when the driver already applied', (

@@ -523,6 +523,8 @@
   "homeApplicationApprovedTitle": "Approved · {vehicle}",
   "@homeApplicationApprovedTitle": { "placeholders": { "vehicle": { "type": "String" } } },
   "homeApplicationApprovedBody": "Your daily auto-loan is approved. See when and where to collect it.",
+  "homeApplicationApprovedPickup": "Collect it on {date} at {place}. Payments start the day after.",
+  "@homeApplicationApprovedPickup": { "placeholders": { "date": { "type": "String" }, "place": { "type": "String" } } },
   "homeApplicationRejectedTitle": "Not approved · {vehicle}",
   "@homeApplicationRejectedTitle": { "placeholders": { "vehicle": { "type": "String" } } },
   "homeApplicationRejectedBody": "Your application wasn't approved. See why, then try again.",

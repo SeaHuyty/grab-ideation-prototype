@@ -4,13 +4,14 @@ import Icon, { type IconName } from '../components/Icon.tsx'
 import LoanApplicationDialog from '../components/LoanApplicationDialog.tsx'
 import PageHeader from '../components/PageHeader.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
-import { dateFormat } from '../lib/dates.ts'
+import { dateFormat, shortDateFormat } from '../lib/dates.ts'
 import {
-  type ApplicationStatus,
   initials,
   type LoanApplication,
   listLoanApplications,
-  statusNames,
+  type Stage,
+  stageNames,
+  stageOf,
   timeAgo,
 } from '../lib/loan-applications.ts'
 import { usdFormat } from '../lib/money.ts'
@@ -18,9 +19,9 @@ import { useList } from '../lib/use-list.ts'
 
 const cellClass = 'px-3 py-3.5 first:pl-5 last:pr-5'
 
-type Filter = ApplicationStatus | 'ALL'
+type Filter = Stage | 'ALL'
 
-const filters: Filter[] = ['ALL', 'PENDING', 'APPROVED', 'REJECTED']
+const filters: Filter[] = ['ALL', 'PENDING', 'WAITING_PICKUP', 'PICKED_UP', 'REJECTED']
 
 type CardProps = {
   label: string
@@ -52,14 +53,19 @@ function SummaryCard({ label, count, note, icon, highlight, iconClass }: CardPro
 }
 
 function SummaryCards({ applications }: { applications: LoanApplication[] }) {
-  const of = (status: ApplicationStatus) => applications.filter((a) => a.status === status)
+  const of = (stage: Stage) => applications.filter((a) => stageOf(a) === stage)
   const waiting = of('PENDING')
   // The list is newest first, so the oldest waiting one is last.
   const oldest = waiting.at(-1)
-  const approved = of('APPROVED')
+  const toCollect = of('WAITING_PICKUP')
+  const next = toCollect
+    .map((a) => a.pickup?.on)
+    .filter((day) => day !== undefined)
+    .sort()[0]
+  const pickedUp = of('PICKED_UP')
 
   return (
-    <ul className="mb-6 grid gap-4 sm:grid-cols-3">
+    <ul className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <SummaryCard
         label="Waiting for review"
         count={waiting.length}
@@ -69,10 +75,17 @@ function SummaryCards({ applications }: { applications: LoanApplication[] }) {
         iconClass="bg-amber-100 text-amber-800"
       />
       <SummaryCard
-        label="Approved"
-        count={approved.length}
+        label="Waiting for pickup"
+        count={toCollect.length}
+        note={next ? `Next pickup ${shortDateFormat.format(new Date(next))}` : 'No pickups arranged'}
+        icon="event"
+        iconClass="bg-sky-100 text-sky-800"
+      />
+      <SummaryCard
+        label="Picked up"
+        count={pickedUp.length}
         note={`${usdFormat.format(
-          approved.reduce((sum, a) => sum + a.dailyPayment, 0),
+          pickedUp.reduce((sum, a) => sum + a.dailyPayment, 0),
         )} a day from earnings`}
         icon="check"
         iconClass="bg-brand/10 text-brand-dark"
@@ -154,7 +167,8 @@ function ApplicationTable({
                   </span>
                 </td>
                 <td className={cellClass}>
-                  <StatusBadge status={application.status} />
+                  <StatusBadge stage={stageOf(application)} />
+                  <PickupNote application={application} />
                 </td>
                 <td className={`${cellClass} text-right`}>
                   <Button
@@ -174,6 +188,25 @@ function ApplicationTable({
   )
 }
 
+/** When and where the driver collects, under the status. */
+function PickupNote({ application }: { application: LoanApplication }) {
+  const { pickup, pickedUpOn } = application
+  if (pickedUpOn) {
+    return (
+      <span className="mt-1 block text-gray-600">
+        {shortDateFormat.format(new Date(pickedUpOn))}
+        {pickup && ` · ${pickup.showroom.name}`}
+      </span>
+    )
+  }
+  if (!pickup) return null
+  return (
+    <span className="mt-1 block text-gray-600">
+      {shortDateFormat.format(new Date(pickup.on))} · {pickup.showroom.name}
+    </span>
+  )
+}
+
 function Empty({ filter }: { filter: Filter }) {
   return (
     <div className="flex flex-col items-center border-t border-gray-200 px-5 py-12 text-center">
@@ -183,7 +216,7 @@ function Empty({ filter }: { filter: Filter }) {
       <p className="mt-3 font-semibold text-gray-900">
         {filter === 'ALL'
           ? 'No applications yet'
-          : `No ${statusNames[filter].toLowerCase()} applications`}
+          : `No applications ${stageNames[filter].toLowerCase()}`}
       </p>
       <p className="mt-1 max-w-sm text-sm text-gray-600">
         {filter === 'ALL'
@@ -201,8 +234,8 @@ function LoanApplications() {
   const [message, setMessage] = useState('')
 
   const count = (status: Filter) =>
-    applications?.filter((a) => status === 'ALL' || a.status === status).length ?? 0
-  const shown = applications?.filter((a) => filter === 'ALL' || a.status === filter)
+    applications?.filter((a) => status === 'ALL' || stageOf(a) === status).length ?? 0
+  const shown = applications?.filter((a) => filter === 'ALL' || stageOf(a) === filter)
   const openApplication = applications?.find(({ id }) => id === openId)
 
   function open(application: LoanApplication) {
@@ -214,7 +247,7 @@ function LoanApplications() {
     <>
       <PageHeader
         title="Loan applications"
-        description="Drivers' daily auto-loan applications. Check the driver's Grab documents, then approve or reject."
+        description="Drivers' daily auto-loan applications. Check the driver's Grab documents, approve or reject, then arrange the pickup. The loan starts the day after the driver collects the vehicle."
       />
 
       {error && (
@@ -255,7 +288,7 @@ function LoanApplications() {
                 >
                   {filters.map((value) => (
                     <option key={value} value={value}>
-                      {value === 'ALL' ? 'All' : statusNames[value]} ({count(value)})
+                      {value === 'ALL' ? 'All' : stageNames[value]} ({count(value)})
                     </option>
                   ))}
                 </select>

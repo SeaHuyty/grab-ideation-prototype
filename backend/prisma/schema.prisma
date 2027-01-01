@@ -66,13 +66,14 @@ model Driver {
 
 /// A company that sells EVs through Switch & Save. Grab staff manage these.
 model PartnerCompany {
-  id        String    @id @default(uuid()) @db.Uuid
+  id        String     @id @default(uuid()) @db.Uuid
   name      String
   /// The name in lowercase with single spaces, so that "BYD" and " byd " clash.
-  nameKey   String    @unique @map("name_key")
+  nameKey   String     @unique @map("name_key")
   vehicles  Vehicle[]
-  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  showrooms Showroom[]
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@map("partner_companies")
 }
@@ -220,6 +221,13 @@ model LoanApplication {
   reviewedById      String?               @map("reviewed_by_id") @db.Uuid
   reviewedBy        Admin?                @relation(fields: [reviewedById], references: [id], onDelete: SetNull)
   reviewedAt        DateTime?             @map("reviewed_at") @db.Timestamptz(3)
+  /// When and where staff arranged for the driver to collect the vehicle.
+  /// Set on approval; staff can change it until the pickup.
+  pickupOn          DateTime?             @map("pickup_on") @db.Date
+  pickupShowroomId  String?               @map("pickup_showroom_id") @db.Uuid
+  pickupShowroom    Showroom?             @relation(fields: [pickupShowroomId], references: [id], onDelete: Restrict)
+  /// The day the driver really collected it. The loan starts the day after.
+  pickedUpOn        DateTime?             @map("picked_up_on") @db.Date
   /// The loan an approval starts.
   loan              Loan?
   createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -356,4 +364,19 @@ model LoanReminder {
 
   @@unique([loanId, sentOn])
   @@map("loan_reminders")
+}
+
+/// Where a partner company's vehicles are collected. Grab staff manage these.
+model Showroom {
+  id           String            @id @default(uuid()) @db.Uuid
+  companyId    String            @map("company_id") @db.Uuid
+  company      PartnerCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name         String
+  address      String
+  applications LoanApplication[]
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([companyId])
+  @@map("showrooms")
 }

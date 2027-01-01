@@ -18,6 +18,7 @@ import {
 } from '../../generated/prisma/client.js';
 import type { AdminProfile } from '../admins/admins.service.js';
 import { LoansService } from '../loans/loans.service.js';
+import type { ArrangePickupDto } from './dto/arrange-pickup.dto.js';
 
 /** The reasons about one of the driver's documents. */
 const DOCUMENT_REASONS: RejectionReason[] = [
@@ -42,8 +43,21 @@ const dollars = (value: { toString(): string } | number) =>
   Math.round(Number(value.toString()) * 100) / 100;
 
 const vehicleFields = {
-  offer: { select: { vehicle: { select: { code: true, name: true } } } },
+  offer: {
+    select: {
+      vehicle: { select: { code: true, name: true, companyId: true } },
+    },
+  },
+  pickupShowroom: { select: { id: true, name: true, address: true } },
 } satisfies Prisma.LoanApplicationInclude;
+
+/** A `@db.Date` as YYYY-MM-DD. */
+const dateOf = (date: Date) => date.toISOString().slice(0, 10);
+
+/** YYYY-MM-DD as a `@db.Date`. */
+const toDate = (date: string) => new Date(`${date}T00:00:00Z`);
+
+const PHNOM_PENH_OFFSET_MS = 7 * 60 * 60 * 1000;
 
 const listFields = {
   ...vehicleFields,
@@ -64,6 +78,26 @@ const detailFields = {
     },
   },
   reviewedBy: { select: { name: true } },
+  offer: {
+    select: {
+      vehicle: {
+        select: {
+          code: true,
+          name: true,
+          companyId: true,
+          // Where staff can arrange the pickup.
+          company: {
+            select: {
+              showrooms: {
+                select: { id: true, name: true, address: true },
+                orderBy: { name: 'asc' },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
 } satisfies Prisma.LoanApplicationInclude;
 
 type WithVehicle = Prisma.LoanApplicationGetPayload<{
@@ -84,6 +118,10 @@ function basics(row: WithVehicle) {
     deposit: dollars(row.depositUsd),
     dailyPayment: dollars(row.dailyPaymentUsd),
     termMonths: row.termMonths,
+    pickup: row.pickupOn
+      ? { on: dateOf(row.pickupOn), showroom: row.pickupShowroom }
+      : null,
+    pickedUpOn: row.pickedUpOn ? dateOf(row.pickedUpOn) : null,
   };
 }
 
@@ -176,22 +214,99 @@ export class LoanApplicationsService {
     return this.forStaff(row);
   }
 
-  /** Approves a waiting application and starts its loan, together. */
-  async approve(id: string, admin: AdminProfile) {
-    await this.prisma.$transaction(async (tx) => {
-      await this.decide(
-        id,
-        admin,
-        { status: LoanApplicationStatus.APPROVED },
-        tx,
+  /**
+   * Approves a waiting application, with when and where the driver collects
+   * the vehicle. The loan starts once staff mark it picked up.
+   */
+  async approve(id: string, admin: AdminProfile, pickup: ArrangePickupDto) {
+    await this.checkPickup(id, pickup);
+    await this.decide(id, admin, {
+      status: LoanApplicationStatus.APPROVED,
+      pickupOn: toDate(pickup.pickupOn),
+      pickupShowroomId: pickup.showroomId,
+    });
+    return this.find(id);
+  }
+
+  /** Changes the pickup of an approved application, until it happens. */
+  async reschedulePickup(id: string, pickup: ArrangePickupDto) {
+    await this.checkPickup(id, pickup);
+    const { count } = await this.prisma.loanApplication.updateMany({
+      where: { id, status: LoanApplicationStatus.APPROVED, pickedUpOn: null },
+      data: {
+        pickupOn: toDate(pickup.pickupOn),
+        pickupShowroomId: pickup.showroomId,
+      },
+    });
+    if (count === 0) {
+      throw new ConflictException(
+        'Only an approved application not yet picked up can be rescheduled',
       );
+    }
+    return this.find(id);
+  }
+
+  /** Records the day the driver collected the vehicle, and starts the loan. */
+  async markPickedUp(id: string, pickedUpOn: string) {
+    const row = await this.prisma.loanApplication.findUnique({
+      where: { id },
+      select: { status: true, pickedUpOn: true, reviewedAt: true },
+    });
+    if (!row) throw new NotFoundException('Application not found');
+    if (row.status !== LoanApplicationStatus.APPROVED || row.pickedUpOn) {
+      throw new ConflictException(
+        'Only an approved application not yet picked up can be marked',
+      );
+    }
+    const approvedOn = new Date(
+      row.reviewedAt!.getTime() + PHNOM_PENH_OFFSET_MS,
+    )
+      .toISOString()
+      .slice(0, 10);
+    if (pickedUpOn < approvedOn || pickedUpOn > todayInPhnomPenh()) {
+      throw new BadRequestException(
+        'The pickup day must be between the approval and today',
+      );
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.loanApplication.updateMany({
+        where: { id, pickedUpOn: null },
+        data: { pickedUpOn: toDate(pickedUpOn) },
+      });
+      if (count === 0) {
+        throw new ConflictException('This vehicle was already picked up');
+      }
       const application = await tx.loanApplication.findUniqueOrThrow({
         where: { id },
         include: { offer: { select: { vehicleId: true } } },
       });
-      await this.loans.createForApplication(tx, application);
+      await this.loans.createForApplication(tx, application, pickedUpOn);
     });
     return this.find(id);
+  }
+
+  /** The day is today or later, and the showroom sells the vehicle. */
+  private async checkPickup(id: string, pickup: ArrangePickupDto) {
+    if (pickup.pickupOn < todayInPhnomPenh()) {
+      throw new BadRequestException('The pickup day must be today or later');
+    }
+    const application = await this.prisma.loanApplication.findUnique({
+      where: { id },
+      select: {
+        offer: { select: { vehicle: { select: { companyId: true } } } },
+      },
+    });
+    if (!application) throw new NotFoundException('Application not found');
+    const showroom = await this.prisma.showroom.findUnique({
+      where: { id: pickup.showroomId },
+      select: { companyId: true },
+    });
+    if (showroom?.companyId !== application.offer.vehicle.companyId) {
+      throw new BadRequestException(
+        "Choose one of the vehicle's partner showrooms",
+      );
+    }
   }
 
   async reject(id: string, admin: AdminProfile, rejection: Rejection) {
@@ -222,7 +337,12 @@ export class LoanApplicationsService {
     admin: AdminProfile,
     decision: Pick<
       Prisma.LoanApplicationUncheckedUpdateManyInput,
-      'status' | 'rejectionCode' | 'rejectionDocument' | 'rejectionNote'
+      | 'status'
+      | 'rejectionCode'
+      | 'rejectionDocument'
+      | 'rejectionNote'
+      | 'pickupOn'
+      | 'pickupShowroomId'
     >,
     db: Prisma.TransactionClient | PrismaService = this.prisma,
   ) {
@@ -279,6 +399,8 @@ export class LoanApplicationsService {
           }
         : null,
       reviewedBy: row.reviewedBy?.name ?? null,
+      // Where staff can arrange the pickup: the partner's showrooms.
+      showrooms: row.offer.vehicle.company.showrooms,
       driver: {
         id: row.driver.id,
         name: row.driver.name,

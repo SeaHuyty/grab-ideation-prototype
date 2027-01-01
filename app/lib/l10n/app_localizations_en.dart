@@ -1162,6 +1162,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your daily auto-loan is approved. See when and where to collect it.';
 
   @override
+  String homeApplicationApprovedPickup(String date, String place) {
+    return 'Collect it on $date at $place. Payments start the day after.';
+  }
+
+  @override
   String homeApplicationRejectedTitle(String vehicle) {
     return 'Not approved · $vehicle';
   }

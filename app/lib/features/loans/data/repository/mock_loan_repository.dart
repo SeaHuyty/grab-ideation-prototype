@@ -555,6 +555,13 @@ class MockLoanRepository implements LoanRepository {
     );
   }
 
+  /// Sample data approves every application at once.
+  @override
+  Future<LoanApplicationResult> fetchApplicationResult({
+    required Vehicle vehicle,
+    required PaymentPlan plan,
+  }) async => ApplicationApproved(await fetchLoanApproval(vehicle: vehicle));
+
   @override
   Future<LoanPartner> fetchLoanPartner({required String name}) async =>
       _partnersByName[name] ?? (throw UnknownPartnerException(name));

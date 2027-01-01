@@ -1051,4 +1051,99 @@ class AppLocalizationsKm extends AppLocalizations {
   String suggestedAboutDaily(String amount) {
     return 'ប្រហែល $amount ក្នុងមួយថ្ងៃ';
   }
+
+  @override
+  String get checkApplyAlreadyApplied =>
+      'អ្នកបានដាក់ពាក្យសុំបង់រំលោះប្រចាំថ្ងៃរួចហើយ ដូច្នេះមិនអាចដាក់ម្តងទៀតបានទេពេលនេះ។';
+
+  @override
+  String get applicationPendingHeadline => 'Grab កំពុងពិនិត្យនៅឡើយ';
+
+  @override
+  String get applicationPendingBody => 'យើងនឹងផ្ញើសារទៅអ្នក នៅពេលមានចម្លើយ។';
+
+  @override
+  String get applicationPendingCheckAgain => 'ពិនិត្យម្តងទៀត';
+
+  @override
+  String get applicationRejectedHeadline =>
+      'ពាក្យសុំរបស់អ្នកមិនត្រូវបានអនុម័តទេ';
+
+  @override
+  String get applicationRejectedHome => 'ត្រឡប់ទៅទំព័រដើម';
+
+  @override
+  String rejectionDocumentExpired(String document) {
+    return '$documentរបស់អ្នកផុតកំណត់ហើយ។ សូមបន្តសុពលភាពក្នុងកម្មវិធី Grab រួចដាក់ពាក្យម្តងទៀត។';
+  }
+
+  @override
+  String rejectionDocumentNotVerified(String document) {
+    return 'Grab មិនអាចពិនិត្យ$documentរបស់អ្នកបានទេ។ សូមធ្វើបច្ចុប្បន្នភាពក្នុងកម្មវិធី Grab រួចដាក់ពាក្យម្តងទៀត។';
+  }
+
+  @override
+  String get rejectionPaymentTooHigh =>
+      'ការបង់ប្រចាំថ្ងៃខ្ពស់ពេកសម្រាប់ចំណូលរបស់អ្នក។ សាកល្បងយានយន្តថោកជាង ឬការជួល។';
+
+  @override
+  String get rejectionNotEnoughHistory =>
+      'អ្នកត្រូវបើកជាមួយ Grab បន្ថែមទៀតសិន។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។';
+
+  @override
+  String documentName(String document) {
+    String _temp0 = intl.Intl.selectLogic(document, {
+      'nationalId': 'អត្តសញ្ញាណប័ណ្ណ',
+      'drivingLicence': 'ប័ណ្ណបើកបរ',
+      'vehicleRegistration': 'ប័ណ្ណកម្មសិទ្ធិយានយន្ត',
+      'other': 'ឯកសារ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String homeApplicationWaitingTitle(String vehicle) {
+    return 'បានផ្ញើពាក្យ · $vehicle';
+  }
+
+  @override
+  String get homeApplicationWaitingBody =>
+      'Grab កំពុងពិនិត្យពាក្យសុំបង់រំលោះប្រចាំថ្ងៃរបស់អ្នក។';
+
+  @override
+  String homeApplicationApprovedTitle(String vehicle) {
+    return 'បានអនុម័ត · $vehicle';
+  }
+
+  @override
+  String get homeApplicationApprovedBody =>
+      'ការបង់រំលោះប្រចាំថ្ងៃរបស់អ្នកត្រូវបានអនុម័ត។ មើលពេលវេលា និងទីកន្លែងទទួល។';
+
+  @override
+  String homeApplicationRejectedTitle(String vehicle) {
+    return 'មិនបានអនុម័ត · $vehicle';
+  }
+
+  @override
+  String get homeApplicationRejectedBody =>
+      'ពាក្យសុំរបស់អ្នកមិនត្រូវបានអនុម័តទេ។ មើលមូលហេតុ រួចព្យាយាមម្តងទៀត។';
+
+  @override
+  String get homeApplicationView => 'មើលពាក្យសុំ';
+
+  @override
+  String get homeApplicationSeeDetails => 'មើលព័ត៌មាន';
+
+  @override
+  String get homeApplicationSeeWhy => 'មើលមូលហេតុ';
+
+  @override
+  String get homeApplicationChooseAgain => 'ជ្រើសរើសយានយន្តម្តងទៀត';
+
+  @override
+  String get homeApplicationOpenError =>
+      'មិនអាចបើកពាក្យសុំរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get applicationBackToHome => 'ត្រឡប់ទៅទំព័រដើម';
 }

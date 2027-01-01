@@ -27,6 +27,7 @@ class HomeLoader extends StatelessWidget {
     required this.testDriveRepository,
     required this.myLoanRepository,
     this.paymentOptionsRepository,
+    this.applicationSource,
     this.map = const MapBackground(),
   });
 
@@ -36,8 +37,12 @@ class HomeLoader extends StatelessWidget {
   final VehicleRepository vehicleRepository;
   final TestDriveRepository testDriveRepository;
   final MyLoanRepository myLoanRepository;
+
   /// Suggests a way to pay on vehicle details. Null suggests nothing.
   final PaymentOptionsRepository? paymentOptionsRepository;
+
+  /// Passed on to [HomeScreen.applicationSource].
+  final LatestApplicationSource? applicationSource;
   final Widget map;
 
   Future<_HomeData> _load() async => (
@@ -59,6 +64,7 @@ class HomeLoader extends StatelessWidget {
         testDriveRepository: testDriveRepository,
         loan: data.loan,
         paymentOptionsRepository: paymentOptionsRepository,
+        applicationSource: applicationSource,
         map: map,
       ),
     );

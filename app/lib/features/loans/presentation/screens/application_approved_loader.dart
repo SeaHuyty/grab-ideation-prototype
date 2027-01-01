@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import '../../data/models/loan_approval.dart';
+import '../../data/models/loan_application.dart';
 import '../../data/models/loan_plan.dart';
 import '../../data/models/vehicle.dart';
 import '../../data/repository/loan_repository.dart';
+import 'application_answer_screen.dart';
 import 'application_approved_screen.dart';
 
-/// Loads the approval from [repository] and opens [ApplicationApprovedScreen].
+/// Asks [repository] where the application stands, then opens
+/// [ApplicationApprovedScreen], or says Grab is still checking, or why it was
+/// rejected.
 class ApplicationApprovedLoader extends StatefulWidget {
   const ApplicationApprovedLoader({
     super.key,
@@ -26,21 +29,21 @@ class ApplicationApprovedLoader extends StatefulWidget {
 }
 
 class _ApplicationApprovedLoaderState extends State<ApplicationApprovedLoader> {
-  late Future<LoanApproval> _approval = _fetch();
+  late Future<LoanApplicationResult> _result = _fetch();
 
-  Future<LoanApproval> _fetch() =>
-      widget.repository.fetchLoanApproval(vehicle: widget.vehicle);
+  Future<LoanApplicationResult> _fetch() => widget.repository
+      .fetchApplicationResult(vehicle: widget.vehicle, plan: widget.plan);
 
   void _retry() {
     setState(() {
-      _approval = _fetch();
+      _result = _fetch();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<LoanApproval>(
-      future: _approval,
+    return FutureBuilder<LoanApplicationResult>(
+      future: _result,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
           return Scaffold(
@@ -50,8 +53,8 @@ class _ApplicationApprovedLoaderState extends State<ApplicationApprovedLoader> {
           );
         }
 
-        final approval = snapshot.data;
-        if (approval == null) {
+        final result = snapshot.data;
+        if (result == null) {
           final l10n = AppLocalizations.of(context);
           return Scaffold(
             backgroundColor: Colors.white,
@@ -74,12 +77,17 @@ class _ApplicationApprovedLoaderState extends State<ApplicationApprovedLoader> {
           );
         }
 
-        return ApplicationApprovedScreen(
-          repository: widget.repository,
-          approval: approval,
-          vehicle: widget.vehicle,
-          plan: widget.plan,
-        );
+        return switch (result) {
+          ApplicationApproved(:final approval) => ApplicationApprovedScreen(
+            repository: widget.repository,
+            approval: approval,
+            vehicle: widget.vehicle,
+            plan: widget.plan,
+          ),
+          ApplicationPending() => const ApplicationAnswerScreen.pending(),
+          ApplicationRejected(:final rejection) =>
+            ApplicationAnswerScreen.rejected(rejection: rejection),
+        };
       },
     );
   }

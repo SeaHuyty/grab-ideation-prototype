@@ -54,6 +54,12 @@ void _setPhoneSize(WidgetTester tester, Size size) {
 }
 
 class _FailsOnceRepository implements LoanRepository {
+  @override
+  Future<LoanApplicationResult> fetchApplicationResult({
+    required Vehicle vehicle,
+    required PaymentPlan plan,
+  }) async => ApplicationApproved(await fetchLoanApproval(vehicle: vehicle));
+
   int calls = 0;
 
   @override

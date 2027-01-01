@@ -85,6 +85,12 @@ void _setPhoneSize(WidgetTester tester, Size size) {
 
 /// Answers each application when the test completes [sends].
 class _ManualRepository implements LoanRepository {
+  @override
+  Future<LoanApplicationResult> fetchApplicationResult({
+    required Vehicle vehicle,
+    required PaymentPlan plan,
+  }) async => ApplicationApproved(await fetchLoanApproval(vehicle: vehicle));
+
   final sends = <Completer<LoanApplication>>[];
 
   @override

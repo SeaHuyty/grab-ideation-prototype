@@ -5,15 +5,19 @@ import { SelectField, TextField } from '../components/Fields.tsx'
 import FormDialog from '../components/FormDialog.tsx'
 import PageHeader from '../components/PageHeader.tsx'
 import VehiclePreview from '../components/previews/VehiclePreview.tsx'
+import { errorMessage } from '../lib/api.ts'
 import { dateFormat, todayInPhnomPenh } from '../lib/dates.ts'
 import { readNumber, readText } from '../lib/form.ts'
 import {
   addVehicle,
   editVehicle,
   listPartnerCompanies,
+  removeShowroom,
   saveCompany,
+  saveShowroom,
   usdFormat,
   type PartnerCompany,
+  type Showroom,
   type Vehicle,
   type VehicleInput,
   type VehicleType,
@@ -274,12 +278,117 @@ function VehicleTable({ vehicles, onEdit }: {
   )
 }
 
+function ShowroomForm({ companyId, showroom, onSaved, onClose }: {
+  companyId: string
+  showroom?: Showroom
+  onSaved: (companyId: string) => Promise<void>
+  onClose: () => void
+}) {
+  async function save(form: FormData) {
+    await saveShowroom(
+      companyId,
+      { name: readText(form, 'name'), address: readText(form, 'address') },
+      showroom?.id,
+    )
+    await onSaved(companyId)
+  }
+
+  return (
+    <FormDialog title={showroom ? 'Edit showroom' : 'Add showroom'} onSave={save} onClose={onClose}>
+      <TextField
+        label="Name"
+        name="name"
+        defaultValue={showroom?.name}
+        placeholder="WEGO shop, Toul Kork"
+        maxLength={100}
+        required
+      />
+      <TextField
+        label="Address"
+        name="address"
+        defaultValue={showroom?.address}
+        placeholder="St. 289, Toul Kork, Phnom Penh"
+        maxLength={200}
+        required
+      />
+    </FormDialog>
+  )
+}
+
+/** Where drivers collect the company's vehicles after a loan is approved. */
+function Showrooms({ company, onAdd, onEdit, onRemoved }: {
+  company: PartnerCompany
+  onAdd: () => void
+  onEdit: (showroom: Showroom) => void
+  onRemoved: () => Promise<void>
+}) {
+  const [error, setError] = useState('')
+
+  async function remove(showroom: Showroom) {
+    if (!window.confirm(`Remove ${showroom.name}?`)) return
+    setError('')
+    try {
+      await removeShowroom(showroom.id)
+      await onRemoved()
+    } catch (error) {
+      setError(errorMessage(error))
+    }
+  }
+
+  return (
+    <div className="border-t border-gray-200 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="font-semibold text-gray-900">Showrooms</h3>
+          <p className="text-sm text-gray-600">Where drivers collect their vehicle.</p>
+        </div>
+        <Button onClick={onAdd}>Add showroom</Button>
+      </div>
+      {error && (
+        <p role="alert" className="mt-3 text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
+      {company.showrooms.length > 0 ? (
+        <ul className="mt-3 divide-y divide-gray-200 rounded-lg border border-gray-200">
+          {company.showrooms.map((showroom) => (
+            <li key={showroom.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+              <div className="min-w-0">
+                <p className="font-medium break-words text-gray-900">{showroom.name}</p>
+                <p className="text-sm break-words text-gray-600">{showroom.address}</p>
+              </div>
+              <div className="flex gap-2">
+                <Button onClick={() => onEdit(showroom)} aria-label={`Edit ${showroom.name}`}>
+                  Edit
+                </Button>
+                <Button
+                  variant="quietDanger"
+                  onClick={() => void remove(showroom)}
+                  aria-label={`Remove ${showroom.name}`}
+                >
+                  Remove
+                </Button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 text-sm text-gray-600">
+          No showrooms yet. Add one so staff can arrange pickups.
+        </p>
+      )}
+    </div>
+  )
+}
+
 function PartnerCompanies() {
   const { items: companies, error, reload } = useList(listPartnerCompanies)
   const [chosenId, setChosenId] = useState('')
   const [search, setSearch] = useState('')
   /** The open form. A vehicle means the form to edit it. */
   const [editing, setEditing] = useState<'company' | 'name' | 'vehicle' | Vehicle | null>(null)
+  /** The open showroom form: 'new', or the showroom to edit. */
+  const [editingShowroom, setEditingShowroom] = useState<'new' | Showroom | null>(null)
 
   const chosen = companies?.find(({ id }) => id === chosenId) ?? companies?.[0]
   const searchText = search.trim().toLowerCase()
@@ -400,6 +509,12 @@ function PartnerCompanies() {
                 {addVehicleButton}
               </div>
             )}
+            <Showrooms
+              company={chosen}
+              onAdd={() => setEditingShowroom('new')}
+              onEdit={setEditingShowroom}
+              onRemoved={reload}
+            />
           </section>
         </div>
       )}
@@ -418,6 +533,14 @@ function PartnerCompanies() {
           onSaved={showSaved}
           reload={reload}
           onClose={closeForm}
+        />
+      )}
+      {chosen && editingShowroom && (
+        <ShowroomForm
+          companyId={chosen.id}
+          showroom={editingShowroom === 'new' ? undefined : editingShowroom}
+          onSaved={showSaved}
+          onClose={() => setEditingShowroom(null)}
         />
       )}
     </>

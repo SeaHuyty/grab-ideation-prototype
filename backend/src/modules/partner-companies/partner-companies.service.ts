@@ -11,6 +11,7 @@ import {
 import { PrismaService } from '../../core/database/prisma.service.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import type { SavePartnerCompanyDto } from './dto/save-partner-company.dto.js';
+import { showroomFields } from './showrooms.service.js';
 import { toVehicle, vehicleFields } from './vehicles.service.js';
 
 const companyFields = {
@@ -19,6 +20,7 @@ const companyFields = {
   createdAt: true,
   updatedAt: true,
   vehicles: { select: vehicleFields, orderBy: { nameKey: 'asc' } },
+  showrooms: { select: showroomFields, orderBy: { name: 'asc' } },
 } satisfies Prisma.PartnerCompanySelect;
 
 type CompanyRow = Prisma.PartnerCompanyGetPayload<{

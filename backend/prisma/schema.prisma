@@ -20,6 +20,7 @@ model Admin {
   passwordHash             String            @map("password_hash")
   role                     AdminRole         @default(ADMIN)
   reviewedLoanApplications LoanApplication[]
+  loanCalls                LoanCall[]
   createdAt                DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt                DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -56,6 +57,7 @@ model Driver {
   earningsPerDay   Decimal           @map("earnings_per_day") @db.Decimal(8, 2)
   loanApplications LoanApplication[]
   documents        DriverDocument[]
+  loans            Loan[]
   createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -64,13 +66,14 @@ model Driver {
 
 /// A company that sells EVs through Switch & Save. Grab staff manage these.
 model PartnerCompany {
-  id        String    @id @default(uuid()) @db.Uuid
+  id        String     @id @default(uuid()) @db.Uuid
   name      String
   /// The name in lowercase with single spaces, so that "BYD" and " byd " clash.
-  nameKey   String    @unique @map("name_key")
+  nameKey   String     @unique @map("name_key")
   vehicles  Vehicle[]
-  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  showrooms Showroom[]
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@map("partner_companies")
 }
@@ -94,6 +97,7 @@ model Vehicle {
   /// The last day of the discount, in Phnom Penh.
   discountEndsOn    DateTime?      @map("discount_ends_on") @db.Date
   offers            VehicleOffer[]
+  loans             Loan[]
   createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -217,6 +221,15 @@ model LoanApplication {
   reviewedById      String?               @map("reviewed_by_id") @db.Uuid
   reviewedBy        Admin?                @relation(fields: [reviewedById], references: [id], onDelete: SetNull)
   reviewedAt        DateTime?             @map("reviewed_at") @db.Timestamptz(3)
+  /// When and where staff arranged for the driver to collect the vehicle.
+  /// Set on approval; staff can change it until the pickup.
+  pickupOn          DateTime?             @map("pickup_on") @db.Date
+  pickupShowroomId  String?               @map("pickup_showroom_id") @db.Uuid
+  pickupShowroom    Showroom?             @relation(fields: [pickupShowroomId], references: [id], onDelete: Restrict)
+  /// The day the driver really collected it. The loan starts the day after.
+  pickedUpOn        DateTime?             @map("picked_up_on") @db.Date
+  /// The loan an approval starts.
+  loan              Loan?
   createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt         DateTime              @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -257,4 +270,113 @@ model DriverDocument {
 
   @@unique([driverId, type])
   @@map("driver_documents")
+}
+
+enum LoanPlanType {
+  /// The driver pays twice the daily payment until the missed days are paid.
+  CATCH_UP
+  /// No payments are due for a few days.
+  PAUSE
+}
+
+enum PauseReason {
+  ILLNESS
+  REPAIR
+}
+
+enum CallResult {
+  REACHED
+  NO_ANSWER
+}
+
+/// A daily auto-loan being repaid. Starts the day after its application is
+/// approved. The driver taps Pay in the app; no real money moves.
+model Loan {
+  id              String          @id @default(uuid()) @db.Uuid
+  applicationId   String          @unique @map("application_id") @db.Uuid
+  application     LoanApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  driverId        String          @map("driver_id") @db.Uuid
+  driver          Driver          @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  vehicleId       String          @map("vehicle_id") @db.Uuid
+  vehicle         Vehicle         @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  dailyPaymentUsd Decimal         @map("daily_payment_usd") @db.Decimal(10, 2)
+  /// The daily payment for every day of the term (30 days a month).
+  totalUsd        Decimal         @map("total_usd") @db.Decimal(10, 2)
+  /// The first day a payment is due, in Phnom Penh.
+  startsOn        DateTime        @map("starts_on") @db.Date
+  /// Takes each day's payment from the driver's earnings by itself. The
+  /// driver can turn it off and tap Pay instead.
+  autoPay         Boolean         @default(true) @map("auto_pay")
+  /// The day auto-pay was last turned on. Days before it aren't auto-paid.
+  autoPaySince    DateTime?       @map("auto_pay_since") @db.Date
+  payments        LoanPayment[]
+  calls           LoanCall[]
+  reminders       LoanReminder[]
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([driverId])
+  @@map("loans")
+}
+
+/// One day's payment. A past day without one was missed.
+model LoanPayment {
+  id        String   @id @default(uuid()) @db.Uuid
+  loanId    String   @map("loan_id") @db.Uuid
+  loan      Loan     @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  /// The day this payment is for, in Phnom Penh.
+  dueOn     DateTime @map("due_on") @db.Date
+  amountUsd Decimal  @map("amount_usd") @db.Decimal(10, 2)
+  paidAt    DateTime @default(now()) @map("paid_at") @db.Timestamptz(3)
+
+  @@unique([loanId, dueOn])
+  @@index([loanId, paidAt])
+  @@map("loan_payments")
+}
+
+/// A call from Grab staff about missed payments, with the plan agreed, if any.
+model LoanCall {
+  id          String        @id @default(uuid()) @db.Uuid
+  loanId      String        @map("loan_id") @db.Uuid
+  loan        Loan          @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  calledOn    DateTime      @map("called_on") @db.Date
+  result      CallResult
+  note        String
+  /// Only when the driver was reached. A pause starts on the day of the call.
+  planType    LoanPlanType? @map("plan_type")
+  planEndsOn  DateTime?     @map("plan_ends_on") @db.Date
+  pauseReason PauseReason?  @map("pause_reason")
+  adminId     String?       @map("admin_id") @db.Uuid
+  admin       Admin?        @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([loanId, createdAt])
+  @@map("loan_calls")
+}
+
+/// A reminder sent to the driver in the app.
+model LoanReminder {
+  id        String   @id @default(uuid()) @db.Uuid
+  loanId    String   @map("loan_id") @db.Uuid
+  loan      Loan     @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  sentOn    DateTime @map("sent_on") @db.Date
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([loanId, sentOn])
+  @@map("loan_reminders")
+}
+
+/// Where a partner company's vehicles are collected. Grab staff manage these.
+model Showroom {
+  id           String            @id @default(uuid()) @db.Uuid
+  companyId    String            @map("company_id") @db.Uuid
+  company      PartnerCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name         String
+  address      String
+  applications LoanApplication[]
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([companyId])
+  @@map("showrooms")
 }

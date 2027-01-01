@@ -653,7 +653,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationApprovedFromEarnings.
   ///
   /// In en, this message translates to:
-  /// **'Taken from Grab earnings automatically'**
+  /// **'Auto-pay from Grab earnings, or pay in the app'**
   String get applicationApprovedFromEarnings;
 
   /// No description provided for @applicationApprovedPickup.
@@ -929,7 +929,7 @@ abstract class AppLocalizations {
   /// No description provided for @myLoanHowDaily.
   ///
   /// In en, this message translates to:
-  /// **'{amount} is taken from your Grab earnings each day.'**
+  /// **'With auto-pay, {amount} is taken from your Grab earnings each day. Or turn it off and pay in the app.'**
   String myLoanHowDaily(String amount);
 
   /// No description provided for @myLoanHowGrey.
@@ -941,7 +941,7 @@ abstract class AppLocalizations {
   /// No description provided for @myLoanHowMissed.
   ///
   /// In en, this message translates to:
-  /// **'If you earn less than {amount}, the day shows as missed and carries over.'**
+  /// **'If you pay yourself and haven\'t paid {amount} by midnight, the day shows as missed and carries over.'**
   String myLoanHowMissed(String amount);
 
   /// No description provided for @myLoanDone.
@@ -1862,6 +1862,12 @@ abstract class AppLocalizations {
   /// **'Your daily auto-loan is approved. See when and where to collect it.'**
   String get homeApplicationApprovedBody;
 
+  /// No description provided for @homeApplicationApprovedPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect it on {date} at {place}. Payments start the day after.'**
+  String homeApplicationApprovedPickup(String date, String place);
+
   /// No description provided for @homeApplicationRejectedTitle.
   ///
   /// In en, this message translates to:
@@ -1909,6 +1915,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to home'**
   String get applicationBackToHome;
+
+  /// No description provided for @myLoanPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String myLoanPayNow(String amount);
+
+  /// No description provided for @myLoanPaidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} from your Grab earnings.'**
+  String myLoanPaidMessage(String amount);
+
+  /// No description provided for @myLoanPayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t pay. Try again.'**
+  String get myLoanPayError;
+
+  /// No description provided for @myLoanNothingToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay right now.'**
+  String get myLoanNothingToPay;
+
+  /// No description provided for @myLoanPayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your Grab earnings. Today, and one missed day if you have one.'**
+  String get myLoanPayNote;
+
+  /// No description provided for @myLoanAutoPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-pay from my Grab earnings'**
+  String get myLoanAutoPay;
+
+  /// No description provided for @myLoanAutoPayOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is taken each day. Pay missed days yourself.'**
+  String myLoanAutoPayOn(String amount);
+
+  /// No description provided for @myLoanAutoPayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Pay each day. A day you forget is missed.'**
+  String get myLoanAutoPayOff;
+
+  /// No description provided for @myLoanAutoPayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change auto-pay. Try again.'**
+  String get myLoanAutoPayError;
+
+  /// No description provided for @myLoanPlanPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments paused until {date} ({reason, select, illness{illness} repair{repair} other{agreed with Grab}}). Nothing is due until then.'**
+  String myLoanPlanPause(String date, String reason);
+
+  /// No description provided for @myLoanPlanCatchUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch-up agreed with Grab: {amount} a day until {date}.'**
+  String myLoanPlanCatchUp(String amount, String date);
+
+  /// No description provided for @myLoanReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab reminded you about missed days on {date}.'**
+  String myLoanReminder(String date);
 }
 
 class _AppLocalizationsDelegate

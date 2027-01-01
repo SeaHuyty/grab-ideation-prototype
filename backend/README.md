@@ -660,11 +660,14 @@ For signed-in Grab staff, both `ADMIN` and `SUPER_ADMIN`. Send the token from `P
 
 | Method | Path | Does |
 | --- | --- | --- |
-| GET | `/partner-companies` | Lists all companies with their vehicles, by name |
+| GET | `/partner-companies` | Lists all companies with their vehicles and showrooms, by name |
 | POST | `/partner-companies` | Adds a company: `{ "name": "BYD" }` |
 | PATCH | `/partner-companies/:id` | Renames a company |
 | POST | `/partner-companies/:id/vehicles` | Adds a vehicle. `name`, `type`, `priceUsd` and `rangeKm` are required |
 | PATCH | `/vehicles/:id` | Changes only the fields sent. Null clears an optional field |
+| POST | `/partner-companies/:id/showrooms` | Adds a showroom where drivers collect vehicles: `{ "name": "WEGO shop, Toul Kork", "address": "…" }` |
+| PATCH | `/showrooms/:id` | Changes a showroom's name and address |
+| DELETE | `/showrooms/:id` | Removes a showroom. 409 while an application collects from it |
 
 - `code` is the ID the driver app uses. It is made from the first name and never changes.
 - `discountUsd` and `discountEndsOn` (`YYYY-MM-DD`, the last day in Phnom Penh) go together. Send null for both to remove the discount. A discount that has ended stays saved, so check the date before showing it.
@@ -673,15 +676,17 @@ Errors: a value that breaks a rule or an ID that isn't a UUID is 400, an unknown
 
 # Loan applications (daily auto-loan)
 
-A driver applies for a vehicle's daily auto-loan from the app. Grab staff review it in the admin portal (**Loan applications**), with the driver's documents from Grab, then approve or reject it with a reason the driver sees.
+A driver applies for a vehicle's daily auto-loan from the app. Grab staff review it in the admin portal (**Loan applications**), with the driver's documents from Grab, then approve or reject it with a reason the driver sees. Approving arranges where and when the driver collects the vehicle, at one of the partner's showrooms; staff mark the day it's picked up, and the loan starts the next day.
 
 | Who | Method | Path | What |
 | --- | --- | --- | --- |
 | Driver (`X-Driver-Id`) | POST | `/drivers/me/loan-applications` | Body `{ "vehicleId": "wego" }`. Applies with today's terms. 404 if the vehicle has no daily auto-loan, 409 if an application is waiting or one was approved (one daily auto-loan per driver; after a rejection they can apply again) |
-| Driver (`X-Driver-Id`) | GET | `/drivers/me/loan-applications/latest` | The newest application: `status` (`pending`, `approved`, `rejected`), `rejection` (`reason`, `document`, `note`), vehicle and terms. 404 before applying |
+| Driver (`X-Driver-Id`) | GET | `/drivers/me/loan-applications/latest` | The newest application: `status` (`pending`, `approved`, `rejected`), `rejection` (`reason`, `document`, `note`), `pickup` (`on`, `showroom`), `pickedUpOn`, vehicle and terms. 404 before applying |
 | Staff (signed in) | GET | `/loan-applications?status=PENDING` | Applications, newest first. `status` is optional |
 | Staff (signed in) | GET | `/loan-applications/:id` | One application, with the driver's earnings, the share of them the loan takes, and their Grab documents (expired or unchecked ones are flagged) |
-| Staff (signed in) | POST | `/loan-applications/:id/approve` | Approves a waiting application. 409 if already decided |
+| Staff (signed in) | POST | `/loan-applications/:id/approve` | Body `{ "pickupOn": "2027-01-04", "showroomId": "…" }`. Approves a waiting application and arranges the pickup: today or later, at one of the vehicle's partner showrooms (400 otherwise). 409 if already decided |
+| Staff (signed in) | PATCH | `/loan-applications/:id/pickup` | Same body. Changes the pickup. 409 once picked up |
+| Staff (signed in) | POST | `/loan-applications/:id/picked-up` | Body `{ "pickedUpOn": "2027-01-04" }`, between the approval and today. Starts the loan the next day. 409 if not approved or already picked up |
 | Staff (signed in) | POST | `/loan-applications/:id/reject` | Body `{ "code": "DOCUMENT_EXPIRED", "document": "DRIVING_LICENCE", "note": "…" }`. Rejects a waiting application. 409 if already decided |
 
 **Rejection reasons.** Staff pick a reason; the app shows a message for it in the driver's language, then the optional note as written:
@@ -695,3 +700,25 @@ A driver applies for a vehicle's daily auto-loan from the app. Grab staff review
 | `OTHER` | `note` | Only the note |
 
 The terms are copied when the driver applies, so later changes to an offer don't change an application. Driver documents stand in for Grab's records (`driver_documents`, read-only). `npm run db:seed` adds documents for the demo drivers (Mao Rithy's licence has expired) and two example applications: Keo Sophea's is waiting, Mao Rithy's was rejected.
+
+# Loan repayments (daily auto-loan)
+
+A loan starts the day after the driver picks up the vehicle. The total is the daily payment for every day of the term (30 days a month). The driver taps **Pay** in the app; it's taken from their Grab earnings in the prototype, so no real money moves.
+
+| Who | Method | Path | What |
+| --- | --- | --- | --- |
+| Driver (`X-Driver-Id`) | GET | `/drivers/me/loan` | The loan: `paidDays`, `missedDays`, `pausedDays`, `payNowAmount`, `paidOff`. 404 with no loan |
+| Driver (`X-Driver-Id`) | POST | `/drivers/me/loan/payments` | Pays today and the oldest missed day. 409 if nothing is due |
+| Driver (`X-Driver-Id`) | PATCH | `/drivers/me/loan/auto-pay` | Body `{ "on": true }`. Turns auto-pay on (from today) or off |
+| Staff (signed in) | GET | `/loans` | Every loan, with each day `PAID` or `MISSED`, reminders, the agreed plan and the last call |
+| Staff (signed in) | POST | `/loans/:id/calls` | Body `{ "result": "REACHED", "note": "…", "plan": { "type": "CATCH_UP" } }` or a `PAUSE` with `days` (1–7) and `reason` (`ILLNESS`, `REPAIR`); `NO_ANSWER` has no plan |
+| Staff (signed in) | POST | `/loans/:id/reminders` | Reminds the driver in the app, once a day |
+
+**Rules** (`src/modules/loans/loan-days.ts`, with unit tests):
+- A past day without a payment is **missed**; today is missed only once it ends.
+- One tap on Pay covers today and the oldest missed day: at most two daily payments a day, so catching up takes one missed day a day.
+- A catch-up plan lasts as many days as were missed. A pause starts on the day of the call; its days are never missed.
+- Once every day is paid, the loan is paid off.
+- **Auto-pay** (on by default) takes each day's payment from the driver's earnings by itself, from the day it was turned on; it always succeeds in the prototype. Days missed before stay missed until the driver pays them. With auto-pay off, the driver taps Pay, and a forgotten day is missed.
+
+`npm run db:seed` adds demo loans for the admin portal (Nhem Sophal, Vann Dina, Pich Sambath with a pause, Mao Sokha, Chhay Bora, Chan Vuthy), who pay by hand, with dates relative to today; running it again brings their paid days up to date.

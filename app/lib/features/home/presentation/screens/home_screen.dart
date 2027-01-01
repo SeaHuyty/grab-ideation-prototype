@@ -4,6 +4,7 @@ import 'package:grab_driver/core/locale/locale_controller.dart';
 import 'package:grab_driver/features/loans/data/models/loan_application.dart';
 import 'package:grab_driver/features/loans/data/models/my_loan.dart';
 import 'package:grab_driver/features/loans/data/repository/loan_repository.dart';
+import 'package:grab_driver/features/loans/data/repository/my_loan_repository.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_approved_loader.dart';
 import 'package:grab_driver/features/loans/presentation/screens/application_sent_screen.dart';
 import 'package:grab_driver/features/loans/presentation/screens/my_loan_screen.dart';
@@ -41,6 +42,7 @@ class HomeScreen extends StatefulWidget {
     required this.testDriveRepository,
     this.paymentOptionsRepository,
     this.loan,
+    this.myLoanRepository,
     this.applicationSource,
     this.map = const MapBackground(),
   });
@@ -62,6 +64,9 @@ class HomeScreen extends StatefulWidget {
   /// The loan the driver is paying now, if any.
   final MyLoan? loan;
 
+  /// Pays the loan from My loan. Without it, My loan only shows it.
+  final MyLoanRepository? myLoanRepository;
+
   /// Where the driver's daily auto-loan application stands, for the
   /// Switch & Save card. Null shows no application.
   final LatestApplicationSource? applicationSource;
@@ -76,6 +81,9 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late bool _isOnline = widget.summary.isOnline;
 
+  /// The loan, updated after each payment on My loan.
+  late MyLoan? _loan = widget.loan;
+
   /// The driver's newest application, once loaded.
   LoanApplicationSummary? _application;
   bool _wasCurrent = true;
@@ -86,14 +94,30 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadApplication();
   }
 
-  // Loads the application again each time the driver comes back to home,
-  // so a decision made meanwhile shows up.
+  // Loads the application and the loan again each time the driver comes
+  // back to home, so a decision or a pickup made meanwhile shows up.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
-    if (isCurrent && !_wasCurrent) _loadApplication();
+    if (isCurrent && !_wasCurrent) {
+      _loadApplication();
+      _loadLoan();
+    }
     _wasCurrent = isCurrent;
+  }
+
+  /// The loan starts once the driver collects the vehicle, so home swaps the
+  /// application card for My loan.
+  Future<void> _loadLoan() async {
+    final repository = widget.myLoanRepository;
+    if (repository == null) return;
+    try {
+      final loan = await repository.fetchMyLoan();
+      if (mounted) setState(() => _loan = loan);
+    } on Exception {
+      // Home keeps the loan it showed.
+    }
   }
 
   Future<void> _loadApplication() async {
@@ -195,9 +219,15 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _openMyLoan(MyLoan loan) {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => MyLoanScreen(loan: loan)));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MyLoanScreen(
+          loan: loan,
+          repository: widget.myLoanRepository,
+          onPaid: (loan) => setState(() => _loan = loan),
+        ),
+      ),
+    );
   }
 
   @override
@@ -286,7 +316,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           _BottomPanel(
-            loan: widget.loan,
+            loan: _loan,
             application: _application,
             onViewApplication: _openApplication,
             onSeeLoan: _openMyLoan,

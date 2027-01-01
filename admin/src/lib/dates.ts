@@ -10,9 +10,12 @@ export const shortDateFormat = new Intl.DateTimeFormat('en-GB', {
 
 const PHNOM_PENH_OFFSET_MS = 7 * 60 * 60 * 1000 // UTC+7 all year
 
+/** The day a moment falls on in Phnom Penh, as YYYY-MM-DD. */
+export const dayInPhnomPenh = (moment: string | number) =>
+  new Date(new Date(moment).getTime() + PHNOM_PENH_OFFSET_MS).toISOString().slice(0, 10)
+
 /** Today's date in Phnom Penh, as YYYY-MM-DD. */
-export const todayInPhnomPenh = () =>
-  new Date(Date.now() + PHNOM_PENH_OFFSET_MS).toISOString().slice(0, 10)
+export const todayInPhnomPenh = () => dayInPhnomPenh(Date.now())
 
 const DAY_MS = 24 * 60 * 60 * 1000
 

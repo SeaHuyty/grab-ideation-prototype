@@ -17,7 +17,15 @@ export type VehicleInput = {
 
 export type Vehicle = VehicleInput & { id: string }
 
-export type PartnerCompany = { id: string; name: string; vehicles: Vehicle[] }
+/** Where drivers collect the company's vehicles. */
+export type Showroom = { id: string; name: string; address: string }
+
+export type PartnerCompany = {
+  id: string
+  name: string
+  vehicles: Vehicle[]
+  showrooms: Showroom[]
+}
 
 /** Formats dollars as $3,900, or $2.50 when there are cents. */
 export const usdFormat = new Intl.NumberFormat('en-US', {
@@ -39,3 +47,15 @@ export const addVehicle = (companyId: string, input: VehicleInput) =>
 
 export const editVehicle = (id: string, input: VehicleInput) =>
   api<Vehicle>('PATCH', `/vehicles/${id}`, input)
+
+export const saveShowroom = (
+  companyId: string,
+  input: Omit<Showroom, 'id'>,
+  id?: string,
+) =>
+  id
+    ? api<Showroom>('PATCH', `/showrooms/${id}`, input)
+    : api<Showroom>('POST', `/partner-companies/${companyId}/showrooms`, input)
+
+/** Fails while a loan application collects from it. */
+export const removeShowroom = (id: string) => api<void>('DELETE', `/showrooms/${id}`)

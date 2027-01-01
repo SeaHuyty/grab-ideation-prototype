@@ -139,7 +139,9 @@ void main() {
     expect(find.text('Coming soon'), findsOneWidget);
 
     await _tap(tester, find.byTooltip('Back'));
-    await _tap(tester, find.text('Done'));
+    // With a day to pay, My loan offers Pay instead of Done.
+    expect(find.text(r'Pay $6'), findsOneWidget);
+    await _tap(tester, find.byTooltip('Back'));
     expect(find.byType(HomeScreen), findsOneWidget);
   });
 
@@ -161,7 +163,7 @@ void main() {
       r'បានបង់ 9 ថ្ងៃ · នៅសល់ $3,258 · ប្រហែល 35 ខែ',
       'ធ្នូ 2026',
       'អ្នកខកខាន 2 ថ្ងៃ (27–28 ធ្នូ)',
-      'រួចរាល់',
+      r'បង់ $6',
     ]);
 
     await _tap(tester, find.textContaining('មើលរបៀប'));

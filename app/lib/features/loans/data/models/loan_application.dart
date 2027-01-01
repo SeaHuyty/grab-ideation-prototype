@@ -89,6 +89,8 @@ class LoanApplicationSummary {
     required this.status,
     required this.appliedAt,
     this.rejection,
+    this.pickup,
+    this.pickedUpOn,
   });
 
   factory LoanApplicationSummary.fromJson(Map<String, dynamic> json) {
@@ -100,6 +102,11 @@ class LoanApplicationSummary {
       status: LoanApplicationStatus.values.byName(json['status'] as String),
       appliedAt: DateTime.parse(json['appliedAt'] as String).toLocal(),
       rejection: rejection == null ? null : Rejection.fromJson(rejection),
+      pickup: pickupFromJson(json['pickup'] as Map<String, dynamic>?),
+      pickedUpOn: switch (json['pickedUpOn']) {
+        final String day => DateTime.parse(day),
+        _ => null,
+      },
     );
   }
 
@@ -110,4 +117,24 @@ class LoanApplicationSummary {
 
   /// Set only when rejected.
   final Rejection? rejection;
+
+  /// When and where to collect the vehicle, once Grab staff arrange it on
+  /// approval.
+  final LoanApproval? pickup;
+
+  /// The day the driver collected the vehicle. The loan starts the next day.
+  final DateTime? pickedUpOn;
+}
+
+/// Reads the backend's `pickup`: a YYYY-MM-DD day and a partner showroom.
+/// Staff type the showroom's name, so it's the same in both languages.
+LoanApproval? pickupFromJson(Map<String, dynamic>? json) {
+  if (json == null) return null;
+  final showroom = json['showroom'] as Map<String, dynamic>;
+  final name = showroom['name'] as String;
+  return LoanApproval(
+    pickupDate: DateTime.parse(json['on'] as String),
+    pickupPlace: name,
+    khmerPickupPlace: name,
+  );
 }

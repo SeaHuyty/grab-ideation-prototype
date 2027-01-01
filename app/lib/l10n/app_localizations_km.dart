@@ -334,7 +334,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get applicationApprovedFromEarnings =>
-      'កាត់ពីចំណូល Grab ដោយស្វ័យប្រវត្តិ';
+      'បង់ស្វ័យប្រវត្តិពីចំណូល Grab ឬបង់ក្នុងកម្មវិធី';
 
   @override
   String applicationApprovedPickup(String type) {
@@ -517,7 +517,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String myLoanHowDaily(String amount) {
-    return '$amount ត្រូវកាត់ពីចំណូល Grab របស់អ្នករៀងរាល់ថ្ងៃ។';
+    return 'ពេលបើកបង់ស្វ័យប្រវត្តិ $amount ត្រូវកាត់ពីចំណូល Grab របស់អ្នករៀងរាល់ថ្ងៃ។ ឬបិទវា ហើយបង់ក្នុងកម្មវិធី។';
   }
 
   @override
@@ -525,7 +525,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String myLoanHowMissed(String amount) {
-    return 'បើចំណូលតិចជាង $amount ថ្ងៃនោះបង្ហាញថាខកខាន ហើយរំកិលទៅថ្ងៃបន្ទាប់។';
+    return 'បើអ្នកបង់ដោយខ្លួនឯង ហើយមិនទាន់បង់ $amount មុនពាក់កណ្ដាលអធ្រាត្រ ថ្ងៃនោះបង្ហាញថាខកខាន ហើយរំកិលទៅថ្ងៃបន្ទាប់។';
   }
 
   @override
@@ -1120,6 +1120,11 @@ class AppLocalizationsKm extends AppLocalizations {
       'ការបង់រំលោះប្រចាំថ្ងៃរបស់អ្នកត្រូវបានអនុម័ត។ មើលពេលវេលា និងទីកន្លែងទទួល។';
 
   @override
+  String homeApplicationApprovedPickup(String date, String place) {
+    return 'មកទទួលនៅថ្ងៃ $date នៅ $place។ ការបង់ចាប់ផ្តើមនៅថ្ងៃបន្ទាប់។';
+  }
+
+  @override
   String homeApplicationRejectedTitle(String vehicle) {
     return 'មិនបានអនុម័ត · $vehicle';
   }
@@ -1146,4 +1151,60 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get applicationBackToHome => 'ត្រឡប់ទៅទំព័រដើម';
+
+  @override
+  String myLoanPayNow(String amount) {
+    return 'បង់ $amount';
+  }
+
+  @override
+  String myLoanPaidMessage(String amount) {
+    return 'បានបង់ $amount ពីចំណូល Grab របស់អ្នក។';
+  }
+
+  @override
+  String get myLoanPayError => 'មិនអាចបង់បានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get myLoanNothingToPay => 'ពេលនេះមិនមានអ្វីត្រូវបង់ទេ។';
+
+  @override
+  String get myLoanPayNote =>
+      'ពីចំណូល Grab របស់អ្នក។ ថ្ងៃនេះ និងថ្ងៃខកខានមួយ ប្រសិនបើមាន។';
+
+  @override
+  String get myLoanAutoPay => 'បង់ស្វ័យប្រវត្តិពីចំណូល Grab របស់ខ្ញុំ';
+
+  @override
+  String myLoanAutoPayOn(String amount) {
+    return '$amount ត្រូវកាត់រៀងរាល់ថ្ងៃ។ បង់ថ្ងៃខកខានដោយខ្លួនឯង។';
+  }
+
+  @override
+  String get myLoanAutoPayOff =>
+      'ចុចបង់រៀងរាល់ថ្ងៃ។ ថ្ងៃដែលអ្នកភ្លេច នឹងខកខាន។';
+
+  @override
+  String get myLoanAutoPayError =>
+      'មិនអាចប្តូរការបង់ស្វ័យប្រវត្តិបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String myLoanPlanPause(String date, String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'illness': 'ឈឺ',
+      'repair': 'ជួសជុល',
+      'other': 'បានព្រមព្រៀងជាមួយ Grab',
+    });
+    return 'ការបង់ត្រូវផ្អាករហូតដល់ $date ($_temp0)។ មិនចាំបាច់បង់រហូតដល់ពេលនោះទេ។';
+  }
+
+  @override
+  String myLoanPlanCatchUp(String amount, String date) {
+    return 'ការបង់បង្គ្រប់បានព្រមព្រៀងជាមួយ Grab៖ $amount ក្នុងមួយថ្ងៃ រហូតដល់ $date។';
+  }
+
+  @override
+  String myLoanReminder(String date) {
+    return 'Grab បានរំលឹកអ្នកអំពីថ្ងៃខកខាន នៅថ្ងៃ $date។';
+  }
 }

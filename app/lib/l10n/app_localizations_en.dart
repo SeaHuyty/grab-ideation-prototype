@@ -346,7 +346,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get applicationApprovedFromEarnings =>
-      'Taken from Grab earnings automatically';
+      'Auto-pay from Grab earnings, or pay in the app';
 
   @override
   String applicationApprovedPickup(String type) {
@@ -554,7 +554,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myLoanHowDaily(String amount) {
-    return '$amount is taken from your Grab earnings each day.';
+    return 'With auto-pay, $amount is taken from your Grab earnings each day. Or turn it off and pay in the app.';
   }
 
   @override
@@ -562,7 +562,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myLoanHowMissed(String amount) {
-    return 'If you earn less than $amount, the day shows as missed and carries over.';
+    return 'If you pay yourself and haven\'t paid $amount by midnight, the day shows as missed and carries over.';
   }
 
   @override
@@ -1162,6 +1162,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your daily auto-loan is approved. See when and where to collect it.';
 
   @override
+  String homeApplicationApprovedPickup(String date, String place) {
+    return 'Collect it on $date at $place. Payments start the day after.';
+  }
+
+  @override
   String homeApplicationRejectedTitle(String vehicle) {
     return 'Not approved · $vehicle';
   }
@@ -1188,4 +1193,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get applicationBackToHome => 'Back to home';
+
+  @override
+  String myLoanPayNow(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String myLoanPaidMessage(String amount) {
+    return 'Paid $amount from your Grab earnings.';
+  }
+
+  @override
+  String get myLoanPayError => 'Couldn\'t pay. Try again.';
+
+  @override
+  String get myLoanNothingToPay => 'Nothing to pay right now.';
+
+  @override
+  String get myLoanPayNote =>
+      'From your Grab earnings. Today, and one missed day if you have one.';
+
+  @override
+  String get myLoanAutoPay => 'Auto-pay from my Grab earnings';
+
+  @override
+  String myLoanAutoPayOn(String amount) {
+    return '$amount is taken each day. Pay missed days yourself.';
+  }
+
+  @override
+  String get myLoanAutoPayOff =>
+      'Tap Pay each day. A day you forget is missed.';
+
+  @override
+  String get myLoanAutoPayError => 'Couldn\'t change auto-pay. Try again.';
+
+  @override
+  String myLoanPlanPause(String date, String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'illness': 'illness',
+      'repair': 'repair',
+      'other': 'agreed with Grab',
+    });
+    return 'Payments paused until $date ($_temp0). Nothing is due until then.';
+  }
+
+  @override
+  String myLoanPlanCatchUp(String amount, String date) {
+    return 'Catch-up agreed with Grab: $amount a day until $date.';
+  }
+
+  @override
+  String myLoanReminder(String date) {
+    return 'Grab reminded you about missed days on $date.';
+  }
 }

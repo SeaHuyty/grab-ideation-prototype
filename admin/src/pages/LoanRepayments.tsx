@@ -108,7 +108,9 @@ function LoanTable({ rows, onOpen }: { rows: Row[]; onOpen: (loan: DriverLoan) =
               <tr key={loan.id}>
                 <th scope="row" className={`${cellClass} font-normal`}>
                   <span className="block font-semibold text-gray-900">{loan.driver}</span>
-                  <span className="block text-gray-600">{loan.phone}</span>
+                  <span className="block text-gray-600">
+                    {loan.phone} · {loan.autoPay ? 'Auto-pay' : 'Pays by hand'}
+                  </span>
                 </th>
                 <td className={cellClass}>{loan.vehicle}</td>
                 <td className={`${cellClass} ${missedDays > 0 ? 'font-semibold text-gray-900' : ''}`}>
@@ -202,9 +204,6 @@ function LoanRepayments() {
         description="Daily payments from Grab earnings. Missed days carry over, with no fine."
         action={
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-gray-200 px-2.5 py-1 text-xs font-semibold text-gray-800">
-              Sample data
-            </span>
             {shownRows && (
               <Button variant="primary" onClick={() => saveCsv(shownRows)}>
                 Download CSV

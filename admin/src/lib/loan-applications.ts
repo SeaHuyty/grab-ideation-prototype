@@ -1,4 +1,6 @@
 import { api } from './api.ts'
+import { addDays } from './dates.ts'
+import type { Showroom } from './partner-companies.ts'
 
 export type ApplicationStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
 
@@ -17,6 +19,13 @@ export type Rejection = {
   note: string | null
 }
 
+/** Where and when the driver collects the vehicle, arranged on approval. */
+export type Pickup = {
+  /** YYYY-MM-DD */
+  on: string
+  showroom: Showroom
+}
+
 /** An application as the list shows it. */
 export type LoanApplication = {
   id: string
@@ -28,6 +37,9 @@ export type LoanApplication = {
   deposit: number
   dailyPayment: number
   termMonths: number
+  pickup: Pickup | null
+  /** The day the driver collected the vehicle, YYYY-MM-DD. The loan starts the next day. */
+  pickedUpOn: string | null
 }
 
 /** A document Grab holds for the driver. */
@@ -55,6 +67,8 @@ export type LoanApplicationDetails = Omit<LoanApplication, 'driver'> & {
   /** Above this share, a way to pay isn't suggested to drivers. */
   affordableSharePercent: number
   documents: DriverDocument[]
+  /** The partner's showrooms, where a pickup can be arranged. */
+  showrooms: Showroom[]
 }
 
 export const documentNames: Record<DocumentType, string> = {
@@ -69,14 +83,50 @@ export const statusNames: Record<ApplicationStatus, string> = {
   REJECTED: 'Rejected',
 }
 
+/** Where an application is: its status, with approved ones split by pickup. */
+export type Stage = 'PENDING' | 'WAITING_PICKUP' | 'PICKED_UP' | 'REJECTED'
+
+export const stageOf = (application: Pick<LoanApplication, 'status' | 'pickedUpOn'>): Stage =>
+  application.status === 'APPROVED'
+    ? application.pickedUpOn
+      ? 'PICKED_UP'
+      : 'WAITING_PICKUP'
+    : application.status
+
+export const stageNames: Record<Stage, string> = {
+  PENDING: 'Waiting for review',
+  WAITING_PICKUP: 'Waiting for pickup',
+  PICKED_UP: 'Picked up',
+  REJECTED: 'Rejected',
+}
+
+/**
+ * A pickup day to start from: three days after today, moved off a Sunday,
+ * when showrooms are closed.
+ */
+export function suggestedPickupDay(today: string) {
+  const day = addDays(today, 3)
+  return new Date(day).getUTCDay() === 0 ? addDays(day, 1) : day
+}
+
+export type PickupInput = { pickupOn: string; showroomId: string }
+
 export const listLoanApplications = () =>
   api<LoanApplication[]>('GET', '/loan-applications')
 
 export const getLoanApplication = (id: string) =>
   api<LoanApplicationDetails>('GET', `/loan-applications/${id}`)
 
-export const approveLoanApplication = (id: string) =>
-  api<LoanApplicationDetails>('POST', `/loan-applications/${id}/approve`)
+export const approveLoanApplication = (id: string, pickup: PickupInput) =>
+  api<LoanApplicationDetails>('POST', `/loan-applications/${id}/approve`, pickup)
+
+/** Moves the pickup of an approved application, until the driver collects. */
+export const changePickup = (id: string, pickup: PickupInput) =>
+  api<LoanApplicationDetails>('PATCH', `/loan-applications/${id}/pickup`, pickup)
+
+/** Records the pickup, which starts the loan the next day. */
+export const markPickedUp = (id: string, pickedUpOn: string) =>
+  api<LoanApplicationDetails>('POST', `/loan-applications/${id}/picked-up`, { pickedUpOn })
 
 export const rejectLoanApplication = (
   id: string,

@@ -4,6 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { validateEnvironment } from './core/config/configuration.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { DriversModule } from './modules/drivers/drivers.module.js';
+import { LoanApplicationsModule } from './modules/loan-applications/loan-applications.module.js';
 import { PartnerCompaniesModule } from './modules/partner-companies/partner-companies.module.js';
 import { TestDrivesModule } from './modules/test-drives/test-drives.module.js';
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     AuthModule,
     DriversModule,
+    LoanApplicationsModule,
     PartnerCompaniesModule,
     TestDrivesModule,
   ],

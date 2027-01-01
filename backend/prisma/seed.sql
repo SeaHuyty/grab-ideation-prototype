@@ -162,3 +162,44 @@ ON CONFLICT DO NOTHING;
 UPDATE "vehicle_offers"
 SET "payment_usd" = 25.00, "updated_at" = CURRENT_TIMESTAMP
 WHERE "id" = 'b7e4c2a0-6d1f-4e83-9a5c-000000000020';
+
+-- The documents Grab holds for each demo driver. Stands in for Grab's
+-- records, so running this again puts them back. Mao Rithy's driving licence
+-- has expired and Grab hasn't checked his registration, to show both.
+INSERT INTO "driver_documents" (
+    "id", "driver_id", "type", "number", "expires_on", "verified_by_grab", "updated_at"
+) VALUES
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000001', '0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60', 'NATIONAL_ID', '010203040', '2031-05-14', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000002', '0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60', 'DRIVING_LICENCE', 'PP-118204', '2029-08-01', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000003', '0b6a3f5e-8c1d-4f2a-9b3e-5d7c1a2e4f60', 'VEHICLE_REGISTRATION', 'PP 1AB-2345', NULL, true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000004', '3c8d2a71-5e4f-4b9a-8c6d-1f2e3a4b5c62', 'NATIONAL_ID', '020304050', '2030-11-02', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000005', '3c8d2a71-5e4f-4b9a-8c6d-1f2e3a4b5c62', 'DRIVING_LICENCE', 'PP-220977', '2028-03-19', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000006', '3c8d2a71-5e4f-4b9a-8c6d-1f2e3a4b5c62', 'VEHICLE_REGISTRATION', 'PP 2CD-6789', NULL, true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000007', '5e1a9c42-7b3d-4f6e-9a8c-2d4f6b8a0c13', 'NATIONAL_ID', '030405060', '2032-01-27', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000008', '5e1a9c42-7b3d-4f6e-9a8c-2d4f6b8a0c13', 'DRIVING_LICENCE', 'PP-331845', '2027-09-30', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000009', '5e1a9c42-7b3d-4f6e-9a8c-2d4f6b8a0c13', 'VEHICLE_REGISTRATION', 'PP 3EF-1122', NULL, true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000010', '8d2b4f61-3a5c-4e7d-8b9f-6c1e3a5d7f24', 'NATIONAL_ID', '040506070', '2029-06-08', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000011', '8d2b4f61-3a5c-4e7d-8b9f-6c1e3a5d7f24', 'DRIVING_LICENCE', 'PP-442310', '2026-10-31', true, CURRENT_TIMESTAMP),
+    ('c3a1e5f7-2b4d-4c6e-8f1a-000000000012', '8d2b4f61-3a5c-4e7d-8b9f-6c1e3a5d7f24', 'VEHICLE_REGISTRATION', 'PP 4GH-3344', NULL, false, CURRENT_TIMESTAMP)
+ON CONFLICT ("driver_id", "type") DO UPDATE SET
+    "number" = EXCLUDED."number",
+    "expires_on" = EXCLUDED."expires_on",
+    "verified_by_grab" = EXCLUDED."verified_by_grab",
+    "updated_at" = CURRENT_TIMESTAMP;
+
+-- Two example applications for WEGO's daily auto-loan, so the admin portal
+-- has something to review. Running this again never changes a decision.
+INSERT INTO "loan_applications" (
+    "id", "driver_id", "offer_id", "deposit_usd", "daily_payment_usd", "term_months",
+    "status", "rejection_code", "rejection_document", "rejection_note",
+    "reviewed_at", "created_at", "updated_at"
+) VALUES
+    ('d4b2f6a8-3c5e-4d7f-9a2b-000000000001', '5e1a9c42-7b3d-4f6e-9a8c-2d4f6b8a0c13',
+     'b7e4c2a0-6d1f-4e83-9a5c-000000000001', 780.00, 3.00, 36,
+     'PENDING', NULL, NULL, NULL,
+     NULL, CURRENT_TIMESTAMP - interval '2 hours', CURRENT_TIMESTAMP),
+    ('d4b2f6a8-3c5e-4d7f-9a2b-000000000002', '8d2b4f61-3a5c-4e7d-8b9f-6c1e3a5d7f24',
+     'b7e4c2a0-6d1f-4e83-9a5c-000000000001', 780.00, 3.00, 36,
+     'REJECTED', 'DOCUMENT_EXPIRED', 'DRIVING_LICENCE', 'It expired on 31 Oct 2026.',
+     CURRENT_TIMESTAMP - interval '1 day', CURRENT_TIMESTAMP - interval '2 days', CURRENT_TIMESTAMP)
+ON CONFLICT DO NOTHING;

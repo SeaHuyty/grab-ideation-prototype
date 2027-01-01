@@ -670,3 +670,28 @@ For signed-in Grab staff, both `ADMIN` and `SUPER_ADMIN`. Send the token from `P
 - `discountUsd` and `discountEndsOn` (`YYYY-MM-DD`, the last day in Phnom Penh) go together. Send null for both to remove the discount. A discount that has ended stays saved, so check the date before showing it.
 
 Errors: a value that breaks a rule or an ID that isn't a UUID is 400, an unknown ID is 404, a duplicate name is 409. Editing a vehicle at the same moment as someone else is also 409.
+
+# Loan applications (daily auto-loan)
+
+A driver applies for a vehicle's daily auto-loan from the app. Grab staff review it in the admin portal (**Loan applications**), with the driver's documents from Grab, then approve or reject it with a reason the driver sees.
+
+| Who | Method | Path | What |
+| --- | --- | --- | --- |
+| Driver (`X-Driver-Id`) | POST | `/drivers/me/loan-applications` | Body `{ "vehicleId": "wego" }`. Applies with today's terms. 404 if the vehicle has no daily auto-loan, 409 if an application is waiting or one was approved (one daily auto-loan per driver; after a rejection they can apply again) |
+| Driver (`X-Driver-Id`) | GET | `/drivers/me/loan-applications/latest` | The newest application: `status` (`pending`, `approved`, `rejected`), `rejection` (`reason`, `document`, `note`), vehicle and terms. 404 before applying |
+| Staff (signed in) | GET | `/loan-applications?status=PENDING` | Applications, newest first. `status` is optional |
+| Staff (signed in) | GET | `/loan-applications/:id` | One application, with the driver's earnings, the share of them the loan takes, and their Grab documents (expired or unchecked ones are flagged) |
+| Staff (signed in) | POST | `/loan-applications/:id/approve` | Approves a waiting application. 409 if already decided |
+| Staff (signed in) | POST | `/loan-applications/:id/reject` | Body `{ "code": "DOCUMENT_EXPIRED", "document": "DRIVING_LICENCE", "note": "…" }`. Rejects a waiting application. 409 if already decided |
+
+**Rejection reasons.** Staff pick a reason; the app shows a message for it in the driver's language, then the optional note as written:
+
+| `code` | Needs | The driver is told |
+| --- | --- | --- |
+| `DOCUMENT_EXPIRED` | `document` | Their document has expired; renew it in the Grab app, then apply again |
+| `DOCUMENT_NOT_VERIFIED` | `document` | Grab couldn't check their document; update it, then apply again |
+| `PAYMENT_TOO_HIGH` | — | The daily payment is too high for their earnings; try a cheaper vehicle or renting |
+| `NOT_ENOUGH_HISTORY` | — | They need more time driving with Grab first |
+| `OTHER` | `note` | Only the note |
+
+The terms are copied when the driver applies, so later changes to an offer don't change an application. Driver documents stand in for Grab's records (`driver_documents`, read-only). `npm run db:seed` adds documents for the demo drivers (Mao Rithy's licence has expired) and two example applications: Keo Sophea's is waiting, Mao Rithy's was rejected.

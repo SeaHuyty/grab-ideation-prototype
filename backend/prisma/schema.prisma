@@ -13,14 +13,15 @@ enum AdminRole {
 }
 
 model Admin {
-  id           String    @id @default(uuid()) @db.Uuid
+  id                       String            @id @default(uuid()) @db.Uuid
   /// Always stored trimmed and lowercase.
-  email        String    @unique
-  name         String
-  passwordHash String    @map("password_hash")
-  role         AdminRole @default(ADMIN)
-  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  email                    String            @unique
+  name                     String
+  passwordHash             String            @map("password_hash")
+  role                     AdminRole         @default(ADMIN)
+  reviewedLoanApplications LoanApplication[]
+  createdAt                DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@map("admins")
 }
@@ -40,21 +41,23 @@ enum FuelType {
 
 /// A Grab driver. Drivers sign in through the Grab Driver app, not here.
 model Driver {
-  id              String      @id @default(uuid()) @db.Uuid
-  phone           String      @unique
-  name            String
-  khmerName       String      @map("khmer_name")
-  rating          Decimal     @db.Decimal(3, 2)
-  isOnline        Boolean     @default(false) @map("is_online")
-  vehicleModel    String      @map("vehicle_model")
-  vehicleType     VehicleType @map("vehicle_type")
-  fuelType        FuelType    @map("fuel_type")
-  kmPerDay        Int         @map("km_per_day")
-  fuelSpendPerDay Decimal     @map("fuel_spend_per_day") @db.Decimal(8, 2)
+  id               String            @id @default(uuid()) @db.Uuid
+  phone            String            @unique
+  name             String
+  khmerName        String            @map("khmer_name")
+  rating           Decimal           @db.Decimal(3, 2)
+  isOnline         Boolean           @default(false) @map("is_online")
+  vehicleModel     String            @map("vehicle_model")
+  vehicleType      VehicleType       @map("vehicle_type")
+  fuelType         FuelType          @map("fuel_type")
+  kmPerDay         Int               @map("km_per_day")
+  fuelSpendPerDay  Decimal           @map("fuel_spend_per_day") @db.Decimal(8, 2)
   /// Average US dollars a day from Grab trips.
-  earningsPerDay  Decimal     @map("earnings_per_day") @db.Decimal(8, 2)
-  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt       DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+  earningsPerDay   Decimal           @map("earnings_per_day") @db.Decimal(8, 2)
+  loanApplications LoanApplication[]
+  documents        DriverDocument[]
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@map("drivers")
 }
@@ -113,19 +116,20 @@ enum PaymentPeriod {
 
 /// A way to pay for a vehicle. Compared to suggest the best one for a driver.
 model VehicleOffer {
-  id            String        @id @default(uuid()) @db.Uuid
-  vehicleId     String        @map("vehicle_id") @db.Uuid
-  vehicle       Vehicle       @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  id            String            @id @default(uuid()) @db.Uuid
+  vehicleId     String            @map("vehicle_id") @db.Uuid
+  vehicle       Vehicle           @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
   type          OfferType
   /// Who offers it, such as "WEGO", "Woori Bank" or "Grab".
-  lenderName    String        @map("lender_name")
+  lenderName    String            @map("lender_name")
   /// Paid before getting the vehicle. Null when it isn't known.
-  depositUsd    Decimal?      @map("deposit_usd") @db.Decimal(10, 2)
-  paymentUsd    Decimal       @map("payment_usd") @db.Decimal(10, 2)
-  paymentPeriod PaymentPeriod @map("payment_period")
-  termMonths    Int           @map("term_months")
-  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  depositUsd    Decimal?          @map("deposit_usd") @db.Decimal(10, 2)
+  paymentUsd    Decimal           @map("payment_usd") @db.Decimal(10, 2)
+  paymentPeriod PaymentPeriod     @map("payment_period")
+  termMonths    Int               @map("term_months")
+  applications  LoanApplication[]
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@index([vehicleId])
   @@map("vehicle_offers")
@@ -181,4 +185,76 @@ model EvVideo {
   updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@map("ev_videos")
+}
+
+enum LoanApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// A driver's application for a daily auto-loan. Grab staff approve or
+/// reject it in the admin portal.
+model LoanApplication {
+  id                String                @id @default(uuid()) @db.Uuid
+  driverId          String                @map("driver_id") @db.Uuid
+  driver            Driver                @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  offerId           String                @map("offer_id") @db.Uuid
+  offer             VehicleOffer          @relation(fields: [offerId], references: [id], onDelete: Restrict)
+  /// The offer's terms when the driver applied, so later changes don't
+  /// change what they applied for.
+  depositUsd        Decimal               @map("deposit_usd") @db.Decimal(10, 2)
+  dailyPaymentUsd   Decimal               @map("daily_payment_usd") @db.Decimal(10, 2)
+  termMonths        Int                   @map("term_months")
+  status            LoanApplicationStatus @default(PENDING)
+  /// Why it was rejected. The app shows a message for it, in the
+  /// driver's language. Set only when rejected.
+  rejectionCode     RejectionReason?      @map("rejection_code")
+  /// The document the reason is about, for the document reasons.
+  rejectionDocument DriverDocumentType?   @map("rejection_document")
+  /// Details from staff, shown under the message as written.
+  rejectionNote     String?               @map("rejection_note")
+  reviewedById      String?               @map("reviewed_by_id") @db.Uuid
+  reviewedBy        Admin?                @relation(fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt        DateTime?             @map("reviewed_at") @db.Timestamptz(3)
+  createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime              @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@index([driverId, createdAt])
+  @@map("loan_applications")
+}
+
+/// Why staff rejected an application.
+enum RejectionReason {
+  DOCUMENT_EXPIRED
+  DOCUMENT_NOT_VERIFIED
+  PAYMENT_TOO_HIGH
+  NOT_ENOUGH_HISTORY
+  /// Explained only by the note.
+  OTHER
+}
+
+enum DriverDocumentType {
+  NATIONAL_ID
+  DRIVING_LICENCE
+  VEHICLE_REGISTRATION
+}
+
+/// A document Grab already holds for a driver. Stands in for Grab's records,
+/// so staff can check it while reviewing an application. Read-only.
+model DriverDocument {
+  id             String             @id @default(uuid()) @db.Uuid
+  driverId       String             @map("driver_id") @db.Uuid
+  driver         Driver             @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  type           DriverDocumentType
+  number         String
+  /// Null for a document that doesn't expire.
+  expiresOn      DateTime?          @map("expires_on") @db.Date
+  verifiedByGrab Boolean            @default(true) @map("verified_by_grab")
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([driverId, type])
+  @@map("driver_documents")
 }
